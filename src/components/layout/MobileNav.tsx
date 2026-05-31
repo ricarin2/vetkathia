@@ -38,12 +38,27 @@ export function MobileNav() {
       }
     }
 
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null
+
+      if (!target) return
+
+      const isInsideMenu = menuRef.current?.contains(target)
+      const isTrigger = triggerRef.current?.contains(target)
+
+      if (!isInsideMenu && !isTrigger) {
+        setIsOpen(false)
+      }
+    }
+
     const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>('a')
     firstLink?.focus()
     window.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
     }
   }, [isOpen])
 
