@@ -239,15 +239,15 @@ export function HomePage() {
               que ya come.
             </p>
           </div>
-          <figure className="hidden overflow-hidden rounded-[1.7rem] bg-white/72 shadow-[0_18px_46px_rgba(59,39,36,0.045)] ring-1 ring-vetkathia-border/24 lg:block">
+          <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-[1.45rem] bg-white/72 shadow-[0_18px_46px_rgba(59,39,36,0.045)] ring-1 ring-vetkathia-border/24 lg:max-w-none lg:rounded-[1.7rem]">
             <img
               alt="Cuenco de comida natural para perro y gato con ingredientes frescos"
               className="aspect-[4/3] w-full bg-vetkathia-surface object-cover object-[50%_34%]"
               loading="lazy"
               src="/images/vetkathia-natural-food-bowl.jpg"
             />
-            <figcaption className="px-5 py-4 sm:px-6 sm:py-5">
-              <p className="font-sans text-lg font-black leading-tight text-vetkathia-text sm:text-xl">
+            <figcaption className="px-4 py-3 sm:px-6 sm:py-5">
+              <p className="font-sans text-base font-black leading-tight text-vetkathia-text sm:text-xl">
                 Una estrategia distinta para cada animal.
               </p>
             </figcaption>
