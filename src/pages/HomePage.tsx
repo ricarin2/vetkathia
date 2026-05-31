@@ -125,8 +125,8 @@ export function HomePage() {
       <HeroPremium id="nutricion" />
 
       <Section
-        className="overflow-hidden py-8 sm:py-16 lg:py-20"
-        tone="surface"
+        className="overflow-hidden bg-[#FFFDFB] py-8 sm:py-16 lg:py-20"
+        tone="white"
       >
         <Container>
           <div

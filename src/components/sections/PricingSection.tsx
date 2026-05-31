@@ -122,12 +122,13 @@ export function PricingSection() {
   return (
     <Section
       id="planes"
-      className="scroll-mt-24 overflow-hidden"
+      className="scroll-mt-24 overflow-hidden border-t border-vetkathia-border/28 bg-[linear-gradient(180deg,#FFF1F5_0%,#FFF9F6_100%)]"
       data-hide-mobile-sticky
       spacing="compact"
       tone="surface"
     >
       <Container size="xl">
+        <div className="relative mb-6 h-1.5 w-20 rounded-full bg-vetkathia-primary/18 lg:mb-7" aria-hidden="true" />
         <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <SectionHeading
             className="max-w-4xl"
