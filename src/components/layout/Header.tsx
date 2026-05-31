@@ -12,7 +12,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-vetkathia-border/18 bg-[linear-gradient(180deg,rgba(255,249,246,0.96),rgba(255,249,246,0.86))] shadow-[0_8px_22px_rgba(59,39,36,0.022)] backdrop-blur-xl">
       <Container className="relative flex min-h-16 items-center justify-between gap-2 py-2.5 sm:min-h-[4.75rem] sm:gap-4">
         <Link
-          className="flex min-w-0 items-center gap-2 rounded-2xl focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25 sm:gap-3"
+          className="flex min-w-0 items-center gap-2 rounded-2xl outline-none transition-shadow duration-200 focus-visible:ring-2 focus-visible:ring-vetkathia-primary-dark/18 focus-visible:ring-offset-2 focus-visible:ring-offset-vetkathia-background sm:gap-3"
           to="/"
         >
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/70 bg-vetkathia-primary text-white shadow-card sm:h-10 sm:w-10">
