@@ -81,12 +81,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'El cuestionario puede incluir información de salud del animal. Esa información se usa para preparar el servicio contratado y no debe enviarse a Stripe ni a Calendly. No incluyas información clínica de personas.',
+          'El cuestionario puede incluir información de salud del animal. Esa información se usa para preparar la valoración y no debe enviarse a PayPal ni a Cal.com. No incluyas información clínica de personas.',
         title: 'Datos del animal y salud',
       },
       {
         content:
-          `Pueden intervenir proveedores tecnológicos necesarios para prestar el servicio, como Stripe para pagos, Calendly para agenda, proveedor de formularios o backend propio, hosting, email y analítica si se activa. Lista concreta de proveedores: ${missing('proveedores reales y enlaces a sus condiciones')}.`,
+          `Pueden intervenir proveedores tecnológicos necesarios para prestar el servicio, como PayPal para pagos dentro de Cal.com, Cal.com para agenda, proveedor de formularios o backend propio, hosting, email y analítica si se activa. Lista concreta de proveedores: ${missing('proveedores reales y enlaces a sus condiciones')}.`,
         title: 'Destinatarios y proveedores',
       },
       {
@@ -127,7 +127,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          `Herramientas previstas o activas: ${missing('Google Analytics, Meta Pixel, TikTok Pixel, Calendly, Stripe u otras si aplican')}. No declares herramientas que no estén realmente instaladas.`,
+          `Herramientas previstas o activas: ${missing('Google Analytics, Meta Pixel, TikTok Pixel, Cal.com, PayPal u otras si aplican')}. No declares herramientas que no estén realmente instaladas.`,
         title: 'Herramientas y proveedores',
       },
       {
@@ -163,17 +163,17 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'El flujo de contratación es: elegir plan, aceptar condiciones, pagar mediante Stripe, completar el cuestionario nutricional y reservar cita online con Calendly cuando la agenda esté configurada para el plan correspondiente.',
+          'El flujo inicial es: reservar una valoración nutricional de 60 minutos, pagar mediante PayPal dentro de Cal.com, completar el cuestionario nutricional y asistir a la videocita. Tras la valoración puede proponerse un plan completo.',
         title: 'Proceso de contratación',
       },
       {
         content:
-          'El pago se gestiona mediante Stripe. VetKathia no almacena datos de tarjeta. La contratación no debe activarse en producción si estas condiciones, privacidad y cookies no están revisadas y completadas.',
+          'El pago de la valoración se gestiona mediante PayPal dentro de Cal.com. VetKathia no almacena datos de pago. La reserva no debe activarse en producción si estas condiciones, privacidad y cookies no están revisadas y completadas.',
         title: 'Pago seguro',
       },
       {
         content:
-          `Puedes cancelar o cambiar la cita siguiendo las opciones disponibles en Calendly. Política de cambios, plazos mínimos y condiciones: ${missing('política real de cancelación y cambios')}.`,
+          `Puedes cancelar o cambiar la cita siguiendo las opciones disponibles en Cal.com. Política de cambios, plazos mínimos y condiciones: ${missing('política real de cancelación y cambios')}.`,
         title: 'Política de cancelación y cambios',
       },
       {

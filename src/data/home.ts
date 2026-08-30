@@ -19,10 +19,11 @@ export const trustBenefits = [
 export const homePlans = [
   {
     bestFor: 'Quieres orientación inicial antes de cambiar la alimentación.',
-    cta: 'Contratar valoración nutricional',
+    cta: 'Reservar valoración inicial',
     description:
-      'Para orientación inicial. No incluye un plan completo ni cantidades detalladas.',
+      'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
     includes: [
+      'Videocita online de 60 minutos',
       'Cuestionario inicial',
       'Revisión del caso',
       'Orientación profesional',
@@ -33,7 +34,7 @@ export const homePlans = [
   },
   {
     bestFor: 'Quieres un plan de alimentación completo con cantidades y transición.',
-    cta: 'Contratar plan personalizado',
+    cta: 'Empezar por valoración inicial',
     description: 'Para plan de alimentación completo con cantidades y transición.',
     includes: [
       'Plan de alimentación individual',
@@ -48,7 +49,7 @@ export const homePlans = [
   },
   {
     bestFor: 'Quieres aplicar cambios con revisión posterior y ajustes.',
-    cta: 'Contratar acompañamiento',
+    cta: 'Empezar por valoración inicial',
     description: 'Para aplicar cambios con revisión posterior y ajustes.',
     includes: [
       'Plan de alimentación individual',
@@ -121,13 +122,13 @@ export const homeFaq = [
   },
   {
     content:
-      'Si buscas orientación inicial, empieza por la Valoración Nutricional. Si necesitas un plan de alimentación completo con cantidades y transición, elige el Plan Personalizado. Si quieres revisión posterior y ajustes, elige Acompañamiento.',
+      'La Valoración Nutricional inicial es el primer paso para todos los casos. Tras la videocita se decide con criterio si conviene avanzar con un Plan Personalizado o con Acompañamiento.',
     id: 'no-se-plan',
     title: '¿Qué plan elijo si tengo dudas?',
   },
   {
     content:
-      'Sí. Primero eliges plan y completas el pago. Después rellenas el cuestionario inicial. No se revisa el caso gratis antes de contratar.',
+      'Sí. Primero reservas y completas el pago de la valoración inicial de 60 minutos en Cal.com con PayPal. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
     id: 'pago-web',
     title: '¿Se paga antes de completar el cuestionario?',
   },

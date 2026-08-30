@@ -9,7 +9,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { type ComponentType } from 'react'
 
 import { cn } from '@/lib/utils'
-import { scrollToHashTarget } from '../../lib/scrollToHashTarget'
+import { trackCTAClick } from '../../lib/analytics'
 import { Button } from '../ui'
 
 const trustItems = [
@@ -154,13 +154,11 @@ export function HeroPremium({
           >
             <Button
               className="min-h-12 px-5 text-base"
-              onClick={() => {
-                window.setTimeout(() => scrollToHashTarget('planes'), 0)
-              }}
+              onClick={() => trackCTAClick('Reservar valoración inicial', 'hero')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              to="/#planes"
+              to="/contratar?plan=valuation"
             >
-              Ver planes y contratar
+              Reservar valoración inicial
             </Button>
           </MotionDiv>
         </MotionDiv>

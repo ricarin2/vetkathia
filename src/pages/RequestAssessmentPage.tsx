@@ -16,7 +16,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
   type ReactNode,
 } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
@@ -47,8 +46,6 @@ import { submitAssessment } from '../lib/submitAssessment'
 import { getTrafficAttribution } from '../lib/trafficAttribution'
 import { getIntegrationStatus, integrations } from '../lib/integrations'
 import { getSelectedPlan, planLabels, type PlanKey } from '../lib/planCheckout'
-import { readSessionStorage, writeSessionStorage } from '../lib/browserStorage'
-import { CalendlyEmbed } from '../components/common/CalendlyEmbed'
 import { SEOHead } from '../components/common/SEOHead'
 import {
   Badge,
@@ -177,42 +174,20 @@ export function RequestAssessmentPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const queryPlan = getSelectedPlan(searchParams.get('plan'))
-  const storedPaidPlan = readSessionStorage('vetkathia_paid_plan')
-  const storedCheckoutSessionId = readSessionStorage(
-    'vetkathia_checkout_session_id',
-  )
-  const storedPlan = getSelectedPlan(storedPaidPlan)
-  const selectedPlan = queryPlan ?? storedPlan
-  const stripeSessionId =
-    searchParams.get('session_id')?.trim() ||
-    storedCheckoutSessionId ||
-    ''
+  const selectedPlan = queryPlan ? 'valuation' : null
   const selectedPlanLabel = selectedPlan ? planLabels[selectedPlan] : ''
   const canUseDevBypass = import.meta.env.DEV
-  const usesPaymentLinks = integrations.checkoutMode === 'payment_links'
-  const hasStoredPaidPlan =
-    selectedPlan &&
-    storedPaidPlan === selectedPlan &&
-    (Boolean(storedCheckoutSessionId) || usesPaymentLinks)
-  const hasCheckoutSession = Boolean(stripeSessionId)
-  const calendlyScheduled =
-    readSessionStorage('vetkathia_calendly_scheduled') === 'true'
-  const canStartAfterCheckout =
-    hasCheckoutSession ||
-    hasStoredPaidPlan ||
-    canUseDevBypass
-  const shouldRequireCheckoutFirst =
+  const hasCalComReturn = searchParams.get('source') === 'calcom'
+  const calendlyScheduled = false
+  const shouldRequireBookingFirst =
     Boolean(selectedPlan) &&
     integrations.requirePaymentBeforeForm &&
-    !canStartAfterCheckout
+    !hasCalComReturn &&
+    !canUseDevBypass
   const integrationStatus = getIntegrationStatus()
   const showFormEndpointWarning = !integrationStatus.formConfigured
   const isFormEndpointMissing = !integrationStatus.canAcceptQuestionnaires
   const [currentStep, setCurrentStep] = useState(0)
-  const [contactPrefill, setContactPrefill] = useState({
-    email: '',
-    name: '',
-  })
   const currentFormStep = formSteps[currentStep]
   const hasTrackedFormStart = useRef(false)
   const attributionValues = useMemo(() => getTrafficAttribution(), [])
@@ -237,43 +212,19 @@ export function RequestAssessmentPage() {
       checkoutPlan: selectedPlan ?? '',
       objective: getObjectiveForPlan(selectedPlan),
       selectedPlan: selectedPlan ?? '',
-      stripeSessionId,
+      stripeSessionId: '',
     },
     resolver: assessmentResolver,
   })
 
   useEffect(() => {
     trackQuestionnaireView({
-      hasCheckoutSession,
+      hasCheckoutSession: hasCalComReturn,
       paymentRequired: integrations.requirePaymentBeforeForm,
       planKey: selectedPlan ?? undefined,
       planName: selectedPlanLabel || undefined,
     })
-  }, [hasCheckoutSession, selectedPlan, selectedPlanLabel])
-
-  const storeContactPrefill = (event: FormEvent<HTMLFormElement>) => {
-    const target = event.target
-    if (!(target instanceof HTMLInputElement)) return
-    if (target.name !== 'name' && target.name !== 'email') return
-
-    const value = target.value.trim()
-    setContactPrefill((currentContact) => ({
-      ...currentContact,
-      [target.name]: value,
-    }))
-
-    try {
-      if (value && target.name === 'name') {
-        writeSessionStorage('vetkathia_contact_name', value)
-      }
-
-      if (value && target.name === 'email') {
-        writeSessionStorage('vetkathia_contact_email', value)
-      }
-    } catch {
-      // Calendly prefill is optional and should not block the form.
-    }
-  }
+  }, [hasCalComReturn, selectedPlan, selectedPlanLabel])
 
   const handleFormStart = () => {
     if (hasTrackedFormStart.current) return
@@ -407,26 +358,26 @@ export function RequestAssessmentPage() {
         </Container>
       </Section>
 
-      {shouldRequireCheckoutFirst ? (
+      {shouldRequireBookingFirst ? (
         <Section className="pt-0">
           <Container size="md">
             <Card className="text-center" tone="highlight">
-              <Badge tone="soft">Pago previo</Badge>
+              <Badge tone="soft">Reserva y pago previos</Badge>
               <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-black leading-tight text-vetkathia-text sm:text-4xl">
-                Primero completa la contratación online
+                Primero reserva tu valoración inicial
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
-                Primero completa la contratación del plan para acceder al
-                cuestionario.
+                Reserva y completa el pago de la valoración en Cal.com para
+                acceder al cuestionario posterior a la cita.
               </p>
               <Button
                 className="mt-7"
                 onClick={() =>
-                  trackCTAClick('Volver a planes', 'cuestionario pago previo')
+                  trackCTAClick('Reservar valoración inicial', 'cuestionario reserva previa')
                 }
-                to={selectedPlan ? `/contratar?plan=${selectedPlan}` : '/planes'}
+                to="/contratar?plan=valuation"
               >
-                {selectedPlan ? 'Contratar plan' : 'Volver a planes'}
+                Reservar valoración inicial
               </Button>
             </Card>
           </Container>
@@ -437,30 +388,20 @@ export function RequestAssessmentPage() {
             <Card className="text-center" tone="highlight">
               <Badge tone="soft">Primero elige un plan</Badge>
               <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-black leading-tight text-vetkathia-text sm:text-4xl">
-                Primero elige o contrata un plan
+                Primero reserva una valoración inicial
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
-                Para completar el cuestionario nutricional, selecciona el
-                servicio que corresponde a tu caso y revisa los pasos de
-                contratación.
+                El cuestionario se completa después de reservar y pagar la
+                valoración nutricional inicial.
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
                   onClick={() =>
-                    trackCTAClick('Ver planes y precios', 'cuestionario sin plan')
+                  trackCTAClick('Reservar valoración inicial', 'cuestionario sin reserva')
                   }
                   to="/planes"
                 >
-                  Ver planes y precios
-                </Button>
-                <Button
-                  onClick={() =>
-                    trackCTAClick('Ir a contratar', 'cuestionario sin plan')
-                  }
-                  to="/contratar"
-                  variant="outline"
-                >
-                  Ir a contratar
+                  Reservar valoración inicial
                 </Button>
               </div>
             </Card>
@@ -472,25 +413,25 @@ export function RequestAssessmentPage() {
 	        <Container className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(19rem,0.82fr)] lg:items-start">
 	          <div className="grid gap-6">
 	            <Card className="border-vetkathia-border/75 bg-white/84 shadow-card" tone="warm">
-	              <p className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
-	                Plan seleccionado
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+                Valoración reservada
 	              </p>
 	              <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
 	                {selectedPlanLabel}
 	              </h2>
 	              <p className="mt-4 text-lg leading-8 text-vetkathia-text">
-	                Completa el cuestionario nutricional para que pueda preparar
-                  el servicio contratado.
+                Completa el cuestionario al menos 24 horas antes de tu
+                videocita para que Kathia pueda prepararla con contexto.
 	              </p>
 	              <p className="mt-3 leading-7 text-vetkathia-muted">
-	                La información se usa para preparar el servicio contratado.
+                La información se usa para preparar la videocita de valoración.
                   Si detecto señales que requieren atención clínica presencial,
                   te lo indicaré.
 	              </p>
-              {canUseDevBypass && integrations.requirePaymentBeforeForm ? (
+              {canUseDevBypass && integrations.requirePaymentBeforeForm && !hasCalComReturn ? (
                 <p className="mt-4 rounded-2xl border border-vetkathia-border bg-vetkathia-surface/70 px-4 py-3 text-sm font-semibold leading-6 text-vetkathia-primary-dark">
-                  Modo desarrollo: el cuestionario permite continuar aunque no
-                  haya pago confirmado.
+                  Modo desarrollo: el cuestionario permite continuar sin una
+                  reserva de Cal.com.
                 </p>
               ) : null}
               <Button
@@ -523,10 +464,7 @@ export function RequestAssessmentPage() {
                 className="space-y-4 sm:space-y-5"
                 id="formulario-valoracion"
                 noValidate
-                onChangeCapture={(event) => {
-                  handleFormStart()
-                  storeContactPrefill(event)
-                }}
+                onChangeCapture={handleFormStart}
                 onFocusCapture={handleFormStart}
                 onSubmit={onSubmit}
               >
@@ -953,24 +891,14 @@ export function RequestAssessmentPage() {
                 <CreditCard className="h-5 w-5" aria-hidden="true" />
               </span>
 	              <h2 className="mt-4 font-sans text-xl font-semibold leading-tight text-vetkathia-text">
-	                Revisión según plan
+	                Valoración inicial reservada
 	              </h2>
 	              <p className="mt-3 leading-7 text-vetkathia-muted">
-	                Estás completando el cuestionario posterior a elegir{' '}
-	                <span className="font-semibold text-vetkathia-text">
-	                  {selectedPlanLabel}
-	                </span>
-	                . Si necesitas cambiarlo, vuelve a planes antes de enviarlo.
+	                Estás completando el cuestionario posterior a la reserva de
+	                tu videocita de valoración. Kathia validará manualmente la
+	                reserva antes de revisar el caso.
 	              </p>
             </Card>
-
-            {selectedPlan ? (
-              <CalendlyEmbed
-                email={contactPrefill.email}
-                name={contactPrefill.name}
-                planKey={selectedPlan}
-              />
-            ) : null}
           </aside>
         </Container>
       </Section>

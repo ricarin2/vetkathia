@@ -86,20 +86,20 @@ export function FaqPage() {
             >
               <p>
                 Si buscas orientación inicial, empieza por la Valoración
-                Nutricional. Después completarás el pago seguro con Stripe,
-                rellenarás el cuestionario y reservarás tu cita online.
+                Nutricional de 60 minutos. Reservas y pagas en Cal.com con
+                PayPal; después completas el cuestionario antes de la cita.
               </p>
             </SectionHeading>
             <Button
               className="mt-8"
               onClick={() =>
-                trackCTAClick('Ver planes', 'faq final')
+                trackCTAClick('Reservar valoración inicial', 'faq final')
               }
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
-              to="/#planes"
+              to="/contratar?plan=valuation"
             >
-              Ver planes
+              Reservar valoración inicial
             </Button>
           </Card>
         </Container>

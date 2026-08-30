@@ -20,7 +20,6 @@ import {
 import { cn } from '../lib/cn'
 import {
   getPlanKeyFromName,
-  planCtaLabels,
   type PlanKey,
 } from '../lib/planCheckout'
 import { createPlansStructuredData } from '../data/structuredData'
@@ -43,12 +42,12 @@ const confidencePoints = [
     title: 'Criterio veterinario',
   },
   {
-    description: 'La contratación confirma el inicio del servicio de forma clara.',
+    description: 'La valoración inicial se reserva y se paga antes de la cita.',
     icon: ShieldCheck,
     title: 'Contratación clara',
   },
   {
-    description: 'Después completas el cuestionario nutricional del plan elegido.',
+    description: 'Después de reservar completas el cuestionario nutricional.',
     icon: ClipboardList,
     title: 'Cuestionario y cita',
   },
@@ -126,7 +125,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description="Contrata valoración nutricional, plan personalizado o acompañamiento online para mejorar la alimentación de tu perro o gato sin improvisar."
+        description="Reserva una valoración nutricional veterinaria inicial para decidir con criterio el siguiente paso en la alimentación de tu perro o gato."
         title="Planes de nutrición natural para perros y gatos | VetKathia"
       />
       <StructuredData
@@ -149,12 +148,12 @@ export function PlansPage() {
               Planes de nutrición natural veterinaria para perros y gatos
             </h1>
             <p className="mt-6 text-lg leading-8 text-vetkathia-muted" data-reveal>
-              Elige el nivel de ayuda que necesitas y contrata online. Después
-              completarás el cuestionario y podrás reservar tu cita.
+              Empieza por una valoración nutricional inicial de 60 minutos.
+              Después, si encaja con el caso, se define el siguiente paso.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-vetkathia-muted" data-reveal>
-              Pago seguro con Stripe. Reserva tu cita online. Servicio
-              veterinario no urgente. No promete curar enfermedades ni
+              Reserva y pago previo con PayPal en Cal.com. Servicio veterinario
+              no urgente. No promete curar enfermedades ni
               sustituye urgencias veterinarias.
             </p>
             <Button
@@ -220,7 +219,7 @@ export function PlansPage() {
               to="/contratar?plan=valuation"
               variant="outline"
             >
-              Contratar valoración nutricional
+              Reservar valoración inicial
             </Button>
           </Card>
 
@@ -274,10 +273,12 @@ export function PlansPage() {
                     rightIcon={
                       <ArrowRight className="h-5 w-5" aria-hidden="true" />
                     }
-                    to={`/contratar?plan=${planKey}`}
+                    to="/contratar?plan=valuation"
                     variant={plan.isRecommended ? 'primary' : 'outline'}
                   >
-                    {planCtaLabels[planKey]}
+                    {planKey === 'valuation'
+                      ? 'Reservar valoración inicial'
+                      : 'Empezar por valoración inicial'}
                   </Button>
 
                   <div className="mt-7">
@@ -307,9 +308,16 @@ export function PlansPage() {
                       <p className="leading-6">{plan.description}</p>
 
                       <div className="rounded-2xl border border-vetkathia-border bg-white/76 px-4 py-3 font-semibold leading-6 text-vetkathia-primary-dark">
-                        Pago seguro · Cuestionario nutricional · Reserva tu
-                        cita online
+                        Valoración inicial · Pago previo · Cuestionario
+                        nutricional
                       </div>
+
+                      {planKey !== 'valuation' ? (
+                        <p className="rounded-2xl border border-vetkathia-border bg-vetkathia-background/72 px-4 py-3 font-semibold leading-6 text-vetkathia-primary-dark">
+                          Precio total. Tras la valoración, si se recomienda este
+                          plan, abonarás {planKey === 'personalized' ? '30 €' : '70 €'} adicionales.
+                        </p>
+                      ) : null}
 
                       {plan.notIncludes ? (
                         <div className="rounded-3xl bg-vetkathia-surface p-5">
@@ -484,9 +492,9 @@ export function PlansPage() {
                 ¿No sabes cuál elegir?
               </h2>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-vetkathia-muted">
-                Si necesitas orientación inicial, empieza por la Valoración
-                Nutricional. Después completarás el cuestionario nutricional
-                y podrás reservar tu cita online.
+                La valoración inicial es el primer paso para todos los casos.
+                Después de la videocita se confirma si conviene avanzar con un
+                plan completo.
               </p>
               <Button
                 className="mt-7"
@@ -494,7 +502,7 @@ export function PlansPage() {
                 size="lg"
                 to="/contratar?plan=valuation"
               >
-                Contratar valoración nutricional
+                Reservar valoración inicial
               </Button>
             </div>
           </Card>

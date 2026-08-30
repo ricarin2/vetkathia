@@ -97,12 +97,12 @@ export function MobileStickyCTA() {
       <Button
         fullWidth
         onClick={() =>
-          trackCTAClick('Ver planes', 'mobile sticky cta')
+          trackCTAClick('Reservar valoración inicial', 'mobile sticky cta')
         }
         size="sm"
-        to="/#planes"
+        to="/contratar?plan=valuation"
       >
-        Ver planes
+        Reservar valoración
       </Button>
     </div>
   )

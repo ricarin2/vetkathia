@@ -52,6 +52,7 @@ const stripePaymentLinks: Record<IntegrationPlanKey, string> = {
 const checkoutApiUrl =
   import.meta.env.VITE_CHECKOUT_API_URL ?? '/api/create-checkout-session'
 const checkoutMode = readCheckoutMode(import.meta.env.VITE_CHECKOUT_MODE)
+const calComBookingUrl = import.meta.env.VITE_CAL_COM_BOOKING_URL ?? ''
 
 export const integrations = {
   analyticsEnabled: import.meta.env.VITE_ANALYTICS_ENABLED === 'true',
@@ -64,6 +65,11 @@ export const integrations = {
     import.meta.env.VITE_CALENDLY_URL_VALUATION ??
     '',
   calendlyUrls,
+  calComBookingUrl,
+  calComEnabled: readBooleanFlag(
+    import.meta.env.VITE_CAL_COM_ENABLED,
+    Boolean(calComBookingUrl.trim()),
+  ),
   calendlyEmbedMode: readCalendlyEmbedMode(
     import.meta.env.VITE_CALENDLY_EMBED_MODE,
   ),
@@ -83,6 +89,8 @@ export const integrations = {
 }
 
 export function getIntegrationStatus() {
+  const calComConfigured =
+    integrations.calComEnabled && Boolean(integrations.calComBookingUrl.trim())
   const calendlyConfiguredByPlan = {
     accompaniment:
       integrations.calendlyEnabled &&
@@ -116,6 +124,7 @@ export function getIntegrationStatus() {
     : 'No se puede activar la contratación real hasta completar responsable, privacidad, contacto legal y condiciones de cancelación/reembolso.'
 
   return {
+    calComConfigured,
     calendlyConfiguredByPlan,
     canAcceptPayments: checkoutConfigured && legalReady,
     canAcceptQuestionnaires: formConfigured || import.meta.env.DEV,

@@ -22,7 +22,6 @@ import {
   trackFAQOpen,
   trackViewHome,
 } from '../lib/analytics'
-import { scrollToHashTarget } from '../lib/scrollToHashTarget'
 import {
   Accordion,
   Button,
@@ -331,11 +330,11 @@ export function HomePage() {
                     className="sm:w-auto"
                     fullWidth
                     onClick={() =>
-                      trackCTAClick('Ver planes', 'home sobre mi')
+                      trackCTAClick('Reservar valoración inicial', 'home sobre mi')
                     }
-                    to="/#planes"
+                    to="/contratar?plan=valuation"
                   >
-                    Ver planes
+                    Reservar valoración inicial
                   </Button>
                 </div>
               </div>
@@ -383,27 +382,25 @@ export function HomePage() {
             />
             <div className="relative z-20">
               <h2 className="mx-auto max-w-3xl font-sans text-2xl font-black leading-tight text-vetkathia-text sm:text-3xl">
-                ¿Quieres saber qué plan de alimentación encaja mejor con tu
-                perro o gato?
+                Empieza por una valoración nutricional con contexto.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
-                Elige el plan que encaja con lo que necesitas ahora. Después
-                del pago completarás el cuestionario inicial para que Kathia
-                revise el caso con contexto.
+                Reserva una videocita inicial de 60 minutos. Tras el pago y la
+                reserva, completarás el cuestionario para que Kathia prepare
+                la consulta con contexto.
               </p>
               <Button
                 className="mt-7"
                 onClick={() => {
-                  trackCTAClick('Ver planes y contratar', 'home final')
-                  window.setTimeout(() => scrollToHashTarget('planes'), 0)
+                  trackCTAClick('Reservar valoración inicial', 'home final')
                 }}
                 rightIcon={
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 }
                 size="lg"
-                to="/#planes"
+                to="/contratar?plan=valuation"
               >
-                Ver planes y contratar
+                Reservar valoración inicial
               </Button>
             </div>
           </div>

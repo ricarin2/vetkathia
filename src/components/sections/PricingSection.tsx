@@ -25,14 +25,14 @@ type PlanVisualConfig = {
 }
 
 const homePlanCtaLabels: Record<PlanKey, string> = {
-  accompaniment: 'Contratar acompañamiento',
-  personalized: 'Contratar plan personalizado',
-  valuation: 'Contratar valoración nutricional',
+  accompaniment: 'Empezar por valoración inicial',
+  personalized: 'Empezar por valoración inicial',
+  valuation: 'Reservar valoración inicial',
 }
 
 const planDecisionCopy = {
   accompaniment: {
-    idealIf: 'Quieres aplicar cambios con revisión posterior y ajustes.',
+    idealIf: 'Tras la valoración, necesitas aplicar cambios con revisión posterior y ajustes.',
     visibleIncludes: [
       'Plan de alimentación individual',
       'Cantidades',
@@ -42,7 +42,7 @@ const planDecisionCopy = {
     ],
   },
   personalized: {
-    idealIf: 'Quieres un plan de alimentación completo con cantidades y transición.',
+    idealIf: 'Tras la valoración, necesitas un plan completo con cantidades y transición.',
     visibleIncludes: [
       'Plan de alimentación individual',
       'Cantidades',
@@ -50,7 +50,7 @@ const planDecisionCopy = {
     ],
   },
   valuation: {
-    idealIf: 'Quieres orientación inicial antes de cambiar la alimentación.',
+    idealIf: 'Quieres una valoración inicial por videollamada antes de decidir el siguiente paso.',
     visibleIncludes: [
       'Cuestionario inicial',
       'Revisión del caso',
@@ -252,7 +252,7 @@ export function PricingSection() {
                       }`}
                       fullWidth
                       onClick={() => trackPlanClick(plan.name)}
-                      to={`/contratar?plan=${planKey}`}
+                      to="/contratar?plan=valuation"
                       variant={plan.isRecommended ? 'primary' : 'outline'}
                     >
                       {homePlanCtaLabels[planKey]}
@@ -279,6 +279,13 @@ export function PricingSection() {
                       ))}
                     </ul>
                   </div>
+
+                  {planKey !== 'valuation' ? (
+                    <p className="mt-3 rounded-2xl bg-vetkathia-surface/62 px-3 py-2 text-xs font-semibold leading-5 text-vetkathia-primary-dark">
+                      Precio total. Si se recomienda después de la valoración,
+                      abonarás {planKey === 'personalized' ? '30 €' : '70 €'} adicionales.
+                    </p>
+                  ) : null}
 
                   <details className="mt-3 text-sm text-vetkathia-muted">
                     <summary className="cursor-pointer list-none text-sm font-semibold text-vetkathia-primary-dark underline decoration-vetkathia-border/70 underline-offset-4 transition-colors duration-200 hover:text-vetkathia-primary">

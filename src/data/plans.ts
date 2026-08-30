@@ -2,10 +2,11 @@ export const plans = [
   {
     bestFor:
       'Quieres orientación inicial antes de invertir en un plan de alimentación completo.',
-    cta: 'Contratar valoración nutricional',
+    cta: 'Reservar valoración inicial',
     description:
-      'Para orientación inicial. No incluye un plan completo ni cantidades detalladas.',
+      'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
     includes: [
+      'Videocita online de 60 minutos',
       'Cuestionario inicial',
       'Revisión del caso',
       'Orientación profesional',
@@ -21,7 +22,7 @@ export const plans = [
   {
     bestFor:
       'Quieres un plan de alimentación completo con cantidades, transición y recomendaciones que puedas aplicar.',
-    cta: 'Contratar plan personalizado',
+    cta: 'Empezar por valoración inicial',
     description: 'Para plan de alimentación completo con cantidades y transición.',
     includes: [
       'Plan de alimentación individual',
@@ -37,7 +38,7 @@ export const plans = [
   {
     bestFor:
       'Quieres aplicar el cambio con más seguridad y tener un marco claro para ajustes.',
-    cta: 'Contratar acompañamiento',
+    cta: 'Empezar por valoración inicial',
     description: 'Para quien quiere aplicar el cambio con más seguridad.',
     includes: [
       'Plan de alimentación individual',
@@ -54,7 +55,7 @@ export const plans = [
 export const plansFaq = [
   {
     content:
-      'Sí. La valoración nutricional está pensada para entender el punto de partida y decidir con más claridad antes de cambiar la alimentación.',
+      'Sí. La valoración nutricional inicial de 60 minutos es el primer paso para todos los casos y permite decidir con más claridad el siguiente paso.',
     id: 'valoracion',
     title: '¿Puedo empezar solo con valoración?',
   },
@@ -90,13 +91,13 @@ export const plansFaq = [
   },
   {
     content:
-      'Si buscas orientación inicial, empieza por la Valoración Nutricional. Si necesitas un plan de alimentación completo con cantidades y transición, elige el Plan Personalizado. Si quieres revisión posterior y ajustes, elige Acompañamiento.',
+      'Empiezas por la Valoración Nutricional. Después de la videocita, si se recomienda un plan completo, los 59 € ya abonados se descuentan del precio total.',
     id: 'no-se-plan',
     title: '¿Qué plan elijo si tengo dudas?',
   },
   {
     content:
-      'Sí. Para iniciar el servicio eliges un plan y completas el pago seguro con Stripe. Después rellenas el cuestionario nutricional y puedes reservar tu cita online con Calendly.',
+      'Sí. Primero reservas la valoración nutricional inicial y completas el pago previo con PayPal en Cal.com. Después rellenas el cuestionario nutricional antes de la videocita.',
     id: 'pago-web',
     title: '¿Se paga antes de empezar?',
   },

@@ -18,7 +18,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Si buscas orientación inicial, empieza por la Valoración Nutricional. Si necesitas un plan de alimentación completo con cantidades y transición, elige el Plan Personalizado. Si quieres revisión posterior y ajustes, elige Acompañamiento.',
+          'La Valoración Nutricional inicial de 60 minutos es el primer paso para todos los casos. Después de la videocita se define si conviene avanzar con un Plan Personalizado o con Acompañamiento.',
         id: 'no-se-plan',
         title: '¿Qué plan elijo si tengo dudas?',
       },
@@ -100,19 +100,19 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Eliges un plan, completas el pago seguro con Stripe, rellenas el cuestionario nutricional y reservas tu cita online con Calendly cuando la agenda está configurada para el plan correspondiente. Después preparo la valoración, el plan de alimentación o el acompañamiento contratado.',
+          'Reservas la Valoración Nutricional inicial de 60 minutos y completas el pago previo con PayPal en Cal.com. Después rellenas el cuestionario nutricional al menos 24 horas antes de la cita. Tras la valoración se decide si conviene avanzar con un plan completo.',
         id: 'contratacion-online',
         title: '¿Cómo funciona la contratación online?',
       },
       {
         content:
-          'Sí. Primero eliges plan y completas el pago. Después rellenas el cuestionario inicial. No se revisa el caso gratis antes de contratar.',
+          'Sí. Primero reservas y completas el pago de la valoración inicial. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
         id: 'pago-web',
         title: '¿Se paga antes de completar el cuestionario?',
       },
       {
         content:
-          'Después de pagar continúas con el cuestionario nutricional y, cuando corresponda, con la reserva de la cita online. Esa información me ayuda a preparar la consulta o revisión con contexto.',
+          'Después de reservar y pagar en Cal.com, completas el cuestionario nutricional al menos 24 horas antes de la videocita. Esa información ayuda a preparar la valoración con contexto.',
         id: 'despues-de-pagar',
         title: '¿Qué ocurre después de pagar?',
       },
@@ -180,25 +180,25 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'El pago se gestiona mediante Stripe. VetKathia no almacena los datos de tu tarjeta. Si la contratación online no está configurada en algún momento, la web debe indicarlo de forma clara antes de continuar.',
-        id: 'tarjeta-stripe',
-        title: '¿VetKathia guarda los datos de mi tarjeta?',
+          'El pago de la valoración se completa con PayPal dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
+        id: 'pago-paypal',
+        title: '¿VetKathia guarda mis datos de pago?',
       },
       {
         content:
-          'La cita online se reserva con Calendly cuando la agenda esté configurada para el plan correspondiente. Normalmente se hace después del pago, junto con el cuestionario nutricional.',
+          'La cita online se reserva en Cal.com al pagar la valoración inicial. Después se completa el cuestionario nutricional antes de la videocita.',
         id: 'reserva-cita',
         title: '¿Cuándo reservo la cita?',
       },
       {
         content:
-          'Puedes cambiar o cancelar la cita siguiendo las opciones disponibles en la confirmación de Calendly. Si necesitas moverla, lo ideal es hacerlo con la mayor antelación posible para liberar ese horario.',
+          'Puedes cambiar o cancelar la cita siguiendo las opciones disponibles en la confirmación de Cal.com. Si necesitas moverla, lo ideal es hacerlo con la mayor antelación posible para liberar ese horario.',
         id: 'cancelar-cita',
         title: '¿Puedo cambiar o cancelar mi cita?',
       },
       {
         content:
-          'Los datos de contacto y la información del cuestionario se usan para preparar el servicio contratado. VetKathia no envía datos clínicos a Stripe ni a Calendly; el cuestionario debe gestionarse mediante el formulario o backend configurado para ese fin.',
+          'Los datos de contacto y la información del cuestionario se usan para preparar la valoración. VetKathia no envía datos clínicos a PayPal ni a Cal.com; el cuestionario se gestiona mediante el formulario configurado para ese fin.',
         id: 'datos',
         title: '¿Cómo se tratan mis datos?',
       },

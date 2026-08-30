@@ -5,9 +5,9 @@ especializada en nutrición natural para perros y gatos.
 
 El objetivo es convertir tráfico de Instagram, TikTok, YouTube Shorts, Facebook
 Reels, Google y búsquedas en IA en contratación online de servicios de nutrición
-veterinaria: la persona entiende el servicio, compara planes, acepta
-condiciones, paga con Stripe, completa el cuestionario nutricional y reserva
-cita con Calendly cuando la agenda esté configurada.
+veterinaria: la persona entiende el servicio, compara los planes, reserva una
+valoración inicial, paga con PayPal en Cal.com y completa el cuestionario
+nutricional antes de la cita.
 
 La comunicación debe mantener un tono premium, cálido, profesional y sin claims
 médicos agresivos. No se comunica revisión gratuita previa.
@@ -15,8 +15,8 @@ médicos agresivos. No se comunica revisión gratuita previa.
 ## Flujo Actual
 
 ```txt
-tráfico externo -> home/planes -> contratar plan -> pago seguro con Stripe
--> cuestionario nutricional -> cita online con Calendly -> servicio contratado
+tráfico externo -> home/planes -> valoración inicial de 60 min -> Cal.com + PayPal
+-> cuestionario Formspree -> videocita -> recomendación manual del siguiente plan
 ```
 
 La web muestra planes y precios antes del cuestionario. El cuestionario recoge
@@ -28,18 +28,19 @@ corresponda.
 
 1. La persona llega desde redes sociales, Google, buscadores o IA.
 2. Entiende qué hace VetKathia y compara los planes.
-3. Elige Valoración Nutricional, Plan Personalizado o Plan con Acompañamiento.
-4. Revisa `/contratar`, acepta condiciones y confirma el plan.
-5. Paga online mediante Stripe, usando Payment Links o Checkout Sessions.
-6. Completa el cuestionario nutricional en un formulario propio, Formspree o
-   backend futuro.
-7. Agenda consulta o revisión con Calendly.
-8. Recibe la valoración, plan o acompañamiento según el servicio contratado.
+3. Reserva la Valoración Nutricional inicial de 60 minutos por 59 €.
+4. Elige horario y completa el pago previo con PayPal dentro de Cal.com.
+5. Completa el cuestionario nutricional con Formspree al menos 24 horas antes
+   de la cita.
+6. Recibe la valoración y, si procede, una recomendación manual de Plan
+   Personalizado o Acompañamiento.
+7. Si avanza, Kathia solicita manualmente por PayPal solo la diferencia: 30 €
+   para Plan Personalizado o 70 € para Acompañamiento.
 
-Stripe y Calendly se activan mediante variables de entorno. Si faltan enlaces,
-claves o textos legales, la web debe mostrar un estado claro de configuración y
-no simular una contratación correcta. No se deben pedir ni procesar datos de
-tarjeta directamente en React.
+Cal.com se activa mediante variables de entorno. Si faltan su URL o los textos
+legales, la web debe mostrar un estado claro de configuración y no simular una
+reserva correcta. No se deben pedir ni procesar datos de pago directamente en
+React. Stripe permanece preparado internamente para una futura reactivación.
 
 Si se usa Payment Links, el cliente solo redirige a URLs públicas configuradas
 por plan. Si se usa Checkout Sessions, el cliente inicia el checkout con
@@ -164,6 +165,10 @@ VITE_SITE_URL=
 VITE_CONTACT_EMAIL=vetkathia@gmail.com
 VITE_FORMSPREE_ENDPOINT=
 
+# Current launch: paid initial assessment booked through Cal.com + PayPal.
+VITE_CAL_COM_ENABLED=false
+VITE_CAL_COM_BOOKING_URL=
+
 VITE_CHECKOUT_ENABLED=
 VITE_CHECKOUT_MODE=payment_links
 VITE_STRIPE_PAYMENT_LINK_VALUATION=
@@ -203,6 +208,10 @@ STRIPE_PRICE_ACCOMPANIMENT=
   el footer. El contacto actual es `vetkathia@gmail.com`.
 - `VITE_FORMSPREE_ENDPOINT`: endpoint futuro para enviar solicitudes a
   Formspree o a un backend propio.
+- `VITE_CAL_COM_ENABLED` y `VITE_CAL_COM_BOOKING_URL`: activan el único
+  evento de Cal.com para la valoración inicial de 60 minutos. El evento debe
+  cobrar 59 € con PayPal y redirigir a
+  `/solicitar-valoracion?plan=valuation&source=calcom` tras la reserva.
 - `VITE_CALENDLY_ENABLED`: activa la agenda online cuando vale `true`.
 - `VITE_CALENDLY_URL_VALUATION`, `VITE_CALENDLY_URL_PERSONALIZED` y
   `VITE_CALENDLY_URL_ACCOMPANIMENT`: URLs públicas de Calendly por plan.
@@ -239,7 +248,7 @@ Si `VITE_FORMSPREE_ENDPOINT` no existe, el formulario solo simula el envío en
 desarrollo. En producción muestra un aviso de configuración y no redirige a
 `/gracias` con un falso éxito.
 
-## Variables De Entorno Para Stripe Y Calendly
+## Stripe Futuro Y Datos Clínicos
 
 En cliente solo se documentan y usan variables públicas `VITE_`. Las claves
 secretas de Stripe deben vivir únicamente en servidor, funciones serverless o
@@ -300,8 +309,8 @@ En Vercel, los handlers viven en `/api/create-checkout-session` y
 handlers a Netlify Functions y mantener la lectura de raw body para verificar la
 firma del webhook.
 
-Calendly debe recibir como máximo datos de contacto y atribución. La información
-clínica sensible debe enviarse por el cuestionario nutricional a Formspree,
+Cal.com debe recibir como máximo los datos necesarios para reservar. La
+información clínica sensible debe enviarse por el cuestionario nutricional a Formspree,
 endpoint propio o backend futuro.
 
 ## Rutas
@@ -336,7 +345,7 @@ endpoint propio o backend futuro.
 ## Integraciones Preparadas
 
 - Formulario listo para conectar a Formspree o backend propio.
-- Integración reutilizable de Calendly por plan, con fallback claro si falta URL.
+- Reserva inicial en Cal.com mediante una URL pública configurable.
 - Stripe Payment Links por plan mediante variables públicas
   `VITE_STRIPE_PAYMENT_LINK_*`.
 - Stripe Checkout Sessions opcional con endpoint serverless en
@@ -348,8 +357,8 @@ endpoint propio o backend futuro.
 - `src/lib/checkout.ts` redirige a Stripe desde cliente sin exponer claves
   secretas.
 
-No se piden datos de tarjeta dentro de la web. La contratación debe hacerse con
-Stripe alojado.
+No se piden datos de pago dentro de la web. El pago inicial se hace en PayPal
+dentro de Cal.com.
 
 ## Assets Y Contenido
 
@@ -367,13 +376,11 @@ Stripe alojado.
 ## Estados De Integración Y Fallbacks
 
 `src/lib/integrations.ts` expone `getIntegrationStatus()` para centralizar el
-estado de Stripe, Calendly, formulario y legales. La web debe fallar de forma
+estado de Cal.com, Stripe futuro, formulario y legales. La web debe fallar de forma
 explícita:
 
-- Sin Stripe configurado: mostrar “La contratación online no está configurada
-  todavía.” y no activar CTAs de pago.
-- Sin Calendly por plan: mostrar “La agenda online no está configurada para
-  este plan.”.
+- Sin Cal.com configurado: mostrar que la agenda se está preparando y no
+  activar la reserva.
 - Sin endpoint de formulario en producción: mostrar “El formulario no está
   configurado para recibir cuestionarios.” y no redirigir a `/gracias`.
 - Con legales, contacto o políticas pendientes y checkout activo: bloquear pagos
@@ -384,40 +391,22 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
 
 ## Tests Manuales Del Funnel
 
-- Sin Stripe: `VITE_CHECKOUT_ENABLED=true`, `VITE_CHECKOUT_MODE=payment_links` y
-  enlaces `VITE_STRIPE_PAYMENT_LINK_*` vacíos. Verifica que `/planes` y
-  `/contratar?plan=valuation` no muestran pago activo y enseñan el mensaje de
-  contratación no configurada.
-- Con Stripe Payment Links: `VITE_CHECKOUT_ENABLED=true`,
-  `VITE_CHECKOUT_MODE=payment_links`, `VITE_LEGAL_CONTENT_READY=true` y enlaces
-  `VITE_STRIPE_PAYMENT_LINK_*` completos. Verifica que “Pagar con Stripe”
-  redirige al enlace alojado de Stripe del plan.
-- Con Stripe Checkout Sessions: `VITE_CHECKOUT_ENABLED=true`,
-  `VITE_CHECKOUT_MODE=checkout_sessions`, `VITE_STRIPE_CONFIGURED=true`,
-  `VITE_LEGAL_CONTENT_READY=true`, `CHECKOUT_ENABLED=true`,
-  `LEGAL_CONTENT_READY=true` y variables `STRIPE_*` completas. Verifica que
-  “Pagar con Stripe” abre Checkout alojado.
-- Sin Calendly: deja vacío `VITE_CALENDLY_URL_VALUATION`. Verifica que
-  `/pago-completado?plan=valuation` y el cuestionario muestran el fallback de
-  agenda no configurada para ese plan.
+- Sin Cal.com: deja vacío `VITE_CAL_COM_BOOKING_URL`. Verifica que
+  `/contratar?plan=valuation` no activa la reserva y explica la configuración
+  pendiente.
+- Con Cal.com: activa `VITE_CAL_COM_ENABLED=true`, configura
+  `VITE_CAL_COM_BOOKING_URL` y `VITE_LEGAL_CONTENT_READY=true`. Comprueba que
+  la reserva abre Cal.com en una pestaña nueva y que el retorno con
+  `?plan=valuation&source=calcom` desbloquea el cuestionario.
 - Sin Form endpoint: deja vacío `VITE_FORMSPREE_ENDPOINT` y prueba build/preview
   en modo producción. El cuestionario debe bloquear el envío real y no llegar a
   `/gracias`.
-- Legales pendientes: `VITE_CHECKOUT_ENABLED=true`,
-  `VITE_LEGAL_CONTENT_READY=false` y Stripe configurado. En producción el botón
-  de pago debe quedar bloqueado; si se usa `/api`, el endpoint también debe
-  rechazar la creación de sesión si `LEGAL_CONTENT_READY` no vale `true`.
+- Legales pendientes: `VITE_CAL_COM_ENABLED=true`,
+  `VITE_LEGAL_CONTENT_READY=false` y URL de Cal.com configurada. En producción
+  el botón de reserva debe quedar bloqueado.
 - Contacto o políticas pendientes: prueba con `VITE_LEGAL_CONTENT_READY=true`
   pero `VITE_CONTACT_EMAIL` vacío o marcadores `[COMPLETAR: ...]` en
   `src/data/legal.ts`. La contratación debe seguir bloqueada.
-- Checkout cancelado: abre `/pago-cancelado?plan=valuation` y comprueba que no
-  crea lead falso, solo permite volver a planes o intentarlo de nuevo.
-- Retorno de Stripe con Checkout Sessions: abre
-  `/pago-completado?session_id=cs_test_123&plan=valuation` y verifica que no
-  afirma fulfillment de servidor; solo continúa con cuestionario y Calendly.
-- Retorno de Stripe con Payment Links: abre `/pago-completado?plan=valuation`
-  y verifica que la página permite continuar al cuestionario sin afirmar
-  verificación server-side.
 - Cuestionario enviado: con endpoint real configurado, envía un cuestionario y
   verifica la redirección a `/gracias?plan=...&questionnaire=sent`.
 - Urgencia no aceptada: intenta enviar el cuestionario sin aceptar el aviso de
@@ -432,11 +421,9 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
   equivalente revisado.
 - Legales completos y revisados: responsable, privacidad, cookies, condiciones,
   cancelación, cambios y reembolso.
-- Stripe configurado en el modo elegido: Payment Links por plan o Checkout
-  Sessions con Prices server-side.
-- Calendly configurado por plan.
+- Evento de Cal.com de 60 minutos configurado a 59 € con PayPal y retorno al
+  cuestionario de VetKathia.
 - Formulario configurado con `VITE_FORMSPREE_ENDPOINT` o backend real.
-- Webhook de Stripe probado si se usa Checkout Sessions.
 - Build limpio con `pnpm lint` y `pnpm build`.
 - Search Console configurado.
 - Sitemap enviado.
@@ -444,9 +431,9 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
 ## Próximos Pasos
 
 - Conectar formulario real.
-- Configurar Stripe Payment Links por plan o Checkout Sessions y webhook en
-  producción.
-- Configurar URLs reales de Calendly por plan.
+- Configurar el evento real de Cal.com y conectar PayPal.
+- Configurar una solicitud de pago PayPal manual para los 30 € o 70 €
+  posteriores a la valoración.
 - Añadir analítica.
 - Para SEO fuerte, considerar prerender estático o migración futura a Astro/Next
   si se quiere posicionar contenido orgánico.

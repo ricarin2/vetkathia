@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 
 import { mainNavigation, siteConfig } from '../../data/site'
 import { trackCTAClick } from '../../lib/analytics'
-import { scrollToHashTarget } from '../../lib/scrollToHashTarget'
 import { Button, Container } from '../ui'
 import { MobileNav } from './MobileNav'
 
@@ -48,14 +47,11 @@ export function Header() {
 
         <div className="hidden lg:block">
           <Button
-            onClick={() => {
-              trackCTAClick('Elegir plan', 'header desktop')
-              window.setTimeout(() => scrollToHashTarget('planes'), 0)
-            }}
+            onClick={() => trackCTAClick('Reservar valoración inicial', 'header desktop')}
             size="sm"
-            to="/#planes"
+            to="/contratar?plan=valuation"
           >
-            Elegir plan
+            Reservar valoración
           </Button>
         </div>
 
