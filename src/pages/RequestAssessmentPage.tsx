@@ -944,7 +944,7 @@ function ProcessBar({ currentStep }: { currentStep: number }) {
                 aria-current={isCurrent ? 'step' : undefined}
                 className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold ${
                   isCurrent || isComplete
-                    ? 'border-vetkathia-primary bg-vetkathia-primary text-white'
+                    ? 'border-vetkathia-primary-dark bg-vetkathia-primary-dark text-white'
                     : 'border-vetkathia-border bg-white text-vetkathia-primary-dark'
                 }`}
               >

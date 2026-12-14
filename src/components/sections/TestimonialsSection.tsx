@@ -57,7 +57,6 @@ export function TestimonialsSection() {
                   ? 'Ejemplos visuales de historias'
                   : 'Familias que revisaron la alimentación con más criterio.'
               }
-              variant="landing"
             >
               <p>
                 {hasDemoTestimonialCases

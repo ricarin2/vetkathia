@@ -38,7 +38,7 @@ export function SectionHeading({
   eyebrow,
   size = 'lg',
   title,
-  variant = 'landing',
+  variant = 'editorial',
   ...props
 }: SectionHeadingProps) {
   return (
@@ -51,7 +51,7 @@ export function SectionHeading({
       {...props}
     >
       {eyebrow ? (
-        <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark sm:text-sm">
+        <p className="mb-3 text-sm font-semibold text-vetkathia-primary-dark sm:text-base">
           {eyebrow}
         </p>
       ) : null}

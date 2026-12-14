@@ -52,7 +52,6 @@ export function RiskSection() {
             <SectionHeading
               eyebrow="Antes de cambiar, revisa"
               title="Errores frecuentes que podemos evitar."
-              variant="landing"
             >
               <p>
                 No se trata de asustar ni de frenar el cambio. Se trata de
