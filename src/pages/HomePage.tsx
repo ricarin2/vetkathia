@@ -272,7 +272,6 @@ export function HomePage() {
                 eyebrow="Sobre mí"
                 size="sm"
                 title="Nutricionista veterinaria para perros y gatos."
-                variant="landing"
               >
                 <p>
                   Soy Kathia, veterinaria enfocada en nutrición natural para

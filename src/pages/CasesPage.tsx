@@ -96,7 +96,7 @@ export function CasesPage() {
                     <button
                       className={`min-h-10 rounded-full px-4 text-sm font-bold transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-vetkathia-primary-dark/60 ${
                         isActive
-                          ? 'bg-vetkathia-primary text-white'
+                          ? 'bg-vetkathia-primary-dark text-white'
                           : 'border border-vetkathia-border bg-white text-vetkathia-text hover:border-vetkathia-primary hover:bg-vetkathia-background'
                       }`}
                       key={option.value}
