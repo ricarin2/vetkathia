@@ -142,7 +142,7 @@ export function PlansPage() {
           <div className="mx-auto max-w-3xl text-center" ref={heroRef}>
             <Badge tone="soft">Planes VetKathia</Badge>
             <h1
-              className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl"
+              className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl"
               data-reveal
             >
               Planes de nutrición natural veterinaria para perros y gatos
@@ -245,7 +245,7 @@ export function PlansPage() {
                   tone={plan.isRecommended ? 'highlight' : 'default'}
                 >
                   <div>
-                    <h2 className="font-sans text-2xl font-semibold leading-tight text-vetkathia-text sm:text-[1.7rem]">
+                    <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-[1.7rem]">
                       {plan.name}
                     </h2>
                     <p className="mt-4 font-sans text-[2.9rem] font-semibold leading-none tracking-normal text-vetkathia-primary-dark sm:text-[3.3rem]">
@@ -488,7 +488,7 @@ export function PlansPage() {
               <HelpCircle className="h-8 w-8" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl">
+              <h2 className="text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl">
                 ¿No sabes cuál elegir?
               </h2>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-vetkathia-muted">

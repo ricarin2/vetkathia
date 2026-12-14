@@ -1,7 +1,7 @@
 ---
 name: VetKathia
 version: "0.1 (borrador)"
-description: "Sistema visual de VetKathia: nutrición natural veterinaria online para perros y gatos, con foco en senior. Papel cálido como fondo, titulares en serif editorial, lectura en Inter y un único rosa de acción para el paso que importa."
+description: "Sistema visual de VetKathia: nutrición natural veterinaria online para perros y gatos, con foco en senior. Papel cálido como fondo, titulares en Inter 800 compacta, lectura en Inter y un único rosa de acción para el paso que importa."
 source: "Tokens tomados de src/styles/globals.css y src/components/ui/* (repo ricarin2/vetkathia, main @ 6b2b8ae). Estructura y principios inspirados en el análisis de Oura de awesome-design-md, sin copiar sus colores, textos ni tipografías."
 
 colors:
@@ -18,8 +18,12 @@ colors:
 
 typography:
   display:
+    family: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    weights: [800]
+    letter-spacing: "-0.03em a -0.035em"
+  logo:
     family: "'Cormorant Garamond', 'Playfair Display', Georgia, serif"
-    weights: [500, 600]
+    weights: [600]
   body:
     family: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
     weights: [400, 500, 600, 700]
@@ -57,7 +61,7 @@ shadows:
 
 ## 1. Idea
 
-La web tiene que sentirse como **la consulta tranquila de una veterinaria de confianza**, no como una startup ni como una tienda. Papel cálido, mucho aire, titulares serenos en serif y texto muy legible. El color se gasta en un solo sitio: el botón que lleva al siguiente paso.
+La web tiene que sentirse como **la consulta tranquila de una veterinaria de confianza**, no como una startup ni como una tienda. Papel cálido, mucho aire, titulares claros y gruesos y texto muy legible. El color se gasta en un solo sitio: el botón que lleva al siguiente paso.
 
 Qué tiene que entender el cliente en cada pantalla, en este orden (de `AGENTS.md`):
 1. Qué hace VetKathia.
@@ -96,14 +100,14 @@ El diseño viene después de eso. Si una sección no ayuda a responder una de es
 
 ## 3. Tipografía
 
-- **Titulares de la home:** Inter 800, interletra ajustada (`tracking-[-0.035em]`), con una palabra clave en `primary-dark`. Decisión de Ricardo (14/12/2026) para que la portada se vea más directa y menos "hecha por IA".
-- **Titulares editoriales (resto de páginas, de momento):** Cormorant Garamond 500–600 (ya se carga desde Google Fonts, licencia libre OFL). Pendiente decidir si se pasan también a Inter 800.
+- **Titulares (toda la web):** Inter 800, interletra ajustada (`tracking-[-0.03em]` a `-0.035em`), con una palabra clave en `primary-dark` cuando ayude. Decisión de Ricardo (14/12/2026) para que la web se vea más directa y menos "hecha por IA". `SectionHeading` aplica este estilo en sus dos variantes.
+- **Cormorant Garamond** queda solo para el logotipo "VetKathia" del header y del footer.
 - **Lectura y UI:** Inter 400–600 (licencia libre OFL).
 - No hay ninguna tipografía de pago en el sistema. Si en algún momento se quisiera un serif más contrastado al estilo editorial, las alternativas libres son Fraunces o Newsreader, pero **no hace falta cambiar**.
-- La serif nunca baja de ~24 px ni se usa para párrafos: a tamaños pequeños pierde legibilidad.
+- La serif (solo logotipo) nunca se usa para párrafos ni títulos.
 - Interlineado de lectura generoso (1,75), líneas de 60–75 caracteres (`max-w-2xl`/`max-w-3xl`).
 
-**Decisión aplicada:** `SectionHeading` usa la variante `editorial` (Cormorant) por defecto. La variante `landing` (Inter 900) sigue disponible para casos puntuales.
+**Decisión aplicada:** todos los titulares en Inter 800 (ver arriba).
 
 ## 4. Composición y ritmo
 
@@ -140,7 +144,7 @@ Tres tonos: `default` (blanco), `warm` (crema), `highlight` (borde rosa y sombra
 
 ### Encabezados de sección (`SectionHeading`)
 
-Titular en serif + párrafo en `muted`. La etiqueta superior (`eyebrow`) es opcional: va en tamaño normal, sin mayúsculas, en `primary-dark`. Usarla solo donde oriente de verdad (por ejemplo "Planes" o "Preguntas frecuentes"), no en cada sección.
+Titular en Inter 800 + párrafo en `muted`. La etiqueta superior (`eyebrow`) es opcional: va en tamaño normal, sin mayúsculas, en `primary-dark`. Usarla solo donde oriente de verdad (por ejemplo "Planes" o "Preguntas frecuentes"), no en cada sección.
 
 ### Formularios (`Input`, `Select`, `Textarea`, `Checkbox`)
 
@@ -155,7 +159,7 @@ Sutil y opcional: aparición de secciones con 6 px de desplazamiento y fundido d
 ### Sí
 - Fondo `background` por defecto; blanco solo para lo elevado.
 - Un único botón `primary` por vista, con verbo claro ("Reservar valoración").
-- Titulares en Cormorant, lectura en Inter.
+- Titulares en Inter 800 compacta, lectura en Inter.
 - Mucho aire entre secciones; una idea por bloque.
 - Fotos reales con consentimiento; texto alternativo descriptivo.
 - Copy de `AGENTS.md`: "Natural no significa improvisado", "Depende del caso", "Antes de cambiar, revisa".

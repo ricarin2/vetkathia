@@ -45,7 +45,7 @@ export function CheckoutPage() {
         <Container size="md">
           <div className="mx-auto max-w-3xl text-center">
             <Badge tone="soft">Primer paso</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Reserva tu valoración nutricional inicial
             </h1>
             <p className="mt-6 text-lg leading-8 text-vetkathia-muted">
@@ -62,11 +62,11 @@ export function CheckoutPage() {
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
                       Valoración Nutricional
                     </p>
-                    <h2 className="mt-2 font-sans text-3xl font-semibold leading-tight text-vetkathia-text">
+                    <h2 className="mt-2 font-sans text-3xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
                       Videocita inicial de 60 minutos
                     </h2>
                   </div>
-                  <p className="font-sans text-5xl font-semibold leading-none text-vetkathia-primary-dark">
+                  <p className="shrink-0 whitespace-nowrap font-sans text-5xl font-extrabold tabular-nums tracking-[-0.03em] leading-none text-vetkathia-primary-dark">
                     59 €
                   </p>
                 </div>
@@ -85,7 +85,7 @@ export function CheckoutPage() {
               </Card>
 
               <Card className="border-vetkathia-border/80 bg-white/90 shadow-card">
-                <h2 className="font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+                <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
                   Si después necesitas un plan completo
                 </h2>
                 <p className="mt-3 leading-7 text-vetkathia-muted">
@@ -122,7 +122,7 @@ export function CheckoutPage() {
             </div>
 
             <Card className="border-vetkathia-primary/35 bg-white/94 shadow-soft" tone="highlight">
-              <h2 className="font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+              <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
                 Cómo reservar
               </h2>
               <ol className="mt-5 grid gap-4">

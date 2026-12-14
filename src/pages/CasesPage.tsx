@@ -58,7 +58,7 @@ export function CasesPage() {
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark sm:text-sm">
               {isDemoMode ? 'Demo visual' : 'Historias reales'}
             </p>
-            <h1 className="mx-auto mt-3 max-w-3xl font-sans text-[2rem] font-black leading-tight text-vetkathia-text sm:text-4xl lg:text-[3rem]">
+            <h1 className="mx-auto mt-3 max-w-3xl font-sans text-[2rem] font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-4xl lg:text-[3rem]">
               {isDemoMode
                 ? 'Ejemplos visuales de casos'
                 : hasPublicTestimonialCases
@@ -131,7 +131,7 @@ export function CasesPage() {
               className="mx-auto h-8 w-8 text-vetkathia-primary-dark"
               aria-hidden="true"
             />
-            <h2 className="mt-4 font-sans text-2xl font-black leading-tight text-vetkathia-text sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-3xl">
               ¿Quieres revisar su caso con calma?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted">
@@ -162,7 +162,7 @@ function EmptyCases() {
       >
         <PawPrint className="h-7 w-7" />
       </div>
-      <h2 className="mt-5 font-sans text-2xl font-black leading-tight text-vetkathia-text">
+      <h2 className="mt-5 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
         Aún no hay casos reales publicados.
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">

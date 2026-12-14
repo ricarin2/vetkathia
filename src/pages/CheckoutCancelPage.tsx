@@ -40,7 +40,7 @@ export function CheckoutCancelPage() {
         <Container size="md">
           <Card className="text-center shadow-soft">
             <Badge tone="soft">Checkout</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl">
               Pago no completado
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-vetkathia-muted">

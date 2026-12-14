@@ -36,7 +36,7 @@ export function FaqPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Badge tone="soft">Dudas frecuentes</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Preguntas frecuentes sobre nutrición natural veterinaria para
               perros y gatos
             </h1>

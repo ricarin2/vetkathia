@@ -14,14 +14,14 @@ type SectionHeadingProps = HTMLAttributes<HTMLDivElement> & {
 
 const headingSizeClasses = {
   editorial: {
-    lg: 'font-serif text-[1.95rem] font-semibold sm:text-4xl lg:text-[3rem]',
-    md: 'font-serif text-[1.85rem] font-semibold sm:text-3xl lg:text-[2.5rem]',
-    sm: 'font-serif text-[1.55rem] font-semibold sm:text-2xl lg:text-[2rem]',
+    lg: 'font-sans text-[2rem] font-extrabold tracking-[-0.035em] sm:text-4xl lg:text-[3rem]',
+    md: 'font-sans text-[1.8rem] font-extrabold tracking-[-0.035em] sm:text-3xl lg:text-[2.5rem]',
+    sm: 'font-sans text-[1.55rem] font-extrabold tracking-[-0.03em] sm:text-2xl lg:text-[2rem]',
   },
   landing: {
-    lg: 'font-sans text-[2rem] font-black sm:text-4xl lg:text-[3rem]',
-    md: 'font-sans text-[1.8rem] font-black sm:text-3xl lg:text-[2.45rem]',
-    sm: 'font-sans text-[1.55rem] font-black sm:text-2xl lg:text-[2rem]',
+    lg: 'font-sans text-[2rem] font-extrabold tracking-[-0.035em] sm:text-4xl lg:text-[3rem]',
+    md: 'font-sans text-[1.8rem] font-extrabold tracking-[-0.035em] sm:text-3xl lg:text-[2.45rem]',
+    sm: 'font-sans text-[1.55rem] font-extrabold tracking-[-0.03em] sm:text-2xl lg:text-[2rem]',
   },
 }
 
