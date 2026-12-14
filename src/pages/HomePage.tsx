@@ -1,4 +1,11 @@
-import { ArrowRight, Check } from 'lucide-react'
+import {
+  ArrowRight,
+  Check,
+  ClipboardCheck,
+  HeartPulse,
+  ShieldCheck,
+  Video,
+} from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
@@ -31,6 +38,13 @@ const visibleHomeFaqIds = ['no-se-plan', 'pago-web', 'veterinario', 'gatos']
 const visibleHomeFaq = visibleHomeFaqIds
   .map((id) => homeFaq.find((item) => item.id === id))
   .filter(Boolean) as typeof homeFaq
+
+const heroFacts = [
+  { description: 'Online, desde casa', icon: Video, label: 'Videocita 60\u00a0min' },
+  { description: 'Valoración inicial', icon: ClipboardCheck, label: '59\u00a0€' },
+  { description: 'También senior', icon: HeartPulse, label: 'Perros y gatos' },
+  { description: 'Sin recetas estándar', icon: ShieldCheck, label: 'Plan adaptado' },
+]
 
 const forWhoRows = [
   {
@@ -151,62 +165,91 @@ function Ficha({
 function Hero() {
   return (
     <section
-      className="relative px-5 pb-10 pt-4 sm:px-8 sm:pt-8 lg:px-10 lg:pb-20 lg:pt-12"
+      className="relative px-5 pb-10 pt-6 sm:px-8 sm:pb-14 sm:pt-12 lg:px-10 lg:pb-20 lg:pt-14"
       id="nutricion"
     >
-      <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
-        <figure className="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
-          <img
-            alt={kathiaAlt}
-            className="aspect-[16/10] w-full object-cover object-[50%_22%] sm:aspect-[16/9] lg:aspect-[4/5] lg:object-[50%_30%]"
-            decoding="async"
-            fetchPriority="high"
-            height="1200"
-            src={kathiaPhoto}
-            width="900"
-          />
-        </figure>
-
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
         <div>
-          <p className="text-[0.95rem] font-semibold text-vetkathia-primary-dark">
-            Veterinaria colegiada · Consulta online
+          <p className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-vetkathia-primary-dark">
+            <Video className="h-5 w-5" aria-hidden="true" />
+            Consulta online con veterinaria colegiada
           </p>
 
-          <h1 className="mt-3 font-sans text-[2.3rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-vetkathia-text min-[380px]:text-[2.5rem] sm:text-[3.5rem] lg:text-[3.9rem]">
-            Una veterinaria revisa lo que come tu{' '}
-            <span className="underline decoration-vetkathia-primary decoration-[0.09em] underline-offset-[0.14em]">
-              perro o gato
-            </span>
+          <h1 className="mt-4 font-sans text-[2.35rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-vetkathia-text min-[380px]:text-[2.6rem] sm:text-[3.75rem] lg:text-[4rem] xl:text-[4.25rem]">
+            Nutrición natural veterinaria para{' '}
+            <em className="not-italic text-vetkathia-primary-dark">perros y gatos</em>
           </h1>
 
-          <p className="mt-4 max-w-xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Videollamada de 60&nbsp;minutos para revisar su alimentación y decidir
-            el siguiente paso. Natural, pero con criterio.
+          <p className="mt-4 max-w-xl text-[1rem] leading-[1.6] text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Te ayudo a mejorar la alimentación de tu perro o gato con un plan
+            realista, adaptado a su especie, edad, salud, digestión y rutina.
           </p>
 
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
             <BookButton className="w-full sm:w-auto" location="hero" />
-            <TextLink className="self-center sm:self-auto" to="#como-funciona">
+            <TextLink className="max-sm:hidden" to="#como-funciona">
               Cómo funciona
             </TextLink>
           </div>
 
-          <p className="mt-5 text-sm leading-6 text-vetkathia-muted">
-            <span className="font-semibold text-vetkathia-text">Kathia</span>
-            {collegiate ? <> · Colegiada {collegiate}</> : null}
-            {publicTestimonialCases.length > 0 ? (
-              <>
-                {' · '}
-                <a
-                  className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
-                  href="#casos"
-                >
-                  {publicTestimonialCases.length}&nbsp;historias de familias
-                </a>
-              </>
-            ) : null}
-          </p>
+          <div className="mt-5 flex items-center gap-3 text-sm text-vetkathia-muted">
+            <img
+              alt=""
+              className="aspect-square h-11 w-11 shrink-0 rounded-full object-cover object-[50%_18%] ring-2 ring-white"
+              height="44"
+              src={kathiaPhoto}
+              width="44"
+            />
+            <p className="leading-5">
+              <strong className="font-semibold text-vetkathia-text">Kathia</strong>
+              {collegiate ? <>, veterinaria colegiada {collegiate}</> : ', veterinaria'}
+              {publicTestimonialCases.length > 0 ? (
+                <>
+                  <br />
+                  <a
+                    className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
+                    href="#casos"
+                  >
+                    {publicTestimonialCases.length}&nbsp;historias reales de familias
+                  </a>
+                </>
+              ) : null}
+            </p>
+          </div>
+
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-vetkathia-border pt-5 lg:mt-10">
+            {heroFacts.map(({ description, icon: Icon, label }) => (
+              <li className="flex items-start gap-2.5" key={label}>
+                <Icon
+                  className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-[0.95rem] font-semibold leading-tight text-vetkathia-text">
+                    {label}
+                  </p>
+                  <p className="mt-0.5 text-[0.85rem] leading-5 text-vetkathia-muted">
+                    {description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <figure className="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
+          <img
+            alt={kathiaAlt}
+            className="aspect-[4/3] w-full object-cover object-[50%_22%] sm:aspect-[16/10] lg:aspect-[4/5] lg:object-[50%_30%]"
+            decoding="async"
+            height="1200"
+            src={kathiaPhoto}
+            width="900"
+          />
+          <figcaption className="absolute bottom-3 left-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-vetkathia-text sm:left-4">
+            Kathia, veterinaria colegiada
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
@@ -476,7 +519,7 @@ function FinalCta() {
             Cuéntame cómo come ahora. Lo vemos en 60&nbsp;minutos.
           </h2>
           <p className="mt-4 max-w-2xl leading-7 text-vetkathia-text/85">
-            Reservas, pagas en Cal.com y te llega un cuestionario corto para que
+            Reservas y pagas en Cal.com. Después rellenas un cuestionario para que
             prepare la cita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />

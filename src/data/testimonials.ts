@@ -54,16 +54,16 @@ export const testimonialCases: TestimonialCase[] = [
     guardianLabel: 'Alberto A. · Tutor de Thunder',
     hasConsent: true,
     homeQuote:
-      'Con la dieta cocinada, su familia refirió una mejora clara de las diarreas.',
+      'Con la dieta cocinada, su familia notó una mejora clara de las diarreas.',
     id: 'thunder',
     observedChange:
-      'Su familia refirió una mejora clara de las diarreas tras empezar la dieta cocinada.',
+      'Su familia notó una mejora clara de las diarreas tras empezar la dieta cocinada.',
     photoAlt: 'Thunder, perro compartido por su familia',
     photoSrc: '/images/cases/thunder.png',
     petName: 'Thunder',
     quoteMode: 'summary',
     shortQuote:
-      'La familia de Thunder estaba preocupada por diarreas recurrentes asociadas a distintos piensos. Tras revisar la alimentación y aplicar una dieta cocinada, refirió una mejora clara.',
+      'La familia de Thunder estaba preocupada por diarreas recurrentes asociadas a distintos piensos. Tras revisar la alimentación y aplicar una dieta cocinada, notó una mejora clara.',
     species: 'perro',
   },
   {

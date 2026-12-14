@@ -1,15 +1,15 @@
 export const plans = [
   {
     bestFor:
-      'Quieres orientación inicial antes de invertir en un plan de alimentación completo.',
+      'Es el primer paso para todos: revisamos su caso antes de cambiar nada.',
     cta: 'Reservar valoración inicial',
     description:
       'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
     includes: [
       'Videocita online de 60 minutos',
-      'Cuestionario inicial',
-      'Revisión del caso',
-      'Orientación profesional',
+      'Cuestionario previo para preparar la cita',
+      'Revisión de lo que come ahora y cómo le sienta',
+      'Orientación sobre qué cambiar primero',
     ],
     name: 'Valoración Nutricional',
     notIncludes: [
@@ -55,12 +55,6 @@ export const plans = [
 export const plansFaq = [
   {
     content:
-      'Sí. La valoración nutricional inicial de 60 minutos es el primer paso para todos los casos y permite decidir con más claridad el siguiente paso.',
-    id: 'valoracion',
-    title: '¿Puedo empezar solo con valoración?',
-  },
-  {
-    content:
       'El plan personalizado y el plan con acompañamiento incluyen cantidades y un plan de alimentación claro. La valoración inicial no incluye un plan completo ni cantidades detalladas.',
     id: 'cantidades',
     title: '¿El plan incluye cantidades?',
@@ -73,15 +67,9 @@ export const plansFaq = [
   },
   {
     content:
-      'Sí, en el plan con acompañamiento. El plan personalizado incluye el plan de alimentación, y el seguimiento ampliado queda reservado para el plan superior.',
+      'Sí, en el Plan con Acompañamiento: incluye una revisión posterior y ajustes del plan. El Plan Personalizado incluye el plan completo, sin revisión posterior.',
     id: 'seguimiento',
     title: '¿Hay seguimiento?',
-  },
-  {
-    content:
-      'El plazo se confirma según el caso y el plan elegido. La idea es que sepas qué esperar antes de empezar.',
-    id: 'entrega',
-    title: '¿Cuánto tarda la entrega?',
   },
   {
     content:
