@@ -78,6 +78,14 @@ React Hook Form + Zod, Framer Motion, GSAP. No migrar de stack ni rehacer la web
 - No copies un `DESIGN.md` de otra marca. Si hace falta, crea uno propio desde los tokens.
 - Copy: sigue las frases sí/no de `AGENTS.md`. No afirmes en la web servicios que no estén confirmados.
 
+Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión):
+- Plugin `frontend-design` (activado en `.claude/settings.json`): para crear o rediseñar UI.
+  Sus criterios estéticos no mandan sobre los tokens y reglas de esta sección.
+- Skill `web-design-guidelines` (`.claude/skills/`, versión fijada en `skills-lock.json`): auditar accesibilidad/UX.
+  Sus reglas de copy (Title Case, segunda persona en inglés) no aplican: manda el tono de `AGENTS.md`.
+- Skill `playwright-cli` + CLI `playwright-cli` (en la nube lo instala `.claude/hooks/session-start.sh`):
+  abrir `pnpm dev` y revisar rutas en móvil y escritorio. Su salida va a `.playwright-cli/` (ignorada en git).
+
 ## Legal y seguridad (bloqueante)
 
 - Las legales (`src/data/legal.ts`) tienen placeholders `[COMPLETAR: …]` y no hay banner de cookies.
