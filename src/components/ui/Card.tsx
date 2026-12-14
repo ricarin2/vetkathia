@@ -13,7 +13,7 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
 
 const toneClasses: Record<CardTone, string> = {
   default: 'border-vetkathia-border/55 bg-white/94',
-  warm: 'border-vetkathia-border/55 bg-[#FFFDFB]',
+  warm: 'border-vetkathia-border/55 bg-vetkathia-cream',
   highlight: 'border-vetkathia-primary/24 bg-white shadow-soft',
 }
 

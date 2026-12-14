@@ -1,8 +1,13 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 
 import { mainNavigation } from '../../data/site'
+import { hasPublicTestimonialCases } from '../../data/testimonials'
+import { trackCTAClick } from '../../lib/analytics'
+import { integrations } from '../../lib/integrations'
+import { Button } from '../ui'
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -51,14 +56,15 @@ export function MobileNav() {
       }
     }
 
-    const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>('a')
-    firstLink?.focus()
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', handleKeyDown)
     document.addEventListener('pointerdown', handlePointerDown)
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('pointerdown', handlePointerDown)
+      document.body.style.overflow = previousOverflow
     }
   }, [isOpen])
 
@@ -68,7 +74,7 @@ export function MobileNav() {
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Cerrar navegación' : 'Abrir navegación'}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-vetkathia-border bg-white/90 text-vetkathia-text shadow-card transition-[background-color,border-color,box-shadow] duration-[450ms] ease-out hover:bg-vetkathia-surface focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-vetkathia-border bg-white/90 text-vetkathia-text shadow-card transition-[background-color,border-color,box-shadow] duration-[450ms] ease-out hover:bg-vetkathia-surface focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
         onClick={() => setIsOpen((current) => !current)}
         ref={triggerRef}
         type="button"
@@ -76,36 +82,60 @@ export function MobileNav() {
         {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
-      {isOpen ? (
-        <>
-          <button
-            aria-label="Cerrar menú móvil"
-            className="fixed inset-0 z-40 cursor-default bg-vetkathia-text/18 backdrop-blur-[2px]"
-            onClick={() => setIsOpen(false)}
-            type="button"
-          />
-          <div
-            className="fixed inset-x-4 top-[5.25rem] z-50 mx-auto max-w-sm rounded-[1.75rem] border border-vetkathia-border bg-white/96 p-4 shadow-soft"
-            id="mobile-navigation"
-            ref={menuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navegación móvil"
-          >
-            <nav aria-label="Navegación móvil" className="grid gap-1">
-              {mainNavigation.map((item) => (
-                <Link
-                  className="rounded-2xl px-4 py-3 text-base font-semibold text-vetkathia-text transition-[background-color,color] duration-[240ms] ease-out hover:bg-vetkathia-surface focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
-                  key={item.href}
-                  onClick={() => setIsOpen(false)}
-                  to={item.href}
+      {/* Portal: el header usa backdrop-blur, que convierte a sus hijos fixed en relativos a él */}
+      {isOpen ? createPortal(
+        <div
+          className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col overflow-y-auto overscroll-contain bg-vetkathia-background px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-4 motion-safe:animate-[mobile-nav-in_200ms_ease-out] sm:top-[4.75rem] sm:px-8"
+          id="mobile-navigation"
+          ref={menuRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navegación móvil"
+        >
+          <nav aria-label="Navegación móvil" className="border-t border-vetkathia-text/80">
+            {[
+              ...mainNavigation,
+              ...(hasPublicTestimonialCases
+                ? [{ href: '/casos', label: 'Historias de familias' }]
+                : []),
+            ].map((item) => (
+              <Link
+                className="flex min-h-14 items-center border-b border-vetkathia-border text-xl font-bold tracking-[-0.01em] text-vetkathia-text transition-colors duration-200 hover:text-vetkathia-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+                key={item.href}
+                onClick={() => setIsOpen(false)}
+                to={item.href}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-auto pt-8">
+            <Button
+              fullWidth
+              onClick={() => {
+                trackCTAClick('Reservar valoración inicial', 'mobile nav')
+                setIsOpen(false)
+              }}
+              size="lg"
+              to="/contratar?plan=valuation"
+            >
+              Reservar valoración · 59&nbsp;€
+            </Button>
+            {integrations.contactEmail ? (
+              <p className="mt-4 text-center text-sm text-vetkathia-muted">
+                ¿Dudas? Escríbeme a{' '}
+                <a
+                  className="font-semibold text-vetkathia-primary-dark underline underline-offset-2"
+                  href={`mailto:${integrations.contactEmail}`}
                 >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+                  {integrations.contactEmail}
+                </a>
+              </p>
+            ) : null}
           </div>
-        </>
+        </div>,
+        document.body,
       ) : null}
     </div>
   )

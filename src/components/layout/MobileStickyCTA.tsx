@@ -99,10 +99,10 @@ export function MobileStickyCTA() {
         onClick={() =>
           trackCTAClick('Reservar valoración inicial', 'mobile sticky cta')
         }
-        size="sm"
+        size="md"
         to="/contratar?plan=valuation"
       >
-        Reservar valoración
+        Reservar valoración · 59&nbsp;€
       </Button>
     </div>
   )

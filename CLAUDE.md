@@ -3,8 +3,8 @@
 Web de VetKathia: nutrición natural veterinaria 100 % online para perros y gatos (España).
 Live: https://vetkathia.vercel.app/ · Repo: `ricarin2/vetkathia`, rama `main`.
 
-Lee también `README.md` (setup, variables, estructura) y `AGENTS.md` (marca, tono, UX).
-`AGENTS.md` está desactualizado en pagos y reserva: describe Stripe + Calendly, pero el flujo
+Lee también `README.md` (setup, variables, estructura) y `DESIGN.md` (sistema visual).
+`AGENTS.md` está desactualizado (pagos, reserva, tono y colores): no lo uses como fuente. El flujo
 actual es **Cal.com + PayPal**. Si el código contradice cualquier documento, manda el código:
 dilo explícitamente, no lo asumas.
 
@@ -70,20 +70,24 @@ React Hook Form + Zod, Framer Motion, GSAP. No migrar de stack ni rehacer la web
 ## Diseño
 
 - Tokens reales en `src/styles/globals.css` (`@theme`, prefijo `vetkathia-`). Úsalos; no inventes paleta.
-  Si `AGENTS.md` y `globals.css` difieren, manda `globals.css`.
-- Titulares Cormorant Garamond, cuerpo Inter. Mobile-first, CTA visible, buen contraste, sin bloques repetidos.
+  Si `DESIGN.md` y `globals.css` difieren, manda `globals.css`.
+- Titulares en Inter 800 (decisión de Ricardo, 14/12/2026); Cormorant Garamond solo en el logotipo; cuerpo Inter.
+  Móvil primero: casi todo el tráfico llega desde el móvil y ninguna mejora de escritorio puede empeorarlo.
+  CTA visible, buen contraste, sin bloques repetidos. El rosa (`primary-dark`) es para la acción, no para fondos.
 - Objetivo: que parezca profesional y **no hecha por IA**. Evita: tarjetas idénticas con sombra gris en serie,
   etiquetas en mayúsculas sobre cada título, degradados morados, plantillas genéricas.
 - Referencia de claridad (no copiar diseño ni textos): https://paulasocialmedia.netlify.app/ —
   primero qué entiende el cliente y qué hace después; luego el diseño.
 - No copies un `DESIGN.md` de otra marca. Si hace falta, crea uno propio desde los tokens.
-- Copy: sigue las frases sí/no de `AGENTS.md`. No afirmes en la web servicios que no estén confirmados.
+- Tono: español de España, cercano y profesional; veterinaria de confianza, no tienda ni startup; sin claims
+  médicos absolutos ni promesas de curas; recordar que no sustituye urgencias ni al veterinario habitual.
+  No afirmes en la web servicios, títulos ni cifras que no estén confirmados.
 
 Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión):
 - Plugin `frontend-design` (activado en `.claude/settings.json`): para crear o rediseñar UI.
   Sus criterios estéticos no mandan sobre los tokens y reglas de esta sección.
 - Skill `web-design-guidelines` (`.claude/skills/`, versión fijada en `skills-lock.json`): auditar accesibilidad/UX.
-  Sus reglas de copy (Title Case, segunda persona en inglés) no aplican: manda el tono de `AGENTS.md`.
+  Sus reglas de copy (Title Case, segunda persona en inglés) no aplican: manda el tono de este archivo.
 - Skill `playwright-cli` + CLI `playwright-cli` (en la nube lo instala `.claude/hooks/session-start.sh`):
   abrir `pnpm dev` y revisar rutas en móvil y escritorio. Su salida va a `.playwright-cli/` (ignorada en git).
 
@@ -100,5 +104,5 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
    y distingue implementado / preparado / pendiente.
 3. Sin dependencias nuevas salvo necesidad clara. Propón antes cualquier cambio estructural.
 4. **Pide confirmación antes de tocar pagos, legales o dominio.**
-5. Git: trabaja en `main`; tras validar, commit y push a `origin/main` (como pide `AGENTS.md`),
-   salvo que Ricardo pida otra cosa.
+5. Git: trabaja en `main`; tras validar, commit y push a `origin/main`, salvo que Ricardo pida otra cosa
+   (los cambios grandes van por rama y PR).

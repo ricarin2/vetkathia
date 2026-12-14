@@ -23,7 +23,7 @@ const toneClasses: Record<SectionTone, string> = {
   default: 'bg-vetkathia-background',
   surface: 'bg-vetkathia-surface',
   white: 'bg-white',
-  cream: 'bg-[#FFFDFB]',
+  cream: 'bg-vetkathia-cream',
   none: '',
 }
 

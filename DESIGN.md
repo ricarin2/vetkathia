@@ -1,13 +1,13 @@
 ---
 name: VetKathia
-version: "0.1 (borrador)"
+version: "0.2"
 description: "Sistema visual de VetKathia: nutrición natural veterinaria online para perros y gatos, con foco en senior. Papel cálido como fondo, titulares en Inter 800 compacta, lectura en Inter y un único rosa de acción para el paso que importa."
-source: "Tokens tomados de src/styles/globals.css y src/components/ui/* (repo ricarin2/vetkathia, main @ 6b2b8ae). Estructura y principios inspirados en el análisis de Oura de awesome-design-md, sin copiar sus colores, textos ni tipografías."
+source: "Tokens tomados de src/styles/globals.css y src/components/ui/* (repo ricarin2/vetkathia). Documento propio de la marca."
 
 colors:
   background: "#fff9f6"      # --color-vetkathia-background · fondo por defecto
   surface: "#fff5f0"         # --color-vetkathia-surface · bandas alternas, hover suave
-  cream: "#fffdfb"           # usado en código (Card warm, Section cream, Button secondary); no es token aún
+  cream: "#fffdfb"           # --color-vetkathia-cream · Card warm, Section cream, Button secondary
   white: "#ffffff"           # --color-vetkathia-white · tarjetas elevadas e inputs
   primary: "#e83e73"         # --color-vetkathia-primary · acción principal
   primary-dark: "#be185d"    # --color-vetkathia-primary-dark · hover, foco, texto de énfasis, errores
@@ -63,7 +63,7 @@ shadows:
 
 La web tiene que sentirse como **la consulta tranquila de una veterinaria de confianza**, no como una startup ni como una tienda. Papel cálido, mucho aire, titulares claros y gruesos y texto muy legible. El color se gasta en un solo sitio: el botón que lleva al siguiente paso.
 
-Qué tiene que entender el cliente en cada pantalla, en este orden (de `AGENTS.md`):
+Qué tiene que entender el cliente en cada pantalla, en este orden:
 1. Qué hace VetKathia.
 2. Para quién es (perros y gatos, sobre todo senior).
 3. Cómo funciona.
@@ -75,6 +75,8 @@ El diseño viene después de eso. Si una sección no ayuda a responder una de es
 ## 2. Color
 
 **Papel cálido como estado de reposo.** El fondo por defecto es `background` (#FFF9F6), no blanco. El blanco se reserva para lo que está "encima": tarjetas e inputs.
+
+**Un solo color de acción.** El rosa no se usa para fondos ni bandas: ni franjas de datos, ni pegatinas, ni bloques de cierre. Solo botón de reservar, enlaces y el subrayado de la palabra clave del titular.
 
 **Un solo botón de acción.** La acción principal de la vista ("Reservar valoración") se rellena con `primary-dark` (#BE185D) y texto blanco, con un halo de sombra en `primary` (#E83E73). Una por pantalla. `primary` queda para acentos gráficos, logotipo e indicadores; no lleva texto blanco pequeño.
 
@@ -112,7 +114,8 @@ El diseño viene después de eso. Si una sección no ayuda a responder una de es
 ## 4. Composición y ritmo
 
 - **El blanco es estructura.** Secciones con aire vertical (`py-14 → py-24`), como capítulos. No comprimir para "meter más".
-- **Alternar superficies con calma:** `background` → `surface` → `background`. Sin bandas oscuras ni degradados fuertes.
+- **Alternar superficies con calma:** `background` → `surface` → `background`. Sin bandas oscuras, rosas ni degradados fuertes.
+- **Móvil primero:** se diseña a 390 px y se comprueba a 360 px; el escritorio solo gana columnas, no más elementos.
 - **Una idea por sección,** con un titular que se entienda solo.
 - **Mobile-first:** en móvil todo a una columna, CTA a ancho completo y barra fija inferior (`MobileStickyCTA`).
 - **Fotos reales y propias** (Kathia, pacientes con consentimiento) por encima de ilustraciones genéricas. Mientras no las haya, placeholders discretos, nunca imágenes de stock con copyright.
@@ -142,6 +145,10 @@ Estados: foco con contorno de 3 px `primary-dark`; deshabilitado al 55 % de opac
 
 Tres tonos: `default` (blanco), `warm` (crema), `highlight` (borde rosa y sombra `soft`, solo para el plan recomendado). Evitar filas de tarjetas idénticas: si hay tres pasos, mejor una lista numerada o una línea de tiempo que tres cajas iguales.
 
+### La ficha
+
+Motivo propio de la marca, inspirado en una historia clínica en papel: filas separadas por líneas finas (`border`, la primera en `text`), etiqueta pequeña en `muted` a la izquierda y el dato en semibold a la derecha. Sustituye a chips, tarjetas con icono y bandas de datos. Se usa en la valoración, /planes, /contratar, /gracias y «Para quién es».
+
 ### Encabezados de sección (`SectionHeading`)
 
 Titular en Inter 800 + párrafo en `muted`. La etiqueta superior (`eyebrow`) es opcional: va en tamaño normal, sin mayúsculas, en `primary-dark`. Usarla solo donde oriente de verdad (por ejemplo "Planes" o "Preguntas frecuentes"), no en cada sección.
@@ -162,10 +169,12 @@ Sutil y opcional: aparición de secciones con 6 px de desplazamiento y fundido d
 - Titulares en Inter 800 compacta, lectura en Inter.
 - Mucho aire entre secciones; una idea por bloque.
 - Fotos reales con consentimiento; texto alternativo descriptivo.
-- Copy de `AGENTS.md`: "Natural no significa improvisado", "Depende del caso", "Antes de cambiar, revisa".
+- Copy cercano y profesional: "Natural no significa improvisado", "Depende del caso", "Antes de cambiar, revisa".
 
 ### No
 - No usar `accent` para texto ni `primary` para decorar.
+- No girar fotos ni poner etiquetas o pegatinas encima.
+- No usar ilustraciones genéricas o hechas con IA en lugar de fotos reales.
 - No repetir tarjetas idénticas con sombra gris en serie.
 - No poner etiquetas en mayúsculas encima de cada titular.
 - No usar degradados morados, glassmorphism ni plantillas genéricas.
@@ -175,6 +184,5 @@ Sutil y opcional: aparición de secciones con 6 px de desplazamiento y fundido d
 
 ## 9. Pendiente
 
-1. Convertir `#FFFDFB` (crema) en token `--color-vetkathia-cream`.
-2. `AGENTS.md` lista `#FFF1F5` como fondo alternativo y `#F7B9C9` como borde; el código usa `#FFF5F0` y `#EADBD2`. Este documento sigue al código.
-3. Quedan etiquetas en mayúsculas con tracking fuera de `SectionHeading` (badges y algunas páginas). Revisarlas una a una.
+1. Quedan etiquetas tipo chip (`Badge`) en páginas secundarias (sobre mí, casos, legales). Revisarlas una a una.
+2. Fotos reales de pacientes (con permiso) y una segunda foto de Kathia en contexto.

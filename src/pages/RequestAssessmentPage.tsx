@@ -314,8 +314,11 @@ export function RequestAssessmentPage() {
         utm_term: values.utm_term,
         wbraid: values.wbraid,
       })
+      // El estado de navegación es la prueba de envío: entrar a /gracias
+      // directamente no muestra un falso "recibido".
       navigate(
         `/gracias?questionnaire=sent&plan=${selectedPlan ?? values.selectedPlan}`,
+        { state: { questionnaireSent: true } },
       )
     } catch (error) {
       const message =
@@ -343,20 +346,17 @@ export function RequestAssessmentPage() {
         title="Cuestionario nutricional | VetKathia"
       />
 
-      <Section className="pb-8 pt-10 sm:pt-14 lg:pt-18">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge tone="soft">Cuestionario posterior</Badge>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
-              Cuestionario nutricional
-            </h1>
-            <p className="mt-6 text-lg leading-8 text-vetkathia-muted">
-              Completa la información de tu perro o gato para preparar la
-              valoración, el plan nutricional o el acompañamiento contratado.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <section className="px-5 pb-6 pt-8 sm:px-8 sm:pt-12 lg:px-10">
+        <div className="mx-auto max-w-6xl">
+          <h1 className="font-sans text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.25rem]">
+            Cuestionario nutricional
+          </h1>
+          <p className="mt-3 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85">
+            Complétalo al menos 24&nbsp;horas antes de tu videocita. No hace falta
+            tener todos los datos exactos.
+          </p>
+        </div>
+      </section>
 
       {shouldRequireBookingFirst ? (
         <Section className="pt-0">
@@ -412,53 +412,16 @@ export function RequestAssessmentPage() {
 	      <Section className="pt-0">
 	        <Container className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(19rem,0.82fr)] lg:items-start">
 	          <div className="grid gap-6">
-	            <Card className="border-vetkathia-border/75 bg-white/84 shadow-card" tone="warm">
-              <p className="text-sm font-semibold text-vetkathia-primary-dark">
-                Valoración reservada
-	              </p>
-	              <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
-	                {selectedPlanLabel}
-	              </h2>
-	              <p className="mt-4 text-lg leading-8 text-vetkathia-text">
-                Completa el cuestionario al menos 24 horas antes de tu
-                videocita para que Kathia pueda prepararla con contexto.
-	              </p>
-	              <p className="mt-3 leading-7 text-vetkathia-muted">
-                La información se usa para preparar la videocita de valoración.
-                  Si detecto señales que requieren atención clínica presencial,
-                  te lo indicaré.
-	              </p>
-              {canUseDevBypass && integrations.requirePaymentBeforeForm && !hasCalComReturn ? (
+            {canUseDevBypass && integrations.requirePaymentBeforeForm && !hasCalComReturn ? (
                 <p className="mt-4 rounded-2xl border border-vetkathia-border bg-vetkathia-surface/70 px-4 py-3 text-sm font-semibold leading-6 text-vetkathia-primary-dark">
                   Modo desarrollo: el cuestionario permite continuar sin una
                   reserva de Cal.com.
                 </p>
               ) : null}
-              <Button
-                className="mt-5"
-                href="#formulario-valoracion"
-                onClick={() =>
-                  trackCTAClick('Ir al formulario', 'cuestionario intro')
-                }
-                variant="outline"
-              >
-                Ir al formulario
-              </Button>
-            </Card>
 
             <Card className="border-vetkathia-border/80 bg-white/94 p-3 shadow-soft sm:p-5">
               <ProcessBar currentStep={currentStep} />
-              <div className="mb-5 mt-4 rounded-[1.25rem] border border-vetkathia-border/70 bg-vetkathia-background/78 px-4 py-3">
-                <p className="text-sm leading-6 text-vetkathia-muted">
-                  No hace falta que tengas todos los datos perfectos. Si falta
-                  algo, puedes indicarlo en comentarios. Ahora estás en:{' '}
-                  <span className="font-semibold text-vetkathia-text">
-                    {currentFormStep.title}
-                  </span>
-                  .
-                </p>
-              </div>
-
+              <div className="mt-5" />
               <form
 	                aria-label="Cuestionario nutricional"
                 className="space-y-4 sm:space-y-5"
@@ -525,6 +488,7 @@ export function RequestAssessmentPage() {
                           error={errors.email?.message}
                           label="Email"
                           required
+                          spellCheck={false}
                           type="email"
                           {...register('email')}
                         />
@@ -569,6 +533,7 @@ export function RequestAssessmentPage() {
                         <Input
                           disabled={isSubmitting}
                           error={errors.petName?.message}
+                          autoComplete="off"
                           label="Nombre del animal"
                           required
                           {...register('petName')}
@@ -576,8 +541,8 @@ export function RequestAssessmentPage() {
                         <Input
                           disabled={isSubmitting}
                           error={errors.age?.message}
-                          inputMode="decimal"
                           label="Edad aproximada"
+                          placeholder="p. ej. 9 años o 6 meses"
                           required
                           {...register('age')}
                         />
@@ -585,7 +550,8 @@ export function RequestAssessmentPage() {
                           disabled={isSubmitting}
                           error={errors.weight?.message}
                           inputMode="decimal"
-                          label="Peso aproximado"
+                          label="Peso aproximado (kg)"
+                          placeholder="p. ej. 12,5"
                           required
                           {...register('weight')}
                         />
@@ -799,18 +765,36 @@ export function RequestAssessmentPage() {
                 ) : null}
 
                 {errors.root?.message ? (
-                  <div className="rounded-2xl border border-vetkathia-primary/30 bg-vetkathia-surface px-4 py-3 text-sm font-medium text-vetkathia-primary-dark">
+                  <div role="alert" className="rounded-2xl border border-vetkathia-primary/30 bg-vetkathia-surface px-4 py-3 text-sm font-medium text-vetkathia-primary-dark">
                     {errors.root.message}
                   </div>
                 ) : null}
 
-                {showFormEndpointWarning ? (
-                  <div className="rounded-2xl border border-vetkathia-primary/30 bg-vetkathia-surface px-4 py-3 text-sm font-medium text-vetkathia-primary-dark">
-                    El formulario no está configurado para recibir
-                    cuestionarios.
-                    {import.meta.env.DEV
-                      ? ' En desarrollo puedes revisar la pantalla sin enviar datos reales.'
-                      : ''}
+                {showFormEndpointWarning && currentStep === formSteps.length - 1 ? (
+                  <div
+                    className="rounded-2xl bg-vetkathia-surface px-4 py-3 text-sm leading-6 text-vetkathia-text"
+                    role="status"
+                  >
+                    {import.meta.env.DEV ? (
+                      'Modo desarrollo: el formulario no está conectado. Puedes revisar la pantalla sin enviar datos reales.'
+                    ) : (
+                      <>
+                        Ahora mismo no puedo recibir el cuestionario por aquí. No se
+                        ha enviado nada.
+                        {integrations.contactEmail ? (
+                          <>
+                            {' '}Escríbeme a{' '}
+                            <a
+                              className="font-semibold text-vetkathia-primary-dark underline underline-offset-2"
+                              href={`mailto:${integrations.contactEmail}`}
+                            >
+                              {integrations.contactEmail}
+                            </a>{' '}
+                            y te lo mando por otra vía.
+                          </>
+                        ) : null}
+                      </>
+                    )}
                   </div>
                 ) : null}
 

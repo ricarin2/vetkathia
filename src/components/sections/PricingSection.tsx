@@ -198,7 +198,7 @@ export function PricingSection() {
                 <div className="flex h-full flex-col p-4 sm:p-5 lg:p-5 xl:p-6">
                   <div className="grid grid-cols-[1fr_auto] gap-4">
                     <div className="min-w-0">
-                      <h3 className="font-sans text-xl font-black leading-tight text-vetkathia-text sm:text-[1.4rem]">
+                      <h3 className="font-sans text-xl font-extrabold leading-tight text-vetkathia-text sm:text-[1.4rem]">
                         {plan.name}
                       </h3>
                     </div>

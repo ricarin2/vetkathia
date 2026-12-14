@@ -1,5 +1,5 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { ArrowRight, HeartPulse, PawPrint } from 'lucide-react'
+import { ArrowRight, PawPrint } from 'lucide-react'
+import { Link } from 'react-router'
 
 import {
   hasDemoTestimonialCases,
@@ -8,116 +8,107 @@ import {
 } from '../../data/testimonials'
 import { cn } from '../../lib/cn'
 import { trackCTAClick } from '../../lib/analytics'
-import { Button, Container, Section, SectionHeading } from '../ui'
 
-const cardVariants: Variants = {
-  hover: {
-    boxShadow: '0 22px 56px rgba(59,39,36,0.085)',
-    scale: 1.01,
-    y: -4,
-  },
-  rest: {
-    boxShadow: '0 14px 34px rgba(59,39,36,0.052)',
-    scale: 1,
-    y: 0,
-  },
-}
-
-const visualVariants: Variants = {
-  hover: {
-    rotate: 3,
-    scale: 1.05,
-  },
-  rest: {
-    rotate: 0,
-    scale: 1,
-  },
-}
-
+/*
+ * Historias de familias. Sin Framer Motion: el hover es CSS y así la librería
+ * no entra en el paquete inicial de la home.
+ * Móvil: una historia por pantalla con desplazamiento lateral.
+ * Escritorio: una historia destacada y el resto en lista.
+ */
 export function TestimonialsSection() {
   if (homeTestimonialCases.length === 0) return null
 
+  const [featured, ...rest] = homeTestimonialCases
+
   return (
-    <Section
+    <section
+      className="scroll-mt-24 overflow-hidden bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
       id="casos"
-      className="overflow-hidden bg-[linear-gradient(180deg,#FFF5F0_0%,#FFF9F6_100%)]"
-      spacing="compact"
-      tone="surface"
     >
-      <Container>
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,0.86fr)_auto] lg:items-end">
-            <SectionHeading
-              variant="landing"
-              eyebrow={
-                hasDemoTestimonialCases ? 'Demo visual' : 'Historias reales'
-              }
-              size="sm"
-              title={
-                hasDemoTestimonialCases
-                  ? 'Ejemplos visuales de historias'
-                  : 'Familias que revisaron la alimentación con más criterio.'
-              }
-            >
-              <p>
-                {hasDemoTestimonialCases
-                  ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
-                  : 'Opiniones compartidas con permiso. Cada animal es distinto y estos casos no suponen una promesa de resultado.'}
-              </p>
-            </SectionHeading>
-
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <Button
-                className="sm:w-auto"
-                fullWidth
-                onClick={() => trackCTAClick('Ver casos', 'home casos')}
-                rightIcon={
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                }
-                size="sm"
-                to="/casos"
-                variant="secondary"
-              >
-                Leer historias completas
-              </Button>
-            </div>
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-5xl lg:text-[3.25rem]">
+              {hasDemoTestimonialCases
+                ? 'Ejemplos visuales de historias'
+                : 'Familias que revisaron su alimentación'}
+            </h2>
+            <p className="mt-4 leading-7 text-vetkathia-text/85">
+              {hasDemoTestimonialCases
+                ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
+                : 'Compartidas con permiso. Cada animal es distinto y no son una promesa de resultado.'}
+            </p>
           </div>
-
-          <p className="mt-5 text-xs font-semibold leading-5 text-vetkathia-primary-dark/78 lg:hidden">
-            Desliza para ver más
-          </p>
-
-          <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {homeTestimonialCases.map((testimonialCase) => (
-              <TestimonialPreviewCard
-                className="min-w-[80vw] max-w-[20rem] snap-start sm:min-w-[21rem] sm:max-w-none"
-                key={testimonialCase.id}
-                testimonialCase={testimonialCase}
-              />
-            ))}
-          </div>
-
-          <div className="mt-7 hidden items-stretch gap-4 lg:grid lg:grid-cols-2">
-            {homeTestimonialCases.map((testimonialCase) => (
-              <TestimonialPreviewCard
-                key={testimonialCase.id}
-                testimonialCase={testimonialCase}
-              />
-            ))}
-          </div>
-
-          <p className="mt-4 max-w-4xl text-xs leading-5 text-vetkathia-muted sm:text-sm sm:leading-6">
-            {hasDemoTestimonialCases
-              ? 'Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.'
-              : 'Experiencias individuales compartidas por sus familias. La evolución depende de cada caso y este servicio no sustituye urgencias ni seguimiento clínico habitual.'}
-          </p>
+          <Link
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
+            onClick={() => trackCTAClick('Ver casos', 'home casos')}
+            to="/casos"
+          >
+            Leer las historias completas
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
-      </Container>
-    </Section>
+
+        {/* Móvil y tablet: carrusel, una historia por pantalla */}
+        <div
+          aria-label="Historias de familias"
+          className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="region"
+          tabIndex={0}
+        >
+          {homeTestimonialCases.map((testimonialCase) => (
+            <StoryCard
+              className="w-[86%] shrink-0 snap-start sm:w-[24rem]"
+              key={testimonialCase.id}
+              testimonialCase={testimonialCase}
+            />
+          ))}
+        </div>
+        {homeTestimonialCases.length > 1 ? (
+          <p className="mt-3 text-sm text-vetkathia-muted lg:hidden">
+            Desliza para ver las {homeTestimonialCases.length}&nbsp;historias
+          </p>
+        ) : null}
+
+        {/* Escritorio: una destacada y el resto en lista */}
+        <div className="mt-10 hidden gap-12 lg:grid lg:grid-cols-[1.1fr_0.9fr]">
+          <StoryCard featured testimonialCase={featured} />
+          <ul className="border-t border-vetkathia-text/80">
+            {rest.map((testimonialCase) => (
+              <li
+                className="flex gap-4 border-b border-vetkathia-border py-5"
+                key={testimonialCase.id}
+              >
+                <CaseAvatar size="sm" testimonialCase={testimonialCase} />
+                <div className="min-w-0">
+                  <p className="font-semibold text-vetkathia-text">
+                    {testimonialCase.petName}
+                    <span className="font-normal text-vetkathia-muted">
+                      {' · '}
+                      {testimonialCase.caseType}
+                    </span>
+                  </p>
+                  <CaseQuote className="mt-1.5 text-base" testimonialCase={testimonialCase} />
+                  <p className="mt-2 text-sm text-vetkathia-muted">
+                    {testimonialCase.guardianLabel}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
+          {hasDemoTestimonialCases
+            ? 'Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.'
+            : 'Experiencias individuales compartidas por sus familias. La evolución depende de cada caso y este servicio no sustituye urgencias ni seguimiento clínico habitual.'}
+        </p>
+      </div>
+    </section>
   )
 }
 
-function TestimonialPreviewCard({
+function StoryCard({
   className,
   featured = false,
   testimonialCase,
@@ -126,167 +117,108 @@ function TestimonialPreviewCard({
   featured?: boolean
   testimonialCase: TestimonialCase
 }) {
-  const reduceMotion = useReducedMotion()
-  const enableHoverMotion =
-    !reduceMotion &&
-    typeof window !== 'undefined' &&
-    window.matchMedia('(min-width: 1024px)').matches
   const speciesLabel = testimonialCase.species === 'gato' ? 'Gato' : 'Perro'
-  const tags = getCaseTags(testimonialCase, speciesLabel)
 
   return (
-    <motion.article
-      animate="rest"
+    <article
       className={cn(
-        'group flex h-[25.5rem] flex-col rounded-[1.25rem] border border-white/72 bg-white/78 p-4 ring-1 ring-white/70 backdrop-blur transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-card lg:h-auto lg:min-h-[19rem] lg:p-5',
+        'flex flex-col rounded-[1.75rem] bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-soft',
+        featured && 'p-8 lg:p-10',
         className,
       )}
-      initial="rest"
-      transition={{ damping: 24, stiffness: 260, type: 'spring' }}
-      variants={enableHoverMotion ? cardVariants : undefined}
-      whileHover={enableHoverMotion ? 'hover' : undefined}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center gap-4">
+        <CaseAvatar size={featured ? 'lg' : 'md'} testimonialCase={testimonialCase} />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-vetkathia-primary-dark">
-            {speciesLabel} · {testimonialCase.caseType}
-          </p>
-          <h3
-            className={cn(
-              'mt-2 font-sans font-black leading-tight text-vetkathia-text',
-              featured ? 'text-2xl' : 'text-xl',
-            )}
-          >
+          <h3 className="text-xl font-bold text-vetkathia-text">
             {testimonialCase.petName}
             {testimonialCase.ageLabel ? (
-              <span className="font-semibold text-vetkathia-muted">
-                {' '}
-                · {testimonialCase.ageLabel}
+              <span className="font-normal text-vetkathia-muted">
+                {' · '}
+                {testimonialCase.ageLabel}
               </span>
             ) : null}
           </h3>
+          <p className="mt-0.5 text-sm text-vetkathia-muted">
+            {speciesLabel} · {testimonialCase.caseType}
+          </p>
         </div>
-        <CaseVisual
-          featured={featured}
-          enableHoverMotion={enableHoverMotion}
-          testimonialCase={testimonialCase}
-        />
       </div>
 
       {testimonialCase.isDemo ? (
-        <span className="mt-4 inline-flex w-fit rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
+        <span className="mt-4 w-fit rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark">
           Demo visual
         </span>
       ) : null}
 
-      <HomeCaseQuote featured={featured} testimonialCase={testimonialCase} />
+      <CaseQuote
+        className={cn('mt-5', featured ? 'text-2xl leading-9' : 'text-lg leading-8')}
+        testimonialCase={testimonialCase}
+      />
 
-      <p className="mt-4 text-sm font-semibold leading-5 text-vetkathia-primary-dark">
+      <p className="mt-auto pt-5 text-sm font-semibold text-vetkathia-text">
         {testimonialCase.guardianLabel}
       </p>
-
-      <p className="mt-3 line-clamp-2 text-sm leading-6 text-vetkathia-muted">
-        {testimonialCase.context}
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span
-            className="rounded-full bg-[#FFFDFB]/82 px-2.5 py-1 text-xs font-bold text-vetkathia-text ring-1 ring-vetkathia-border/24"
-            key={tag}
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-auto pt-5">
-        <Button
-          onClick={() => trackCTAClick('Ver caso', 'home caso card')}
-          rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-          size="sm"
-          to="/casos"
-          variant="ghost"
-        >
-          Leer historia
-        </Button>
-      </div>
-    </motion.article>
+    </article>
   )
 }
 
-function HomeCaseQuote({
-  featured,
+function CaseQuote({
+  className,
   testimonialCase,
 }: {
-  featured: boolean
+  className?: string
   testimonialCase: TestimonialCase
 }) {
   const quote = testimonialCase.homeQuote ?? testimonialCase.shortQuote
-  const className = cn(
-    'mt-4 line-clamp-3 border-l-2 border-vetkathia-primary/30 pl-4 font-medium leading-7 text-vetkathia-text',
-    featured ? 'text-lg' : 'text-base',
-    testimonialCase.quoteMode === 'summary' ? 'not-italic' : 'italic',
-  )
+  const classes = cn('font-medium text-vetkathia-text', className)
 
+  // Los resúmenes no van entre comillas: no son palabras literales de la familia.
   if (testimonialCase.quoteMode === 'summary') {
-    return <p className={className}>{quote}</p>
+    return <p className={classes}>{quote}</p>
   }
 
-  return <blockquote className={className}>“{quote}”</blockquote>
+  return <blockquote className={classes}>“{quote}”</blockquote>
 }
 
-function getCaseTags(testimonialCase: TestimonialCase, speciesLabel: string) {
-  const primaryCaseType = testimonialCase.caseType.split('/')[0]?.trim()
-
-  return [
-    speciesLabel,
-    testimonialCase.ageLabel,
-    primaryCaseType,
-  ].filter(Boolean).slice(0, 3) as string[]
+const avatarSizes = {
+  lg: 'h-20 w-20',
+  md: 'h-16 w-16',
+  sm: 'h-12 w-12',
 }
 
-function CaseVisual({
-  enableHoverMotion,
-  featured,
+function CaseAvatar({
+  size,
   testimonialCase,
 }: {
-  enableHoverMotion: boolean
-  featured: boolean
+  size: keyof typeof avatarSizes
   testimonialCase: TestimonialCase
 }) {
   if (testimonialCase.photoSrc) {
     return (
-      <motion.img
-        className={cn(
-          'shrink-0 rounded-3xl object-cover ring-1 ring-vetkathia-border/40',
-          featured ? 'h-20 w-20' : 'h-16 w-16',
-        )}
-        src={testimonialCase.photoSrc}
+      <img
         alt={
           testimonialCase.photoAlt ??
-          (testimonialCase.isDemo
-            ? `${testimonialCase.petName}, ejemplo visual de caso`
-            : `${testimonialCase.petName}, caso real compartido con permiso`)
+          `${testimonialCase.petName}, caso real compartido con permiso`
         }
-        transition={{ damping: 18, stiffness: 260, type: 'spring' }}
-        variants={enableHoverMotion ? visualVariants : undefined}
+        className={cn('aspect-square shrink-0 self-start rounded-full object-cover', avatarSizes[size])}
+        height="122"
+        loading="lazy"
+        src={testimonialCase.photoSrc}
+        width="122"
       />
     )
   }
 
   return (
-    <motion.div
-      className={cn(
-        'relative flex shrink-0 items-center justify-center rounded-3xl bg-vetkathia-surface/76 text-vetkathia-primary-dark ring-1 ring-vetkathia-border/40',
-        featured ? 'h-20 w-20' : 'h-16 w-16',
-      )}
-      transition={{ damping: 18, stiffness: 260, type: 'spring' }}
-      variants={enableHoverMotion ? visualVariants : undefined}
+    <span
       aria-hidden="true"
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-full bg-vetkathia-surface text-vetkathia-primary-dark',
+        avatarSizes[size],
+      )}
     >
-      <PawPrint className={featured ? 'h-8 w-8' : 'h-7 w-7'} />
-      <HeartPulse className="absolute bottom-3 right-3 h-4 w-4 text-vetkathia-primary/70" />
-    </motion.div>
+      <PawPrint className="h-6 w-6" />
+    </span>
   )
 }

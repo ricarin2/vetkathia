@@ -113,7 +113,7 @@ export const siteConfig: {
 }
 
 export const mainNavigation = [
-  { href: '/#nutricion', label: 'Nutrición' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
   { href: '/planes', label: 'Planes' },
   { href: '/sobre-mi', label: 'Sobre mí' },
   { href: '/faq', label: 'FAQ' },
