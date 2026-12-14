@@ -63,6 +63,7 @@ export function Header() {
             }}
             size="sm"
             to="/planes"
+            variant="secondary"
           >
             Planes
           </Button>

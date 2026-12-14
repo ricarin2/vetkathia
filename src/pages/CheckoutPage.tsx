@@ -59,7 +59,7 @@ export function CheckoutPage() {
               <Card className="border-vetkathia-border/80 bg-white/94 shadow-soft">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+                    <p className="text-sm font-semibold text-vetkathia-primary-dark">
                       Valoración Nutricional
                     </p>
                     <h2 className="mt-2 font-sans text-3xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">

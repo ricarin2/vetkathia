@@ -133,7 +133,7 @@ function FooterContact({ email }: { email: string }) {
 
   return (
     <div>
-      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+      <h2 className="text-sm font-semibold text-vetkathia-primary-dark">
         Contacto
       </h2>
       <a
@@ -155,7 +155,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+      <h2 className="text-sm font-semibold text-vetkathia-primary-dark">
         {title}
       </h2>
       <div className="mt-3 grid gap-2 lg:mt-4 lg:gap-2.5">{children}</div>
@@ -202,7 +202,7 @@ function FooterSocialLinks({
 }) {
   return (
     <div>
-      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+      <h2 className="text-sm font-semibold text-vetkathia-primary-dark">
         Redes
       </h2>
       <div className="mt-3 flex flex-wrap gap-2 lg:mt-4">

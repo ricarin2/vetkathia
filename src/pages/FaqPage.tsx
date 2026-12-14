@@ -54,7 +54,7 @@ export function FaqPage() {
             {faqCategories.map((category, index) => (
               <section key={category.id}>
                 <div className="mb-4">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark">
+                  <p className="text-sm font-semibold text-vetkathia-primary-dark">
                     {category.title}
                   </p>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">

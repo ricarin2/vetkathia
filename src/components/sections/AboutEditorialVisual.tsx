@@ -35,7 +35,7 @@ export function AboutEditorialVisual() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-vetkathia-surface text-vetkathia-primary-dark">
                 <Stethoscope className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+              <p className="mt-3 text-sm font-semibold text-vetkathia-primary-dark">
                 Marca personal veterinaria
               </p>
               <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
@@ -59,7 +59,7 @@ export function AboutEditorialVisual() {
                       className="rounded-2xl border border-vetkathia-border/70 bg-vetkathia-background/70 px-3 py-2"
                       key={credential.label}
                     >
-                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-vetkathia-primary-dark">
+                      <p className="text-sm font-semibold text-vetkathia-primary-dark">
                         {credential.label}
                       </p>
                       <p className="mt-1 text-sm font-semibold leading-5 text-vetkathia-text">

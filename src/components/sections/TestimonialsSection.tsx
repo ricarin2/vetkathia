@@ -174,7 +174,7 @@ function TestimonialPreviewCard({
       </div>
 
       {testimonialCase.isDemo ? (
-        <span className="mt-4 inline-flex w-fit rounded-full bg-vetkathia-surface px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
+        <span className="mt-4 inline-flex w-fit rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
           Demo visual
         </span>
       ) : null}

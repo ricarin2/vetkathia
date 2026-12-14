@@ -4,7 +4,6 @@ import {
   ClipboardCheck,
   HeartPulse,
   ShieldCheck,
-  Stethoscope,
   Video,
 } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
@@ -17,6 +16,7 @@ import { Accordion, Button } from '../components/ui'
 import { kathiaProfile } from '../data/about'
 import { homeFaq, homePlans, trustBenefits } from '../data/home'
 import { createHomeStructuredData } from '../data/structuredData'
+import { publicTestimonialCases } from '../data/testimonials'
 import {
   trackCTAClick,
   trackFAQOpen,
@@ -42,24 +42,24 @@ const visibleHomeFaq = visibleHomeFaqIds
 
 const heroFacts = [
   {
-    description: 'Salud, edad y alimentación actual.',
-    icon: Stethoscope,
-    label: 'Caso real',
+    description: 'Online, desde casa',
+    icon: Video,
+    label: 'Videocita 60 min',
   },
   {
-    description: 'Sin recetas estándar.',
+    description: 'Valoración inicial',
     icon: ClipboardCheck,
-    label: 'Plan adaptado',
+    label: 'Desde 59 €',
   },
   {
-    description: 'Cada etapa se valora distinto.',
+    description: 'También senior',
     icon: HeartPulse,
-    label: 'Edad y especie',
+    label: 'Perros y gatos',
   },
   {
-    description: 'Aplicable en casa.',
+    description: 'Sin recetas estándar',
     icon: ShieldCheck,
-    label: 'Cambio gradual',
+    label: 'Plan adaptado',
   },
 ]
 
@@ -143,7 +143,7 @@ function Eyebrow({ children, className }: { children: ReactNode; className?: str
   )
 }
 
-/* Composición de fotos: en escritorio va junto al texto; en móvil, tras la franja */
+/* Composición de fotos: en escritorio junto al texto; en móvil, bajo los botones */
 function HeroPhotos() {
   return (
     <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:mr-0 lg:max-w-[23rem] xl:max-w-[25rem] lg:[@media(max-height:820px)]:max-w-[19rem]">
@@ -154,7 +154,7 @@ function HeroPhotos() {
       <div className="relative rotate-[2deg] overflow-hidden rounded-[2rem] bg-vetkathia-surface shadow-[0_30px_60px_rgb(59_39_36/0.16)] ring-[6px] ring-white">
         <img
           alt={kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'}
-          className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+          className="aspect-[5/5.4] w-full object-cover object-[50%_20%] lg:aspect-[4/5]"
           decoding="async"
           fetchPriority="high"
           height="1448"
@@ -165,13 +165,13 @@ function HeroPhotos() {
 
       <p className="absolute left-3 top-5 inline-flex -rotate-[3deg] items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-vetkathia-text shadow-card sm:-left-6">
         <span className="h-2 w-2 rounded-full bg-vetkathia-primary" aria-hidden="true" />
-        Videocita de 60 min
+        Kathia, veterinaria colegiada
       </p>
 
-      <div className="absolute -bottom-6 -left-2 h-28 w-28 overflow-hidden rounded-full shadow-[0_20px_40px_rgb(59_39_36/0.2)] ring-[5px] ring-white sm:-left-10 sm:h-36 sm:w-36">
+      <div className="absolute -bottom-5 -left-1 h-24 w-24 overflow-hidden rounded-full shadow-[0_20px_40px_rgb(59_39_36/0.2)] ring-[5px] ring-white sm:-left-10 sm:h-36 sm:w-36">
         <img
           alt="Cuenco de comida natural con ingredientes frescos"
-          className="h-full w-full object-cover"
+          className="h-full w-full origin-[50%_20%] scale-[1.75] object-cover object-[50%_0%]"
           height="1100"
           src="/images/vetkathia-natural-food-bowl.jpg"
           width="1100"
@@ -186,7 +186,7 @@ function HeroPhotos() {
 function Hero() {
   return (
     <section
-      className="relative isolate flex flex-1 items-center overflow-hidden px-5 pb-8 pt-7 sm:px-8 sm:pb-12 sm:pt-12 lg:px-10 lg:py-10"
+      className="relative isolate flex flex-1 items-center overflow-hidden px-5 pb-7 pt-6 sm:px-8 sm:pb-12 sm:pt-12 lg:px-10 lg:py-10"
       id="nutricion"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -201,7 +201,7 @@ function Hero() {
             <em className="not-italic text-vetkathia-primary-dark">perros y gatos</em>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-[1.6] text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Te ayudo a mejorar la alimentación de tu perro o gato con un plan de
             alimentación seguro, realista y adaptado a su especie, edad, salud,
             digestión y rutina.
@@ -209,26 +209,38 @@ function Hero() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <BookButton location="hero" />
-            <LineButton location="hero" to="#planes">
+            <LineButton className="max-sm:hidden" location="hero" to="#planes">
               Ver planes
             </LineButton>
           </div>
 
           {kathiaProfile.collegiateNumber ? (
-            <p className="mt-6 hidden items-center sm:flex gap-3 text-sm text-vetkathia-muted">
+            <div className="mt-5 flex items-center gap-3 text-sm text-vetkathia-muted sm:mt-6">
               <img
                 alt=""
-                className="aspect-square h-10 w-10 shrink-0 rounded-full object-cover object-[50%_18%] ring-2 ring-white"
-                height="40"
+                className="aspect-square h-11 w-11 shrink-0 rounded-full object-cover object-[50%_18%] ring-2 ring-white"
+                height="44"
                 src={kathiaPhoto}
-                width="40"
+                width="44"
               />
-              <span>
+              <p className="leading-5">
                 <strong className="font-semibold text-vetkathia-text">Kathia</strong>,
                 veterinaria colegiada nº {kathiaProfile.collegiateNumber}
-              </span>
-            </p>
+                {publicTestimonialCases.length > 0 ? (
+                  <>
+                    <br />
+                    <a
+                      className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
+                      href="#casos"
+                    >
+                      {publicTestimonialCases.length} historias reales de familias
+                    </a>
+                  </>
+                ) : null}
+              </p>
+            </div>
           ) : null}
+
         </div>
 
         <div className="hidden lg:block">
@@ -245,15 +257,15 @@ function FactsBand() {
   return (
     <section
       aria-label="Cómo se decide el plan de alimentación"
-      className="bg-vetkathia-primary-dark px-5 py-5 text-white sm:px-8 sm:py-7 lg:px-10"
+      className="bg-vetkathia-primary-dark px-5 py-6 text-white sm:px-8 lg:px-10"
     >
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-4 sm:gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-white/20">
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-white/20">
         {heroFacts.map(({ description, icon: Icon, label }) => (
-          <li className="flex gap-2.5 sm:flex-col sm:gap-2 lg:flex-row lg:items-center lg:gap-4 lg:px-6 lg:first:pl-0" key={label}>
-            <Icon className="h-6 w-6 shrink-0 text-[#FFC2D4]" aria-hidden="true" />
+          <li className="flex items-start gap-2.5 sm:flex-col sm:gap-2 lg:flex-row lg:items-center lg:gap-4 lg:px-6 lg:first:pl-0" key={label}>
+            <Icon className="h-5 w-5 shrink-0 text-[#FFC2D4] sm:h-6 sm:w-6" aria-hidden="true" />
             <div>
-              <p className="font-semibold leading-tight">{label}</p>
-              <p className="mt-1 hidden text-sm leading-5 text-white sm:block">{description}</p>
+              <p className="text-[0.95rem] font-semibold leading-tight sm:text-base">{label}</p>
+              <p className="mt-0.5 text-[0.85rem] leading-5 text-white/90 sm:text-sm">{description}</p>
             </div>
           </li>
         ))}
@@ -645,7 +657,7 @@ export function HomePage() {
         <Hero />
         <FactsBand />
       </div>
-      <div className="overflow-x-clip px-5 pb-10 pt-12 sm:px-8 lg:hidden">
+      <div className="overflow-x-clip px-5 pb-4 pt-12 sm:px-8 lg:hidden">
         <HeroPhotos />
       </div>
       <Method />

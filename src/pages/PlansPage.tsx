@@ -257,7 +257,7 @@ export function PlansPage() {
                       </Badge>
                     ) : null}
                     <div className="mt-5 rounded-3xl border border-vetkathia-border bg-vetkathia-surface/70 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-vetkathia-primary-dark">
+                      <p className="text-sm font-semibold tracking-wide text-vetkathia-primary-dark">
                         Te encaja si…
                       </p>
                       <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
@@ -282,7 +282,7 @@ export function PlansPage() {
                   </Button>
 
                   <div className="mt-7">
-                    <h3 className="font-sans text-sm font-semibold uppercase tracking-wide text-vetkathia-text">
+                    <h3 className="font-sans text-sm font-semibold tracking-wide text-vetkathia-text">
                       Qué recibes
                     </h3>
                     <ul className="mt-4 grid gap-3">
@@ -321,7 +321,7 @@ export function PlansPage() {
 
                       {plan.notIncludes ? (
                         <div className="rounded-3xl bg-vetkathia-surface p-5">
-                          <h3 className="font-sans text-sm font-semibold uppercase tracking-wide text-vetkathia-text">
+                          <h3 className="font-sans text-sm font-semibold tracking-wide text-vetkathia-text">
                             No incluye
                           </h3>
                           <ul className="mt-4 grid gap-3">
@@ -432,7 +432,7 @@ export function PlansPage() {
                 <thead>
                   <tr className="border-b border-vetkathia-border bg-vetkathia-surface/70">
                     <th
-                      className="px-5 py-4 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-vetkathia-muted"
+                      className="px-5 py-4 font-sans text-sm font-semibold text-vetkathia-muted"
                       scope="col"
                     >
                       Incluye

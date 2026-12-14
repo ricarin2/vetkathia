@@ -39,7 +39,7 @@ export function AboutPage() {
                     className="rounded-[1.25rem] border border-vetkathia-border bg-white/74 px-4 py-3 shadow-card"
                     key={credential.label}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-vetkathia-primary-dark">
+                    <p className="text-sm font-semibold text-vetkathia-primary-dark">
                       {credential.label}
                     </p>
                     <p className="mt-1 font-sans text-base font-semibold text-vetkathia-text">
