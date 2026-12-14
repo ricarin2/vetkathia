@@ -135,7 +135,6 @@ export function PricingSection() {
             eyebrow="Planes"
             size="md"
             title="Elige el plan nutricional según lo que necesitas ahora"
-            variant="landing"
           >
             <p>
               Puedes empezar con una valoración para saber por dónde ir,
