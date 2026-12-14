@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://vetkathia.com/</loc>
+    <loc>https://vetkathia.vercel.app/</loc>
   </url>
   <url>
-    <loc>https://vetkathia.com/planes</loc>
+    <loc>https://vetkathia.vercel.app/planes</loc>
   </url>
   <url>
-    <loc>https://vetkathia.com/sobre-mi</loc>
+    <loc>https://vetkathia.vercel.app/sobre-mi</loc>
   </url>
   <url>
-    <loc>https://vetkathia.com/casos</loc>
+    <loc>https://vetkathia.vercel.app/casos</loc>
   </url>
   <url>
-    <loc>https://vetkathia.com/faq</loc>
+    <loc>https://vetkathia.vercel.app/faq</loc>
   </url>
 </urlset>

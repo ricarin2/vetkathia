@@ -13,8 +13,9 @@ dilo explícitamente, no lo asumas.
 - Especialista: Kathia, veterinaria colegiada (dato en `src/data/about.ts`). Público prioritario: perros y gatos senior.
 - **Fase de validación, sin alta de autónomo.** Objetivo: probar si vende con coste mínimo.
   No emitas facturas, no prometas IVA, no actives cobros recurrentes.
-- El dominio `vetkathia.com` **no está comprado ni conectado**, aunque `index.html` (canonical, og:url),
-  `public/sitemap.xml`, `robots.txt` y `llms.txt` ya apuntan a él. No asumas que existe.
+- El dominio `vetkathia.com` **no está comprado ni conectado**. Canonical, og:url, `public/sitemap.xml`,
+  `robots.txt`, `llms.txt` y JSON-LD usan `https://vetkathia.vercel.app` (fallback en `SEOHead.tsx` y
+  `structuredData.ts`, sobrescribible con `VITE_SITE_URL`). Al conectar el dominio, cámbialos todos.
 
 ## Oferta (fuente: `src/data/plans.ts`)
 

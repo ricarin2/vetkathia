@@ -18,7 +18,7 @@ const defaultOgImageAlt =
   'Perro y gato junto a un plan de alimentación natural veterinaria VetKathia'
 const defaultOgImageHeight = 900
 const defaultOgImageWidth = 1200
-const fallbackSiteUrl = 'https://vetkathia.com'
+const fallbackSiteUrl = 'https://vetkathia.vercel.app'
 
 function getSiteUrl() {
   const envSiteUrl = import.meta.env.VITE_SITE_URL as string | undefined
