@@ -28,10 +28,10 @@ typography:
     family: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
     weights: [400, 500, 600, 700]
   scale:
-    display-hero: { size: "clamp(2.5rem, 6vw, 4rem)", weight: 500, line-height: 1.05, font: display }
-    heading-lg:   { size: "1.95rem → 3rem", weight: 600, line-height: 1.15, font: display }
-    heading-md:   { size: "1.85rem → 2.5rem", weight: 600, line-height: 1.15, font: display }
-    heading-sm:   { size: "1.55rem → 2rem", weight: 600, line-height: 1.2, font: display }
+    display-hero: { size: "clamp(2.5rem, 6vw, 4rem)", weight: 800, line-height: 1.05, font: display }
+    heading-lg:   { size: "1.95rem → 3rem", weight: 800, line-height: 1.15, font: display }
+    heading-md:   { size: "1.85rem → 2.5rem", weight: 800, line-height: 1.15, font: display }
+    heading-sm:   { size: "1.55rem → 2rem", weight: 800, line-height: 1.2, font: display }
     body-lg:      { size: "1.125rem", weight: 400, line-height: 2rem, font: body }
     body:         { size: "1rem", weight: 400, line-height: 1.75rem, font: body }
     body-sm:      { size: "0.875rem", weight: 400, line-height: 1.5rem, font: body }
