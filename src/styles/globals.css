@@ -113,6 +113,11 @@ select {
   font: inherit;
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 a:not([class]) {
   color: inherit;
 }

@@ -96,7 +96,8 @@ El diseño viene después de eso. Si una sección no ayuda a responder una de es
 
 ## 3. Tipografía
 
-- **Titulares:** Cormorant Garamond 500–600 (ya se carga desde Google Fonts, licencia libre OFL). Tamaño grande, peso contenido: la jerarquía la da la escala, no la negrita.
+- **Titulares de la home:** Inter 800, interletra ajustada (`tracking-[-0.035em]`), con una palabra clave en `primary-dark`. Decisión de Ricardo (14/12/2026) para que la portada se vea más directa y menos "hecha por IA".
+- **Titulares editoriales (resto de páginas, de momento):** Cormorant Garamond 500–600 (ya se carga desde Google Fonts, licencia libre OFL). Pendiente decidir si se pasan también a Inter 800.
 - **Lectura y UI:** Inter 400–600 (licencia libre OFL).
 - No hay ninguna tipografía de pago en el sistema. Si en algún momento se quisiera un serif más contrastado al estilo editorial, las alternativas libres son Fraunces o Newsreader, pero **no hace falta cambiar**.
 - La serif nunca baja de ~24 px ni se usa para párrafos: a tamaños pequeños pierde legibilidad.

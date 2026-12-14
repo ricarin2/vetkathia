@@ -48,6 +48,7 @@ export function TestimonialsSection() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,0.86fr)_auto] lg:items-end">
             <SectionHeading
+              variant="landing"
               eyebrow={
                 hasDemoTestimonialCases ? 'Demo visual' : 'Historias reales'
               }
@@ -75,7 +76,7 @@ export function TestimonialsSection() {
                 }
                 size="sm"
                 to="/casos"
-                variant="outline"
+                variant="secondary"
               >
                 Leer historias completas
               </Button>
@@ -147,7 +148,7 @@ function TestimonialPreviewCard({
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.15em] text-vetkathia-primary-dark">
+          <p className="text-sm font-semibold text-vetkathia-primary-dark">
             {speciesLabel} · {testimonialCase.caseType}
           </p>
           <h3

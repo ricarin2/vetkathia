@@ -13,7 +13,7 @@ import { Link } from 'react-router'
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
 import { TestimonialsSection } from '../components/sections/TestimonialsSection'
-import { Accordion } from '../components/ui'
+import { Accordion, Button } from '../components/ui'
 import { kathiaProfile } from '../data/about'
 import { homeFaq, homePlans, trustBenefits } from '../data/home'
 import { createHomeStructuredData } from '../data/structuredData'
@@ -84,28 +84,24 @@ function BookButton({
   children = 'Reservar valoración inicial',
   className,
   location,
-  tone = 'pink',
+  variant = 'primary',
 }: {
   children?: ReactNode
   className?: string
   location: string
-  tone?: 'pink' | 'light'
+  variant?: 'primary' | 'secondary'
 }) {
   return (
-    <Link
-      className={cn(
-        'inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold transition-[transform,box-shadow,background-color] duration-200 hover:translate-y-[2px] active:translate-y-[4px] active:shadow-none motion-reduce:transition-none sm:text-[1.05rem]',
-        tone === 'pink'
-          ? 'bg-vetkathia-primary-dark text-white shadow-[0_4px_0_#3b2724] hover:shadow-[0_2px_0_#3b2724]'
-          : 'bg-white text-vetkathia-text shadow-[0_4px_0_rgb(59_39_36/0.45)] hover:shadow-[0_2px_0_rgb(59_39_36/0.45)]',
-        className,
-      )}
+    <Button
+      className={className}
       onClick={() => trackCTAClick('Reservar valoración inicial', location)}
+      rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+      size="lg"
       to={bookingHref}
+      variant={variant}
     >
       {children}
-      <ArrowRight className="h-5 w-5" aria-hidden="true" />
-    </Link>
+    </Button>
   )
 }
 
@@ -115,30 +111,30 @@ function LineButton({
   location,
   to,
 }: {
-  children: ReactNode
+  children: string
   className?: string
   location: string
   to: string
 }) {
   return (
-    <Link
-      className={cn(
-        'inline-flex min-h-14 items-center justify-center rounded-full border-2 border-vetkathia-text px-7 text-base font-semibold text-vetkathia-text transition-colors duration-200 hover:bg-vetkathia-text hover:text-white sm:text-[1.05rem]',
-        className,
-      )}
-      onClick={() => trackCTAClick(String(children), location)}
+    <Button
+      className={className}
+      onClick={() => trackCTAClick(children, location)}
+      size="lg"
       to={to}
+      variant="secondary"
     >
       {children}
-    </Link>
+    </Button>
   )
 }
 
-function Tag({ children, className }: { children: ReactNode; className?: string }) {
+/** Etiqueta superior (DESIGN.md): tamaño normal, sin mayúsculas, en primary-dark. Solo donde orienta. */
+function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-vetkathia-border bg-white px-3.5 py-1.5 text-sm font-semibold text-vetkathia-primary-dark',
+        'inline-flex items-center gap-2 text-[0.95rem] font-semibold text-vetkathia-primary-dark',
         className,
       )}
     >
@@ -167,8 +163,8 @@ function HeroPhotos() {
         />
       </div>
 
-      <p className="absolute left-3 top-5 inline-flex -rotate-[3deg] items-center gap-2 rounded-full bg-vetkathia-text px-4 py-2 text-sm font-semibold text-white shadow-lg sm:-left-6">
-        <Video className="h-4 w-4" aria-hidden="true" />
+      <p className="absolute left-3 top-5 inline-flex -rotate-[3deg] items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-vetkathia-text shadow-card sm:-left-6">
+        <span className="h-2 w-2 rounded-full bg-vetkathia-primary" aria-hidden="true" />
         Videocita de 60 min
       </p>
 
@@ -176,7 +172,9 @@ function HeroPhotos() {
         <img
           alt="Cuenco de comida natural con ingredientes frescos"
           className="h-full w-full object-cover"
+          height="1100"
           src="/images/vetkathia-natural-food-bowl.jpg"
+          width="1100"
         />
       </div>
     </div>
@@ -193,17 +191,17 @@ function Hero() {
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
-          <Tag>
-            <span className="h-2 w-2 rounded-full bg-vetkathia-primary" aria-hidden="true" />
+          <Eyebrow>
+            <Video className="h-5 w-5" aria-hidden="true" />
             Nutrición natural veterinaria online
-          </Tag>
+          </Eyebrow>
 
           <h1 className="hero-display-font mt-4 font-sans tracking-[-0.035em] text-[2.35rem] font-extrabold leading-[1.02] text-vetkathia-text min-[380px]:text-[2.6rem] sm:text-[4rem] lg:text-[4rem] xl:text-[4.25rem] lg:[@media(max-height:820px)]:text-[3.4rem]">
             Nutrición natural veterinaria para{' '}
             <em className="not-italic text-vetkathia-primary-dark">perros y gatos</em>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-xl text-base leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Te ayudo a mejorar la alimentación de tu perro o gato con un plan de
             alimentación seguro, realista y adaptado a su especie, edad, salud,
             digestión y rutina.
@@ -221,7 +219,9 @@ function Hero() {
               <img
                 alt=""
                 className="aspect-square h-10 w-10 shrink-0 rounded-full object-cover object-[50%_18%] ring-2 ring-white"
+                height="40"
                 src={kathiaPhoto}
+                width="40"
               />
               <span>
                 <strong className="font-semibold text-vetkathia-text">Kathia</strong>,
@@ -253,7 +253,7 @@ function FactsBand() {
             <Icon className="h-6 w-6 shrink-0 text-[#FFC2D4]" aria-hidden="true" />
             <div>
               <p className="font-semibold leading-tight">{label}</p>
-              <p className="mt-1 hidden text-sm leading-5 text-white/80 sm:block">{description}</p>
+              <p className="mt-1 hidden text-sm leading-5 text-white sm:block">{description}</p>
             </div>
           </li>
         ))}
@@ -269,13 +269,12 @@ function Method() {
     <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-28">
-          <Tag>Antes de cambiar su alimentación</Tag>
-          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.4rem]">
             Mejorar su alimentación debería darte{' '}
             <em className="not-italic text-vetkathia-primary-dark">tranquilidad</em>, no más
             dudas.
           </h2>
-          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
+          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Entre pienso, croquetas o alimento seco, BARF, comida cocinada,
             suplementos y recetas de internet, es normal no saber por dónde
             empezar. Aquí no se cambia por moda: primero reviso su caso y después
@@ -302,7 +301,7 @@ function Method() {
                 <h3 className="text-xl font-semibold text-vetkathia-text">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 leading-7 text-vetkathia-muted">
+                <p className="mt-1.5 leading-7 text-vetkathia-text/85">
                   {step.description}
                 </p>
               </div>
@@ -327,32 +326,32 @@ function Plans() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <Tag>Planes</Tag>
-          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+          <Eyebrow>Planes</Eyebrow>
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.4rem]">
             Elige el plan nutricional según lo que necesitas ahora
           </h2>
-          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
+          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Puedes empezar con una valoración para saber por dónde ir, contratar
             un plan completo con cantidades y transición, o elegir acompañamiento
             si quieres aplicar los cambios con revisión posterior.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-6">
+        <div className="mt-10 grid gap-5 [&>*]:min-w-0 lg:grid-cols-[1.1fr_1fr] lg:gap-6">
           {/* Valoración: el primer paso */}
           <article className="flex flex-col rounded-[2rem] bg-vetkathia-text p-6 text-white sm:p-9">
             <p className="inline-flex w-fit rounded-full bg-[#FFC2D4] px-3 py-1 text-sm font-semibold text-vetkathia-text">
               Paso 1 · para todos los casos
             </p>
-            <div className="mt-5 flex items-end justify-between gap-4">
-              <h3 className="font-sans tracking-[-0.035em] text-[1.8rem] font-extrabold leading-[1.05] sm:text-5xl">
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+              <h3 className="font-sans tracking-[-0.035em] text-[1.45rem] font-extrabold leading-[1.05] sm:text-[1.9rem]">
                 {valuation.name}
               </h3>
-              <p className="shrink-0 whitespace-nowrap font-sans tracking-[-0.035em] text-[2.4rem] font-extrabold leading-none sm:text-6xl">
+              <p className="shrink-0 whitespace-nowrap font-sans tabular-nums tracking-[-0.035em] text-[2.4rem] font-extrabold leading-none sm:text-6xl">
                 {valuation.price}
               </p>
             </div>
-            <p className="mt-4 leading-7 text-white/80">{valuation.description}</p>
+            <p className="mt-4 leading-7 text-white/90">{valuation.description}</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {valuation.includes.map((item) => (
                 <li className="flex gap-2.5" key={item}>
@@ -362,14 +361,16 @@ function Plans() {
               ))}
             </ul>
             <div className="mt-8 lg:mt-auto lg:pt-8">
-              <Link
-                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-vetkathia-text shadow-[0_4px_0_#be185d] transition-[transform,box-shadow] duration-200 hover:translate-y-[2px] hover:shadow-[0_2px_0_#be185d] sm:w-auto"
+              <Button
+                className="w-full focus-visible:outline-white sm:w-auto"
                 onClick={() => trackPlanClick(valuation.name)}
+                rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+                size="lg"
                 to={bookingHref}
+                variant="secondary"
               >
                 {valuation.cta}
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
+              </Button>
             </div>
           </article>
 
@@ -380,20 +381,20 @@ function Plans() {
                 className="rounded-[2rem] border-2 border-vetkathia-text/10 bg-white p-5 sm:p-8"
                 key={plan.name}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                  <div className="min-w-0">
                     <p className="text-sm font-semibold text-vetkathia-primary-dark">
                       {plan.label}
                     </p>
-                    <h3 className="mt-1 font-sans tracking-[-0.035em] text-[1.6rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-[2.2rem]">
+                    <h3 className="mt-1 font-sans tracking-[-0.035em] text-[1.45rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-[1.9rem]">
                       {plan.name}
                     </h3>
                   </div>
-                  <p className="shrink-0 whitespace-nowrap font-sans tracking-[-0.035em] text-[1.75rem] sm:text-[2.6rem] font-extrabold leading-none text-vetkathia-text">
+                  <p className="shrink-0 whitespace-nowrap font-sans tabular-nums tracking-[-0.035em] text-[1.75rem] sm:text-[2.6rem] font-extrabold leading-none text-vetkathia-text">
                     {plan.price}
                   </p>
                 </div>
-                <p className="mt-3 leading-7 text-vetkathia-muted">{plan.description}</p>
+                <p className="mt-3 leading-7 text-vetkathia-text/85">{plan.description}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {plan.includes.map((item) => (
                     <li
@@ -408,6 +409,14 @@ function Plans() {
                   Precio total. Si se recomienda después de la valoración,
                   abonarás {index === 0 ? '30 €' : '70 €'} adicionales.
                 </p>
+                <Link
+                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-2 underline-offset-4 hover:text-vetkathia-text"
+                  onClick={() => trackPlanClick(plan.name)}
+                  to={bookingHref}
+                >
+                  {plan.cta}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </article>
             ))}
           </div>
@@ -418,7 +427,7 @@ function Plans() {
             Pago seguro · Cuestionario inicial · Revisión del caso
           </p>
           <Link
-            className="text-base font-semibold text-vetkathia-primary-dark underline decoration-2 underline-offset-4 hover:text-vetkathia-text"
+            className="inline-flex min-h-11 items-center text-base font-semibold text-vetkathia-primary-dark underline decoration-2 underline-offset-4 hover:text-vetkathia-text"
             onClick={() => trackCTAClick('Comparar planes', 'home planes')}
             to="/planes"
           >
@@ -440,11 +449,10 @@ function NoSingleDiet() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <Tag>Depende del caso</Tag>
-          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.4rem]">
             No hay una única dieta <em className="not-italic text-vetkathia-primary-dark">correcta.</em>
           </h2>
-          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
+          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Trabajo con perros y gatos que necesitan mejorar su alimentación:
             digestiones sensibles, sobrepeso, etapa senior, alergias o patologías
             ya diagnosticadas. En gatos, además, la estrategia se plantea desde
@@ -472,21 +480,23 @@ function NoSingleDiet() {
           </p>
         </div>
 
-        <figure className="relative mx-auto w-full max-w-md pb-14 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-md pb-14 lg:max-w-none">
           <div className="overflow-hidden rounded-[2rem] ring-[6px] ring-white shadow-[0_30px_60px_rgb(59_39_36/0.14)]">
             <img
               alt="Perros y gatos de distintas edades juntos"
               className="aspect-[4/3] w-full object-cover"
+              height="900"
               loading="lazy"
               src="/images/vetkathia-hero-pets-1200.jpg"
+              width="1200"
             />
           </div>
-          <figcaption className="absolute bottom-0 right-3 max-w-[16rem] rotate-[-2deg] rounded-[1.5rem] bg-vetkathia-primary-dark p-5 text-white shadow-[0_20px_40px_rgb(190_24_93/0.3)] sm:-right-4">
+          <div className="absolute bottom-0 right-3 max-w-[16rem] rotate-[-2deg] rounded-[1.5rem] bg-vetkathia-primary-dark p-5 text-white shadow-[0_20px_40px_rgb(190_24_93/0.3)] sm:-right-4">
             <p className="font-sans tracking-[-0.035em] text-2xl font-extrabold leading-tight">
               Una estrategia distinta para cada animal.
             </p>
-          </figcaption>
-        </figure>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -505,12 +515,13 @@ function About() {
           <img
             alt={kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'}
             className="aspect-square h-28 w-28 shrink-0 rounded-full object-cover object-[50%_18%] ring-[5px] ring-white shadow-[0_16px_32px_rgb(59_39_36/0.14)] sm:h-36 sm:w-36"
+            height="144"
             loading="lazy"
             src={kathiaPhoto}
+            width="144"
           />
           <div>
-            <Tag>Sobre mí</Tag>
-            <h2 className="mt-3 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl">
+            <h2 className="font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.4rem]">
               Nutricionista veterinaria para perros y gatos.
             </h2>
           </div>
@@ -518,7 +529,7 @@ function About() {
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <p className="text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
+            <p className="text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
               Soy Kathia, veterinaria enfocada en nutrición natural para perros y
               gatos. Mi trabajo es ayudarte a decidir qué cambio alimentario tiene
               sentido para su caso, sin recetas universales, sin mensajes
@@ -547,7 +558,7 @@ function About() {
                   key={item.title}
                 >
                   <dt className="font-semibold text-vetkathia-text">{item.title}</dt>
-                  <dd className="leading-7 text-vetkathia-muted">{item.text}</dd>
+                  <dd className="leading-7 text-vetkathia-text/85">{item.text}</dd>
                 </div>
               ))}
             </dl>
@@ -565,14 +576,14 @@ function Faq() {
     <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24" id="faq">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <h2 className="font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl">
+          <h2 className="font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.4rem]">
             Dudas frecuentes, respuestas claras.
           </h2>
           <p className="mt-4 text-vetkathia-muted">
             Preguntas frecuentes antes de elegir plan
           </p>
           <Link
-            className="mt-4 inline-block font-semibold text-vetkathia-primary-dark underline decoration-2 underline-offset-4"
+            className="mt-2 inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-2 underline-offset-4 hover:text-vetkathia-text"
             to="/faq"
           >
             Ver todas las preguntas
@@ -594,15 +605,15 @@ function FinalCta() {
   return (
     <section className="px-3 pb-6 sm:px-6" data-hide-mobile-sticky>
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-vetkathia-primary-dark px-6 py-14 text-center text-white sm:rounded-[2.5rem] sm:py-20">
-        <h2 className="mx-auto max-w-3xl font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+        <h2 className="mx-auto max-w-3xl font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
           Empieza por una valoración nutricional con contexto.
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-white/85 sm:text-lg sm:leading-8">
+        <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-white sm:text-lg sm:leading-8">
           Reserva una videocita inicial de 60 minutos. Tras el pago y la reserva,
           completarás el cuestionario para que Kathia prepare la consulta con
           contexto.
         </p>
-        <BookButton className="mt-8 w-full sm:w-auto" location="home final" tone="light" />
+        <BookButton className="mt-8 w-full sm:w-auto" location="home final" variant="secondary" />
       </div>
     </section>
   )
@@ -634,7 +645,7 @@ export function HomePage() {
         <Hero />
         <FactsBand />
       </div>
-      <div className="px-5 pb-6 pt-12 sm:px-8 lg:hidden">
+      <div className="overflow-x-clip px-5 pb-10 pt-12 sm:px-8 lg:hidden">
         <HeroPhotos />
       </div>
       <Method />
