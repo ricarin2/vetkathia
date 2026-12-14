@@ -40,7 +40,7 @@ export function ThanksPage() {
               className="mx-auto mt-7 h-12 w-12 text-vetkathia-primary"
               aria-hidden="true"
             />
-            <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Cuestionario recibido
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-vetkathia-muted">
@@ -71,7 +71,7 @@ export function ThanksPage() {
       <Section className="pt-0">
         <Container className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <Card>
-            <h2 className="font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+            <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
               Qué ocurre ahora
             </h2>
             <div className="mt-6 grid gap-4">

@@ -18,7 +18,7 @@ export function SeniorGuideSection() {
           <div className="relative grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_0.72fr] lg:items-center lg:p-10">
             <div>
               <Badge tone="soft">Senior</Badge>
-              <h2 className="mt-5 text-[2rem] font-semibold leading-tight text-vetkathia-text sm:text-5xl">
+              <h2 className="mt-5 text-[2rem] font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl">
                 Guía senior en preparación
               </h2>
 	              <p className="mt-5 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">

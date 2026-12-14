@@ -22,7 +22,7 @@ export function AboutPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <Badge tone="soft">VetKathia</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Soy Kathia, veterinaria enfocada en nutrición natural para perros
               y gatos
             </h1>
@@ -39,7 +39,7 @@ export function AboutPage() {
                     className="rounded-[1.25rem] border border-vetkathia-border bg-white/74 px-4 py-3 shadow-card"
                     key={credential.label}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-vetkathia-primary-dark">
+                    <p className="text-sm font-semibold text-vetkathia-primary-dark">
                       {credential.label}
                     </p>
                     <p className="mt-1 font-sans text-base font-semibold text-vetkathia-text">
@@ -94,7 +94,7 @@ export function AboutPage() {
           <div className="grid gap-5 md:grid-cols-2">
             {aboutBlocks.map((block) => (
               <Card key={block.title}>
-                <h2 className="font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+                <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
                   {block.title}
                 </h2>
                 <div className="mt-6 grid gap-4">
@@ -117,7 +117,7 @@ export function AboutPage() {
       <Section tone="surface">
         <Container size="md">
           <Card className="text-center" tone="highlight">
-            <h2 className="mx-auto max-w-2xl text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl">
+            <h2 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl">
               ¿Quieres revisar su alimentación con criterio?
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-vetkathia-muted">

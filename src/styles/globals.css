@@ -53,7 +53,7 @@ body {
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-sans);
   color: #3b2724;
 }
 
@@ -110,6 +110,11 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 a:not([class]) {

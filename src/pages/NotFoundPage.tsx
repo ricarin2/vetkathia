@@ -18,7 +18,7 @@ export function NotFoundPage() {
         <Container size="md">
           <Card className="text-center shadow-soft" tone="highlight">
             <Badge tone="soft">404</Badge>
-            <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Página no encontrada
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-vetkathia-muted">

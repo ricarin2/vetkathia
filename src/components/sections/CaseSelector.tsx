@@ -29,7 +29,7 @@ export function CaseSelector({ onSelect }: CaseSelectorProps) {
     <div className="mt-5 rounded-[1.5rem] border border-vetkathia-border/85 bg-white/82 p-3 shadow-card backdrop-blur">
       <div className="flex flex-col gap-1 px-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+          <p className="text-sm font-semibold text-vetkathia-primary-dark">
             Empieza por su caso
           </p>
           <p className="mt-1 text-sm leading-5 text-vetkathia-muted">
