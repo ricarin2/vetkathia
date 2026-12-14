@@ -347,7 +347,7 @@ export function RequestAssessmentPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Badge tone="soft">Cuestionario posterior</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Cuestionario nutricional
             </h1>
             <p className="mt-6 text-lg leading-8 text-vetkathia-muted">
@@ -363,7 +363,7 @@ export function RequestAssessmentPage() {
           <Container size="md">
             <Card className="text-center" tone="highlight">
               <Badge tone="soft">Reserva y pago previos</Badge>
-              <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-black leading-tight text-vetkathia-text sm:text-4xl">
+              <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-4xl">
                 Primero reserva tu valoración inicial
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
@@ -387,7 +387,7 @@ export function RequestAssessmentPage() {
           <Container size="md">
             <Card className="text-center" tone="highlight">
               <Badge tone="soft">Primero elige un plan</Badge>
-              <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-black leading-tight text-vetkathia-text sm:text-4xl">
+              <h2 className="mx-auto mt-5 max-w-2xl font-sans text-3xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-4xl">
                 Primero reserva una valoración inicial
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
@@ -413,10 +413,10 @@ export function RequestAssessmentPage() {
 	        <Container className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(19rem,0.82fr)] lg:items-start">
 	          <div className="grid gap-6">
 	            <Card className="border-vetkathia-border/75 bg-white/84 shadow-card" tone="warm">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+              <p className="text-sm font-semibold text-vetkathia-primary-dark">
                 Valoración reservada
 	              </p>
-	              <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+	              <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
 	                {selectedPlanLabel}
 	              </h2>
 	              <p className="mt-4 text-lg leading-8 text-vetkathia-text">
@@ -861,10 +861,10 @@ export function RequestAssessmentPage() {
                   <ClipboardList className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+                  <p className="text-sm font-semibold text-vetkathia-primary-dark">
                     Guía del proceso
                   </p>
-	                  <h2 className="mt-2 font-sans text-2xl font-semibold leading-tight text-vetkathia-text">
+	                  <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
 	                    Después de enviar
                   </h2>
                 </div>
@@ -917,7 +917,7 @@ function ProcessBar({ currentStep }: { currentStep: number }) {
         <p className="text-sm font-semibold text-vetkathia-text">
           Paso {currentStep + 1} de {formSteps.length}
         </p>
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-vetkathia-primary-dark">
+        <p className="text-sm font-semibold text-vetkathia-primary-dark">
           {formSteps[currentStep].title}
         </p>
       </div>
@@ -979,7 +979,7 @@ function FormSection({
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
-          <h2 className="font-sans text-xl font-semibold leading-tight text-vetkathia-text sm:text-2xl">
+          <h2 className="font-sans text-xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-2xl">
             {title}
           </h2>
           <p className="mt-2 text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">

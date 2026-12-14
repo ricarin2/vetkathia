@@ -16,6 +16,7 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Prototipo de diseño, fuera del layout principal y con noindex */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/planes" element={<PlansPage />} />

@@ -35,6 +35,12 @@ export function MainLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-vetkathia-background text-vetkathia-text">
+      <a
+        className="sr-only z-[60] rounded-full bg-vetkathia-primary-dark px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        href="#main-content"
+      >
+        Saltar al contenido
+      </a>
       <Header />
       <main className="flex-1" id="main-content">
         <Outlet />

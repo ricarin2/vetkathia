@@ -48,7 +48,7 @@ export function DigitalProcessMockup() {
           <div className="rounded-[1.65rem] border border-vetkathia-border bg-[linear-gradient(160deg,rgba(255,249,246,0.96),rgba(255,245,240,0.78))] p-4 shadow-card sm:p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-vetkathia-primary-dark">
+                <p className="text-sm font-semibold text-vetkathia-primary-dark">
                   Valoración online
                 </p>
                 <h3 className="mt-2 font-sans text-2xl font-semibold leading-tight text-vetkathia-text">

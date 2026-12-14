@@ -55,10 +55,10 @@ export function CasesPage() {
       <Section spacing="compact" tone="cream">
         <Container>
           <div className="mx-auto max-w-4xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark sm:text-sm">
+            <p className="text-sm font-semibold text-vetkathia-primary-dark sm:text-sm">
               {isDemoMode ? 'Demo visual' : 'Historias reales'}
             </p>
-            <h1 className="mx-auto mt-3 max-w-3xl font-sans text-[2rem] font-black leading-tight text-vetkathia-text sm:text-4xl lg:text-[3rem]">
+            <h1 className="mx-auto mt-3 max-w-3xl font-sans text-[2rem] font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-4xl lg:text-[3rem]">
               {isDemoMode
                 ? 'Ejemplos visuales de casos'
                 : hasPublicTestimonialCases
@@ -131,7 +131,7 @@ export function CasesPage() {
               className="mx-auto h-8 w-8 text-vetkathia-primary-dark"
               aria-hidden="true"
             />
-            <h2 className="mt-4 font-sans text-2xl font-black leading-tight text-vetkathia-text sm:text-3xl">
+            <h2 className="mt-4 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-3xl">
               ¿Quieres revisar su caso con calma?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted">
@@ -162,7 +162,7 @@ function EmptyCases() {
       >
         <PawPrint className="h-7 w-7" />
       </div>
-      <h2 className="mt-5 font-sans text-2xl font-black leading-tight text-vetkathia-text">
+      <h2 className="mt-5 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
         Aún no hay casos reales publicados.
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">
@@ -191,11 +191,11 @@ function CaseCard({
     <article className="flex h-full flex-col rounded-[1.55rem] border border-vetkathia-border/42 bg-white p-5 shadow-[0_16px_42px_rgba(59,39,36,0.05)]">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark">
+          <p className="text-sm font-semibold text-vetkathia-primary-dark">
             {speciesLabel} · {testimonialCase.caseType}
           </p>
           {testimonialCase.isDemo ? (
-            <span className="mt-2 inline-flex rounded-full bg-vetkathia-surface px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
+            <span className="mt-2 inline-flex rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
               Demo visual
             </span>
           ) : null}
@@ -238,7 +238,7 @@ function CaseCard({
 function CaseDetail({ label, text }: { label: string; text: string }) {
   return (
     <div>
-      <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-vetkathia-text">
+      <p className="text-sm font-semibold text-vetkathia-text">
         {label}
       </p>
       <p className="mt-1">{text}</p>

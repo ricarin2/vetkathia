@@ -79,7 +79,7 @@ export function LegalPage({ page }: LegalPageProps) {
       <Section className="pb-8 pt-10 sm:pt-14 lg:pt-18">
         <Container size="md">
           <Badge tone="soft">Información legal</Badge>
-          <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
             {content.title}
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-vetkathia-muted">

@@ -174,7 +174,7 @@ export function CheckoutSuccessPage() {
             <Badge className="mt-5" tone="soft">
               Contratación online
             </Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl">
               {successHeading}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-vetkathia-muted">

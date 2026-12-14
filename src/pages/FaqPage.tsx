@@ -36,7 +36,7 @@ export function FaqPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Badge tone="soft">Dudas frecuentes</Badge>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
               Preguntas frecuentes sobre nutrición natural veterinaria para
               perros y gatos
             </h1>
@@ -54,7 +54,7 @@ export function FaqPage() {
             {faqCategories.map((category, index) => (
               <section key={category.id}>
                 <div className="mb-4">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-vetkathia-primary-dark">
+                  <p className="text-sm font-semibold text-vetkathia-primary-dark">
                     {category.title}
                   </p>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">
