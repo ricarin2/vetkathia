@@ -1,0 +1,95 @@
+# CLAUDE.md — VetKathia
+
+Web de VetKathia: nutrición natural veterinaria 100 % online para perros y gatos (España).
+Live: https://vetkathia.vercel.app/ · Repo: `ricarin2/vetkathia`, rama `main`.
+
+Lee también `README.md` (setup, variables, estructura) y `AGENTS.md` (marca, tono, UX).
+`AGENTS.md` está desactualizado en pagos y reserva: describe Stripe + Calendly, pero el flujo
+actual es **Cal.com + PayPal**. Si el código contradice cualquier documento, manda el código:
+dilo explícitamente, no lo asumas.
+
+## Contexto de negocio
+
+- Especialista: Kathia, veterinaria colegiada (dato en `src/data/about.ts`). Público prioritario: perros y gatos senior.
+- **Fase de validación, sin alta de autónomo.** Objetivo: probar si vende con coste mínimo.
+  No emitas facturas, no prometas IVA, no actives cobros recurrentes.
+- El dominio `vetkathia.com` **no está comprado ni conectado**, aunque `index.html` (canonical, og:url),
+  `public/sitemap.xml`, `robots.txt` y `llms.txt` ya apuntan a él. No asumas que existe.
+
+## Oferta (fuente: `src/data/plans.ts`)
+
+- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio.
+- Plan Personalizado: 89 € total (quien ya pagó la valoración abona 30 € más).
+- Plan con Acompañamiento: 129 € total (abona 70 € más).
+- Precios temporales. El plan posterior **nunca es automático**: Kathia lo recomienda tras la
+  videocita y el cliente acepta. No hay revisión previa gratuita. Nunca prometas curas.
+
+## Flujo prioritario
+
+`/planes → /contratar → Cal.com (evento 60 min, pago PayPal) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
+
+Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO/AEO, 4) analítica,
+5) escalabilidad (CRM, área privada) solo tras validar.
+
+Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
+- El botón de reserva solo aparece si `calComConfigured` **y** `legalReady`. Con las legales
+  incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.
+- Sin `VITE_FORMSPREE_ENDPOINT`, en producción el envío se bloquea; nunca redirigir a `/gracias` con falso éxito.
+- Volver de Cal.com no es prueba de pago. El pago se confirma en Cal.com/PayPal, no en la web.
+- No enviar datos clínicos a Cal.com, Stripe ni analítica; nada de datos personales en URLs.
+
+## Integraciones
+
+- **Cal.com + PayPal**: activo (si hay variables). Nunca PayPal "amigos y familiares" para una venta.
+- **Formspree**: cuestionario. Plan gratuito con límite de envíos mensual; comprueba límites actuales antes de afirmarlos.
+- **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
+  `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
+  Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.
+- **Calendly**: legado. Queda código (`CalendlyEmbed`, `CalendlyPlaceholder`, variables `VITE_CALENDLY_*`).
+  No lo uses en flujos nuevos; verifica antes de tocarlo o eliminarlo.
+
+Variables: ver `.env.example`. Nunca subas valores reales.
+
+## Comandos
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm lint
+pnpm build   # tsc -b && vite build
+```
+
+Antes de entregar: `pnpm lint` y `pnpm build` en verde, y prueba en móvil y escritorio las rutas afectadas
+y sus estados de error. Rutas en `src/routes/AppRouter.tsx` (`/pago-completado` y `/pago-cancelado`
+redirigen a `/contratar?plan=valuation`; `/checkout` es alias de `/contratar`).
+
+Stack (versiones exactas en `package.json`): React 19 + Vite + TypeScript, Tailwind 4, React Router 7,
+React Hook Form + Zod, Framer Motion, GSAP. No migrar de stack ni rehacer la web desde cero.
+
+## Diseño
+
+- Tokens reales en `src/styles/globals.css` (`@theme`, prefijo `vetkathia-`). Úsalos; no inventes paleta.
+  Si `AGENTS.md` y `globals.css` difieren, manda `globals.css`.
+- Titulares Cormorant Garamond, cuerpo Inter. Mobile-first, CTA visible, buen contraste, sin bloques repetidos.
+- Objetivo: que parezca profesional y **no hecha por IA**. Evita: tarjetas idénticas con sombra gris en serie,
+  etiquetas en mayúsculas sobre cada título, degradados morados, plantillas genéricas.
+- Referencia de claridad (no copiar diseño ni textos): https://paulasocialmedia.netlify.app/ —
+  primero qué entiende el cliente y qué hace después; luego el diseño.
+- No copies un `DESIGN.md` de otra marca. Si hace falta, crea uno propio desde los tokens.
+- Copy: sigue las frases sí/no de `AGENTS.md`. No afirmes en la web servicios que no estén confirmados.
+
+## Legal y seguridad (bloqueante)
+
+- Las legales (`src/data/legal.ts`) tienen placeholders `[COMPLETAR: …]` y no hay banner de cookies.
+  No actives pagos ni marques `VITE_LEGAL_CONTENT_READY=true` sin legales completas y revisadas.
+- Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.
+
+## Cómo trabajar
+
+1. Lee el código antes de cambiarlo. No inventes funciones ni supongas integraciones activas.
+2. Cambios pequeños y verificables, uno por tarea. Al terminar, di qué archivos tocaste y por qué,
+   y distingue implementado / preparado / pendiente.
+3. Sin dependencias nuevas salvo necesidad clara. Propón antes cualquier cambio estructural.
+4. **Pide confirmación antes de tocar pagos, legales o dominio.**
+5. Git: trabaja en `main`; tras validar, commit y push a `origin/main` (como pide `AGENTS.md`),
+   salvo que Ricardo pida otra cosa.
