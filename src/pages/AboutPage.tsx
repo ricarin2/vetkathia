@@ -31,8 +31,8 @@ export function AboutPage() {
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description="Conoce a Kathia y su enfoque veterinario: nutrición natural para perros y gatos sin radicalismos, con planes adaptados a cada caso."
-        title="Kathia, veterinaria de nutrición natural | VetKathia"
+        description="Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, sin radicalismos y adaptada a cada caso."
+        title="Kathia, veterinaria de nutrición online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />
 
@@ -87,7 +87,9 @@ export function AboutPage() {
         id="enfoque"
       >
         <div className="mx-auto max-w-6xl">
-          <h2 className={cn(h2Class)}>Cómo trabajo</h2>
+          <h2 className={cn(h2Class, 'text-center')}>
+            Cómo <em className="not-italic text-vetkathia-primary-dark">trabajo</em>
+          </h2>
           <ul className="mt-8 border-t border-vetkathia-text/80 lg:grid lg:grid-cols-4 lg:divide-x lg:divide-vetkathia-border lg:border-b lg:border-b-vetkathia-border">
             {aboutTrustPillars.map((pillar) => (
               <li
@@ -125,13 +127,15 @@ export function AboutPage() {
 
       {/* Cierre */}
       <section className="px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-6xl">
-          <h2 className={cn(h2Class, 'max-w-2xl')}>¿Revisamos lo que come?</h2>
-          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className={cn(h2Class)}>
+            ¿Revisamos <em className="not-italic text-vetkathia-primary-dark">lo que come</em>?
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Empieza por la valoración de 60&nbsp;minutos. Si después hace falta un
             plan completo, te lo recomiendo y tú decides.
           </p>
-          <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
             <Button
               className="w-full sm:w-auto"
               onClick={() => trackCTAClick('Reservar valoración inicial', 'sobre mi final')}

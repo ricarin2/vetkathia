@@ -1,6 +1,6 @@
 # VetKathia
 
-VetKathia es una web comercial de servicios online de nutrición natural veterinaria para perros y gatos. Está orientada a personas hispanohablantes que quieren revisar o mejorar la alimentación de su animal con criterio profesional, sin radicalismos y sin improvisar.
+VetKathia ofrece nutrición veterinaria online para perros y gatos, con Kathia, veterinaria colegiada. Está orientada a personas hispanohablantes que quieren revisar o mejorar la alimentación de su animal con criterio profesional, sin radicalismos y sin improvisar.
 
 VetKathia no es solo BARF. La recomendación puede incluir dieta cocinada, alimentación mixta, BARF, alimento natural comercial o una transición gradual desde la alimentación actual.
 

@@ -77,6 +77,8 @@ export const integrations = {
   checkoutEnabled: readBooleanFlag(import.meta.env.VITE_CHECKOUT_ENABLED),
   checkoutMode,
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL ?? 'vetkathia@gmail.com',
+  // Solo dígitos con prefijo de país (p. ej. 34600111222). Vacío = sin botón de WhatsApp.
+  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
   legalContentReady: readBooleanFlag(import.meta.env.VITE_LEGAL_CONTENT_READY),
   requirePaymentBeforeForm: readBooleanFlag(
@@ -139,4 +141,11 @@ export function getIntegrationStatus() {
     paymentLinksConfiguredByPlan,
     stripeConfigured,
   }
+}
+
+/** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */
+export function getWhatsAppHref() {
+  if (!integrations.whatsappNumber) return null
+  const text = encodeURIComponent('Hola, tengo una duda sobre la valoración')
+  return `https://wa.me/${integrations.whatsappNumber}?text=${text}`
 }

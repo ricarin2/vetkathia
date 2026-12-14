@@ -1,11 +1,11 @@
 import { ArrowRight, Check } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
-import { PriceBreakdown } from '../components/sections/PriceBreakdown'
 import { Accordion, Button } from '../components/ui'
-import { plans, plansFaq } from '../data/plans'
+import { plansFaq } from '../data/plans'
 import { createPlansStructuredData } from '../data/structuredData'
 import {
   trackFAQOpen,
@@ -13,7 +13,7 @@ import {
   trackViewPlans,
 } from '../lib/analytics'
 import { cn } from '../lib/cn'
-import { getPlanKeyFromName, type PlanKey } from '../lib/planCheckout'
+import { type PlanKey } from '../lib/planCheckout'
 
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
@@ -24,34 +24,76 @@ const h2Class =
 const priceClass =
   'font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
 
-// Lo que se paga de más si ya se hizo la valoración (59 €).
-const extraAfterValuation: Partial<Record<PlanKey, string>> = {
-  accompaniment: '+70\u00a0€',
-  personalized: '+30\u00a0€',
+function Accent({ children }: { children: ReactNode }) {
+  return <em className="not-italic text-vetkathia-primary-dark">{children}</em>
 }
 
-// Qué incluye cada plan posterior, en una frase y sin tabla.
-const laterPlanSummary: Partial<Record<PlanKey, string>> = {
-  accompaniment:
-    'Todo lo del Plan Personalizado, más una revisión posterior para ver cómo lo lleva y ajustar el plan.',
-  personalized:
-    'Plan de alimentación hecho para su caso, con cantidades, guía de transición y recomendaciones prácticas para aplicarlo en casa.',
+type Offer = {
+  amount: string
+  cta?: boolean
+  gets: string[]
+  key: PlanKey
+  name: string
+  note: string
+  when: string
 }
+
+// Qué obtiene el cliente en cada paso. Precios de src/data/plans.ts.
+const offers: Offer[] = [
+  {
+    amount: '59\u00a0€',
+    cta: true,
+    gets: [
+      'Videollamada de 60\u00a0minutos con Kathia',
+      'Cuestionario previo para preparar la cita',
+      'Revisión de lo que come y cómo le sienta',
+      'Orientación sobre qué cambiar primero',
+      'Te digo si necesita un plan completo',
+    ],
+    key: 'valuation',
+    name: 'Valoración Nutricional',
+    note: 'Pago con PayPal en Cal.com al reservar.',
+    when: 'Hoy · primer paso',
+  },
+  {
+    amount: '+30\u00a0€',
+    gets: [
+      'Todo lo de la valoración',
+      'Plan de alimentación hecho para su caso',
+      'Cantidades',
+      'Guía de transición paso a paso',
+      'Recomendaciones prácticas para casa',
+    ],
+    key: 'personalized',
+    name: 'Plan Personalizado',
+    note: '89\u00a0€ en total, valoración incluida.',
+    when: 'Solo si te lo recomiendo',
+  },
+  {
+    amount: '+70\u00a0€',
+    gets: [
+      'Todo lo del Plan Personalizado',
+      'Revisión posterior para ver cómo lo lleva',
+      'Ajustes del plan',
+    ],
+    key: 'accompaniment',
+    name: 'Plan con Acompañamiento',
+    note: '129\u00a0€ en total, valoración incluida.',
+    when: 'Si además necesita seguimiento',
+  },
+]
 
 export function PlansPage() {
   useEffect(() => {
     trackViewPlans()
   }, [])
 
-  const valuation = plans[0]
-  const laterPlans = plans.slice(1)
-
   return (
     <>
       <SEOHead
         canonicalPath="/planes"
-        description="Valoración nutricional veterinaria de 60 minutos (59 €) para perros y gatos. Después, solo si tu caso lo necesita, Plan Personalizado o con Acompañamiento."
-        title="Planes de nutrición natural para perros y gatos | VetKathia"
+        description="Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado o con acompañamiento."
+        title="Planes y precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData
         data={createPlansStructuredData(
@@ -63,116 +105,112 @@ export function PlansPage() {
       />
 
       {/* Portada */}
-      <section className="px-5 pb-8 pt-8 sm:px-8 sm:pt-14 lg:px-10 lg:pb-12 lg:pt-16">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="max-w-4xl font-sans text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem] lg:text-[3.9rem]">
-            Planes y precios de nutrición natural para perros y gatos
+      <section className="px-5 pb-10 pt-8 sm:px-8 sm:pt-12 lg:px-10 lg:pt-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="font-sans text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem]">
+            Planes y precios de <Accent>nutrición veterinaria online</Accent>
           </h1>
-          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Empiezas con una valoración de 59&nbsp;€. Si después hace falta un plan
-            completo, te lo recomiendo y tú decides.
+          <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Empiezas con una valoración de 59&nbsp;€. El resto, solo si su caso lo
+            necesita: te lo recomiendo y tú decides.
           </p>
-          <PriceBreakdown className="mt-8" />
-          <Button
-            className="mt-7 w-full sm:w-auto"
-            onClick={() => trackPlanClick('Valoración Nutricional')}
-            rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-            size="lg"
-            to={bookingHref}
-          >
-            {bookingLabel}
-          </Button>
         </div>
       </section>
 
+      {/* Qué obtienes en cada paso */}
       <section
-        className="scroll-mt-24 px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10 lg:pb-24"
+        className="scroll-mt-24 px-5 pb-16 sm:px-8 lg:px-10 lg:pb-24"
         data-hide-mobile-sticky
         id="planes"
       >
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* 1. La valoración: lo único que se reserva aquí */}
-          <article aria-labelledby="plan-valuation" className="border-t-2 border-vetkathia-text pt-6">
-            <h2
-              className="text-[1.6rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl"
-              id="plan-valuation"
+        <ol className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-3 lg:items-start">
+          {offers.map((offer) => (
+            <li
+              aria-labelledby={`plan-${offer.key}`}
+              className={cn(
+                'reveal flex flex-col rounded-[1.75rem] p-6 sm:p-8',
+                offer.cta
+                  ? 'border-2 border-vetkathia-primary-dark bg-white shadow-card'
+                  : 'border border-vetkathia-border bg-vetkathia-surface',
+              )}
+              key={offer.key}
             >
-              Qué incluye la valoración
-            </h2>
-            <p className="mt-3 leading-7 text-vetkathia-text/85">{valuation.bestFor}</p>
+              <p
+                className={cn(
+                  'text-sm font-semibold',
+                  offer.cta ? 'text-vetkathia-primary-dark' : 'text-vetkathia-muted',
+                )}
+              >
+                {offer.when}
+              </p>
+              <div className="mt-1 flex items-baseline justify-between gap-4">
+                <h2
+                  className="text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+                  id={`plan-${offer.key}`}
+                >
+                  {offer.name}
+                </h2>
+                <p className={cn(priceClass, offer.cta ? 'text-[2.75rem]' : 'text-[2rem]')}>
+                  {offer.amount}
+                </p>
+              </div>
+              <p className="mt-1 text-sm text-vetkathia-muted">{offer.note}</p>
 
-            <ul className="mt-5 grid gap-2.5">
-              {valuation.includes.map((item) => (
-                <li className="flex gap-2.5 text-vetkathia-text" key={item}>
-                  <Check
-                    className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <Button
-              className="mt-7 w-full sm:w-auto"
-              onClick={() => trackPlanClick(valuation.name)}
-              rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              size="lg"
-              to={bookingHref}
-            >
-              {bookingLabel}
-            </Button>
-            <p className="mt-4 text-sm leading-6 text-vetkathia-muted">
-              Reserva y pago previo con PayPal en Cal.com. Servicio no urgente: no
-              promete curas ni sustituye a tu veterinario habitual.
-            </p>
-          </article>
-
-          {/* 2. Después, solo si hace falta */}
-          <div className="rounded-[1.75rem] bg-vetkathia-surface p-6 sm:p-8">
-            <h2 className="text-[1.6rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl">
-              Qué incluyen los planes
-            </h2>
-            <p className="mt-3 leading-7 text-vetkathia-text/85">
-              No se reservan aquí: te los recomiendo tras la videocita solo si tienen
-              sentido para su caso.
-            </p>
-
-            <ul className="mt-6">
-              {laterPlans.map((plan) => {
-                const key = getPlanKeyFromName(plan.name)
-                return (
-                  <li
-                    className="border-t border-vetkathia-text/80 py-5 last:pb-0"
-                    key={plan.name}
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="text-lg font-bold text-vetkathia-text">{plan.name}</h3>
-                      <p className={cn(priceClass, 'text-[1.75rem]')}>
-                        {extraAfterValuation[key]}
-                      </p>
-                    </div>
-                    <p className="mt-1 text-sm text-vetkathia-muted">
-                      {plan.price.replace(' ', '\u00a0')} en total, valoración incluida
-                    </p>
-                    <p className="mt-3 leading-7 text-vetkathia-text/85">
-                      {laterPlanSummary[key]}
-                    </p>
+              <p className="mt-5 border-t border-vetkathia-border pt-4 text-sm font-semibold text-vetkathia-text">
+                Qué obtienes
+              </p>
+              <ul className="mt-2 grid gap-2">
+                {offer.gets.map((item) => (
+                  <li className="flex gap-2.5 text-vetkathia-text" key={item}>
+                    <Check
+                      className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
+                      aria-hidden="true"
+                    />
+                    {item}
                   </li>
-                )
-              })}
-            </ul>
-          </div>
-        </div>
+                ))}
+              </ul>
+
+              {offer.cta ? (
+                <Button
+                  className="mt-7 whitespace-nowrap"
+                  fullWidth
+                  onClick={() => trackPlanClick(offer.name)}
+                  rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+                  size="lg"
+                  to={bookingHref}
+                >
+                  {bookingLabel}
+                </Button>
+              ) : (
+                <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
+                  No se reserva aquí: te lo propongo tras la videollamada si tiene
+                  sentido, y se paga aparte por PayPal.
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-vetkathia-muted">
+          Servicio online y no urgente: no promete curas ni sustituye a tu veterinario
+          habitual.
+        </p>
       </section>
 
       {/* Preguntas */}
-      <section className="bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <h2 className={h2Class}>Preguntas sobre los planes</h2>
+      <section className="bg-white px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className={cn(h2Class, 'reveal text-center')}>
+            Dudas sobre los <Accent>planes</Accent>
+          </h2>
+          <Accordion
+            className="mt-8"
+            items={plansFaq}
+            onItemOpen={(item) => trackFAQOpen(item.title)}
+          />
+          <div className="mt-8 text-center">
             <Button
-              className="mt-7 max-lg:hidden"
+              className="w-full sm:w-auto"
               onClick={() => trackPlanClick('Valoración Nutricional')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
@@ -181,7 +219,6 @@ export function PlansPage() {
               {bookingLabel}
             </Button>
           </div>
-          <Accordion items={plansFaq} onItemOpen={(item) => trackFAQOpen(item.title)} />
         </div>
       </section>
     </>

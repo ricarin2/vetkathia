@@ -228,3 +228,73 @@ img {
     transform: scaleY(1);
   }
 }
+
+/* Aparición suave al hacer scroll para títulos y tarjetas (no en el hero). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: step-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+  }
+
+  .whatsapp-in {
+    animation: fade-in 400ms ease-out 1s both;
+  }
+
+  .float-soft {
+    animation: float-soft 4s ease-in-out infinite;
+  }
+
+  .live-dot {
+    animation: live-dot 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Tarjetas del selector al cambiar de caso */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in {
+    animation: panel-in 300ms ease-out both;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

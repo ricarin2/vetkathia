@@ -15,28 +15,40 @@ import { trackCTAClick } from '../../lib/analytics'
  * Móvil: una historia por pantalla con desplazamiento lateral.
  * Escritorio: una historia destacada y el resto en lista.
  */
-export function TestimonialsSection() {
+export function TestimonialsSection({
+  className,
+  intro,
+  title,
+}: {
+  className?: string
+  intro?: string
+  title?: string
+} = {}) {
   if (homeTestimonialCases.length === 0) return null
 
   const [featured, ...rest] = homeTestimonialCases
 
   return (
     <section
-      className="scroll-mt-24 overflow-hidden bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+      className={cn(
+        'scroll-mt-24 overflow-hidden bg-vetkathia-surface px-5 py-16 sm:px-8 lg:px-10 lg:py-24',
+        className,
+      )}
       id="casos"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <h2 className="font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-5xl lg:text-[3.25rem]">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
+          <div>
+            <h2 className="font-sans text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-vetkathia-text sm:text-5xl">
               {hasDemoTestimonialCases
                 ? 'Ejemplos visuales de historias'
-                : 'Familias que revisaron su alimentación'}
+                : (title ?? 'Familias que revisaron su alimentación')}
             </h2>
             <p className="mt-4 leading-7 text-vetkathia-text/85">
               {hasDemoTestimonialCases
                 ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
-                : 'Compartidas con permiso. Cada animal es distinto y no son una promesa de resultado.'}
+                : (intro ??
+                  'Compartidas con permiso. Cada animal es distinto y no son una promesa de resultado.')}
             </p>
           </div>
           <Link

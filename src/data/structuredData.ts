@@ -121,7 +121,7 @@ const websiteNode = {
   '@id': ids.website,
   '@type': 'WebSite',
   description:
-    'Web comercial de VetKathia para contratar online servicios de nutrición natural veterinaria para perros y gatos.',
+    'Nutrición veterinaria online para perros y gatos con Kathia, veterinaria.',
   inLanguage: 'es',
   name: 'VetKathia',
   publisher: {
@@ -135,7 +135,7 @@ const vetKathiaNode = {
   '@type': 'ProfessionalService',
   areaServed,
   description:
-    'VetKathia es un servicio online de nutrición natural veterinaria para perros y gatos, con valoración, planes de alimentación personalizados y acompañamiento contratables online.',
+    'Nutrición veterinaria online para perros y gatos: valoración de 60 minutos por videollamada y, si el caso lo necesita, plan de alimentación personalizado o con acompañamiento.',
   founder: {
     '@id': ids.kathia,
   },
@@ -289,9 +289,9 @@ export function createHomeStructuredData(
   return createPageGraph({
     breadcrumb: [{ name: 'Inicio', path: '/' }],
     description:
-      'Planes online de nutrición natural veterinaria para perros y gatos. Elige valoración, plan personalizado o acompañamiento y completa el cuestionario después de contratar.',
+      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria.',
     faqItems,
-    name: 'Nutrición natural veterinaria online | VetKathia',
+    name: 'Nutrición veterinaria online para perros y gatos | VetKathia',
     path: '/',
   })
 }
@@ -305,9 +305,9 @@ export function createPlansStructuredData(
       { name: 'Planes', path: '/planes' },
     ],
     description:
-      'Contrata valoración nutricional, plan personalizado o acompañamiento online para mejorar la alimentación de tu perro o gato sin improvisar.',
+      'Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado o con acompañamiento.',
     faqItems,
-    name: 'Planes de nutrición natural para perros y gatos | VetKathia',
+    name: 'Planes y precios de nutrición veterinaria online | VetKathia',
     path: '/planes',
     primaryEntityId: ids.vetkathia,
   })
@@ -322,9 +322,9 @@ export function createFaqPageStructuredData(
       { name: 'FAQ', path: '/faq' },
     ],
     description:
-      'Respuestas sobre dieta cocinada, BARF, alimentación mixta, gatos, seniors, transición segura, pago online y límites del servicio veterinario.',
+      'Dudas frecuentes sobre nutrición veterinaria online para perros y gatos: dieta cocinada, BARF, mixta, seniors, transición, pago y límites del servicio.',
     faqItems,
-    name: 'FAQ sobre nutrición natural para perros y gatos | VetKathia',
+    name: 'Preguntas frecuentes sobre nutrición veterinaria online | VetKathia',
     path: '/faq',
     primaryEntityId: fragmentUrl('/faq', 'faq'),
   })
@@ -337,8 +337,8 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      'Conoce a Kathia y su enfoque veterinario: nutrición natural para perros y gatos sin radicalismos, con planes adaptados a cada caso.',
-    name: 'Kathia, veterinaria de nutrición natural | VetKathia',
+      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, sin radicalismos y adaptada a cada caso.',
+    name: 'Kathia, veterinaria de nutrición online | VetKathia',
     path: '/sobre-mi',
     primaryEntityId: ids.kathia,
   })
