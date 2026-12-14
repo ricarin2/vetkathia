@@ -25,3 +25,6 @@ dist-ssr
 *.sw?
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Capturas de revisión de diseño
+capturas/

@@ -5,6 +5,7 @@ import { useLocation, useSearchParams } from 'react-router'
 import { SEOHead } from '../components/common/SEOHead'
 import { Button } from '../components/ui'
 import { trackCTAClick, trackThankYouView } from '../lib/analytics'
+import { integrations } from '../lib/integrations'
 import { getSelectedPlan } from '../lib/planCheckout'
 
 const nextSteps = [
@@ -88,9 +89,15 @@ export function ThanksPage() {
                 Cuestionario nutricional
               </h1>
               <p className="mt-4 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-                Esta página confirma el envío del cuestionario, pero no veo que se
-                haya enviado desde aquí. Si ya reservaste, usa el enlace al
-                cuestionario que recibiste tras la reserva.
+                Aquí no consta ningún cuestionario enviado. Si ya reservaste y aún
+                no lo has rellenado, escríbeme a{' '}
+                <a
+                  className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2"
+                  href={`mailto:${integrations.contactEmail}`}
+                >
+                  {integrations.contactEmail}
+                </a>{' '}
+                y te lo envío.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button

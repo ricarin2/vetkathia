@@ -197,7 +197,7 @@ export function RequestAssessmentPage() {
   )
   const {
     clearErrors,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isSubmitSuccessful, isSubmitting },
     getFieldState,
     handleSubmit,
     register,
@@ -225,6 +225,18 @@ export function RequestAssessmentPage() {
       planName: selectedPlanLabel || undefined,
     })
   }, [hasCalComReturn, selectedPlan, selectedPlanLabel])
+
+  // Aviso del navegador si se sale con datos sin enviar (el cuestionario tiene 4 pasos).
+  useEffect(() => {
+    if (!isDirty || isSubmitSuccessful) return
+
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+    }
+
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [isDirty, isSubmitSuccessful])
 
   const handleFormStart = () => {
     if (hasTrackedFormStart.current) return

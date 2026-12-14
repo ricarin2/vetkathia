@@ -58,8 +58,17 @@ h1 {
   color: #3b2724;
 }
 
-h1 {
+h1,
+h2,
+h3 {
   text-wrap: balance;
+}
+
+/* La barra fija de reserva (móvil) no debe tapar el elemento con el foco */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 5.5rem;
+  }
 }
 
 .hero-display-font {

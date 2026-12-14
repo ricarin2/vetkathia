@@ -1,16 +1,10 @@
-import {
-  ArrowRight,
-  Check,
-  ClipboardCheck,
-  HeartPulse,
-  ShieldCheck,
-  Video,
-} from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
+import { ArrowRight, Check, Video } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
+import { PriceBreakdown } from '../components/sections/PriceBreakdown'
 import { TestimonialsSection } from '../components/sections/TestimonialsSection'
 import { Accordion, Button } from '../components/ui'
 import { kathiaProfile } from '../data/about'
@@ -39,25 +33,38 @@ const visibleHomeFaq = visibleHomeFaqIds
   .map((id) => homeFaq.find((item) => item.id === id))
   .filter(Boolean) as typeof homeFaq
 
-const heroFacts = [
-  { description: 'Online, desde casa', icon: Video, label: 'Videocita 60\u00a0min' },
-  { description: 'Valoración inicial', icon: ClipboardCheck, label: '59\u00a0€' },
-  { description: 'También senior', icon: HeartPulse, label: 'Perros y gatos' },
-  { description: 'Sin recetas estándar', icon: ShieldCheck, label: 'Plan adaptado' },
+const heroChecks = [
+  'Videollamada de 60\u00a0min desde casa',
+  'Perros y gatos, también senior',
+  'Un plan para su caso, sin recetas estándar',
 ]
 
-const forWhoRows = [
+// Cita literal destacada bajo la foto (solo historias con permiso y cita literal).
+// Se usa la última para no repetir la primera tarjeta del carrusel de historias.
+const featuredStory = publicTestimonialCases
+  .filter((item) => item.quoteMode === 'literal')
+  .at(-1)
+
+type ForWhoKey = 'perro' | 'gato' | 'senior'
+
+const forWhoOptions: Array<{ key: ForWhoKey; label: string; title: string; text: string }> = [
   {
-    text: 'Cambian sus necesidades, su digestión y a veces su apetito. Revisamos qué le conviene ahora.',
-    title: 'Tu perro o gato se hace mayor',
+    key: 'perro',
+    label: 'Perro',
+    text: 'Digestiones sensibles, sobrepeso, alergias o un pienso que no termina de sentarle bien. Reviso qué come y cómo le sienta antes de cambiar nada.',
+    title: 'Tu perro',
   },
   {
-    text: 'Su alimentación se plantea desde sus necesidades como especie, no como la de un perro pequeño.',
-    title: 'Tienes un gato',
+    key: 'gato',
+    label: 'Gato',
+    text: 'Su alimentación se plantea desde sus necesidades como especie, no como la de un perro pequeño. Y con cambios graduales, a su ritmo.',
+    title: 'Tu gato no es un perro pequeño',
   },
   {
-    text: 'Digestiones sensibles, sobrepeso, alergias o un diagnóstico previo. Siempre valorando si necesita atención clínica antes.',
-    title: 'Ya tiene un problema o digiere mal',
+    key: 'senior',
+    label: 'Senior',
+    text: 'Con los años cambian sus necesidades, su digestión y a veces su apetito. Revisamos qué le conviene ahora, sin copiar lo que comía de joven.',
+    title: 'Se está haciendo mayor',
   },
 ]
 
@@ -134,32 +141,6 @@ function TextLink({
   )
 }
 
-/**
- * La "ficha": filas separadas por líneas finas, etiqueta a la izquierda y dato
- * a la derecha, como una historia clínica en papel. Sustituye a chips y tarjetas.
- */
-function Ficha({
-  className,
-  rows,
-}: {
-  className?: string
-  rows: Array<{ label: string; value: ReactNode }>
-}) {
-  return (
-    <dl className={cn('border-t border-vetkathia-text/80', className)}>
-      {rows.map((row) => (
-        <div
-          className="flex items-baseline justify-between gap-4 border-b border-vetkathia-border py-3"
-          key={row.label}
-        >
-          <dt className="text-sm text-vetkathia-muted">{row.label}</dt>
-          <dd className="text-right font-semibold text-vetkathia-text">{row.value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /* ---------- 1. Portada ---------- */
 
 function Hero() {
@@ -180,15 +161,22 @@ function Hero() {
             <em className="not-italic text-vetkathia-primary-dark">perros y gatos</em>
           </h1>
 
-          <p className="mt-4 max-w-xl text-[1rem] leading-[1.6] text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Te ayudo a mejorar la alimentación de tu perro o gato con un plan
-            realista, adaptado a su especie, edad, salud, digestión y rutina.
-          </p>
+          <ul className="mt-5 grid gap-2 text-[1.02rem] leading-6 text-vetkathia-text sm:text-lg">
+            {heroChecks.map((item) => (
+              <li className="flex gap-2.5" key={item}>
+                <Check
+                  className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark sm:mt-1"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
             <BookButton className="w-full sm:w-auto" location="hero" />
-            <TextLink className="max-sm:hidden" to="#como-funciona">
-              Cómo funciona
+            <TextLink className="self-center sm:self-auto" to="#como-funciona">
+              Ver cómo funciona
             </TextLink>
           </div>
 
@@ -203,53 +191,43 @@ function Hero() {
             <p className="leading-5">
               <strong className="font-semibold text-vetkathia-text">Kathia</strong>
               {collegiate ? <>, veterinaria colegiada {collegiate}</> : ', veterinaria'}
-              {publicTestimonialCases.length > 0 ? (
-                <>
-                  <br />
-                  <a
-                    className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
-                    href="#casos"
-                  >
-                    {publicTestimonialCases.length}&nbsp;historias reales de familias
-                  </a>
-                </>
-              ) : null}
             </p>
           </div>
 
-          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-vetkathia-border pt-5 lg:mt-10">
-            {heroFacts.map(({ description, icon: Icon, label }) => (
-              <li className="flex items-start gap-2.5" key={label}>
-                <Icon
-                  className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-[0.95rem] font-semibold leading-tight text-vetkathia-text">
-                    {label}
-                  </p>
-                  <p className="mt-0.5 text-[0.85rem] leading-5 text-vetkathia-muted">
-                    {description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <figure className="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
-          <img
-            alt={kathiaAlt}
-            className="aspect-[4/3] w-full object-cover object-[50%_22%] sm:aspect-[16/10] lg:aspect-[4/5] lg:object-[50%_30%]"
-            decoding="async"
-            height="1200"
-            src={kathiaPhoto}
-            width="900"
-          />
-          <figcaption className="absolute bottom-3 left-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-vetkathia-text sm:left-4">
-            Kathia, veterinaria colegiada
-          </figcaption>
-        </figure>
+        <div>
+          <figure className="relative -mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
+            <img
+              alt={kathiaAlt}
+              className="aspect-[4/3] w-full object-cover object-[50%_22%] sm:aspect-[16/10] lg:aspect-[5/5] lg:object-[50%_26%]"
+              decoding="async"
+              height="1200"
+              src={kathiaPhoto}
+              width="900"
+            />
+            <figcaption className="absolute bottom-3 left-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-vetkathia-text sm:left-4">
+              Kathia, veterinaria colegiada
+            </figcaption>
+          </figure>
+          {featuredStory ? (
+            <blockquote className="mt-6 border-l-2 border-vetkathia-primary pl-4">
+              <p className="text-[1.05rem] font-semibold leading-7 text-vetkathia-text">
+                “{featuredStory.homeQuote ?? featuredStory.shortQuote}”
+              </p>
+              <footer className="mt-2 text-sm leading-6 text-vetkathia-muted">
+                {featuredStory.guardianLabel}
+                {' · '}
+                <a
+                  className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
+                  href="#casos"
+                >
+                  Ver las {publicTestimonialCases.length}&nbsp;historias
+                </a>
+              </footer>
+            </blockquote>
+          ) : null}
+        </div>
       </div>
     </section>
   )
@@ -258,23 +236,49 @@ function Hero() {
 /* ---------- 2. Para quién es ---------- */
 
 function ForWho() {
+  const [active, setActive] = useState<ForWhoKey>('perro')
+  const option = forWhoOptions.find((item) => item.key === active) ?? forWhoOptions[0]
+
   return (
     <section className="bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-      <div className="mx-auto max-w-6xl">
-        <h2 className={cn(h2Class, 'max-w-3xl')}>¿Es para vosotros?</h2>
-        <ul className="mt-8 border-t border-vetkathia-text/80 lg:grid lg:grid-cols-3 lg:divide-x lg:divide-vetkathia-border lg:border-b lg:border-b-vetkathia-border">
-          {forWhoRows.map((row) => (
-            <li
-              className="border-b border-vetkathia-border py-5 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0 lg:last:pr-0"
-              key={row.title}
-            >
-              <h3 className="text-xl font-bold tracking-[-0.01em] text-vetkathia-text">
-                {row.title}
-              </h3>
-              <p className="mt-2 leading-7 text-vetkathia-text/85">{row.text}</p>
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+        <div>
+          <h2 className={h2Class}>¿Para quién es?</h2>
+          <div
+            aria-label="Elige tu caso"
+            className="mt-6 flex flex-wrap gap-2"
+            role="group"
+          >
+            {forWhoOptions.map((item) => (
+              <button
+                aria-pressed={active === item.key}
+                className={cn(
+                  'min-h-11 cursor-pointer rounded-full border px-5 text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60',
+                  active === item.key
+                    ? 'border-vetkathia-text bg-vetkathia-text text-white'
+                    : 'border-vetkathia-border bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-text/50',
+                )}
+                key={item.key}
+                onClick={() => setActive(item.key)}
+                type="button"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div aria-live="polite" className="border-t border-vetkathia-text/80 pt-5 lg:pt-7">
+          <h3 className="text-2xl font-bold tracking-[-0.01em] text-vetkathia-text">
+            {option.title}
+          </h3>
+          <p className="mt-3 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            {option.text}
+          </p>
+          <p className="mt-5 text-sm leading-6 text-vetkathia-muted">
+            Si ya tiene un diagnóstico, valoro siempre antes si necesita atención clínica.
+          </p>
+        </div>
       </div>
     </section>
   )
@@ -347,34 +351,20 @@ function Valuation() {
       data-hide-mobile-sticky
       id="planes"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start lg:gap-16">
-        <div>
-          <h2 className={h2Class}>Siempre se empieza por la valoración</h2>
-          <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            En 60&nbsp;minutos revisamos su caso. Si después hace falta un plan
-            completo, te lo recomiendo yo y tú decides.
-          </p>
+      <div className="mx-auto max-w-6xl">
+        <h2 className={cn(h2Class, 'max-w-3xl')}>Cuánto cuesta, sin sorpresas</h2>
+        <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+          Hoy solo reservas la valoración. Si después hace falta un plan completo,
+          te lo recomiendo yo, tú decides y lo que ya pagaste se descuenta.
+        </p>
 
-          <article className="mt-8 rounded-[1.75rem] bg-white p-6 shadow-card sm:p-8">
-            <div className="flex items-end justify-between gap-4">
-              <h3 className="text-xl font-bold text-vetkathia-text sm:text-2xl">
-                {valuation.name}
-              </h3>
-              <p className="font-sans text-[2.5rem] font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text">
-                {valuation.price.replace(' ', '\u00a0')}
-              </p>
-            </div>
-            <Ficha
-              className="mt-5"
-              rows={[
-                { label: 'Duración', value: '60\u00a0min' },
-                { label: 'Formato', value: 'Videollamada' },
-                { label: 'Antes de la cita', value: 'Cuestionario' },
-                { label: 'Pago', value: 'PayPal en Cal.com' },
-              ]}
-            />
-            <ul className="mt-5 grid gap-2">
-              {valuation.includes.slice(2).map((item) => (
+        <PriceBreakdown className="mt-8" />
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+          <div>
+            <h3 className="text-lg font-bold text-vetkathia-text">Qué incluye la valoración</h3>
+            <ul className="mt-3 grid gap-2">
+              {valuation.includes.map((item) => (
                 <li className="flex gap-2.5 text-vetkathia-text" key={item}>
                   <Check
                     className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
@@ -384,8 +374,11 @@ function Valuation() {
                 </li>
               ))}
             </ul>
+            <p className="mt-3 text-sm text-vetkathia-muted">Pago con PayPal en Cal.com.</p>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6 lg:flex-col lg:items-start">
             <Button
-              className="mt-7 w-full sm:w-auto"
+              className="w-full sm:w-auto"
               onClick={() => trackPlanClick(valuation.name)}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
@@ -393,30 +386,14 @@ function Valuation() {
             >
               {bookingLabel}
             </Button>
-          </article>
-        </div>
-
-        <div className="lg:pt-4">
-          <h3 className="text-xl font-bold text-vetkathia-text">Y después</h3>
-          <p className="mt-2 leading-7 text-vetkathia-text/85">
-            Solo si tu caso lo necesita, te recomiendo un plan completo. Nunca es
-            automático.
-          </p>
-          <Ficha
-            className="mt-5"
-            rows={[
-              { label: 'Plan Personalizado · 89\u00a0€ total', value: '+30\u00a0€' },
-              { label: 'Con Acompañamiento · 129\u00a0€ total', value: '+70\u00a0€' },
-            ]}
-          />
-          <TextLink
-            className="mt-3"
-            onClick={() => trackCTAClick('Comparar planes', 'home planes')}
-            to="/planes"
-          >
-            Ver qué incluye cada plan
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </TextLink>
+            <TextLink
+              className="self-center sm:self-auto"
+              onClick={() => trackCTAClick('Comparar planes', 'home planes')}
+              to="/planes"
+            >
+              Ver qué incluye cada plan
+            </TextLink>
+          </div>
         </div>
       </div>
     </section>
