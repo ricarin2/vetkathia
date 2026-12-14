@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 
 import { Footer } from './Footer'
@@ -37,7 +37,9 @@ export function MainLayout() {
     <div className="flex min-h-dvh flex-col bg-vetkathia-background text-vetkathia-text">
       <Header />
       <main className="flex-1" id="main-content">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <MobileStickyCTA />

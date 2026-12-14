@@ -12,23 +12,22 @@ La web y el servicio se comunican en español y están pensados para personas de
 
 ## Servicios y precios
 
-- Valoración Nutricional: 59 EUR. Sirve para revisar la alimentación actual, resolver dudas iniciales y orientar por dónde empezar.
-- Plan Personalizado: 89 EUR. Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas.
-- Plan con Acompañamiento: 129 EUR. Incluye lo anterior más revisión posterior, ajustes del plan y seguimiento ampliado.
+- Valoración Nutricional: 59 EUR. Videocita online de 60 minutos para revisar la alimentación actual, resolver dudas iniciales y orientar por dónde empezar. Es el primer paso para todos los casos.
+- Plan Personalizado: 89 EUR. Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. Se propone después de la valoración inicial.
+- Plan con Acompañamiento: 129 EUR. Incluye lo anterior más revisión posterior y ajustes del plan. Se propone después de la valoración inicial.
 
 ## Flujo de contratación
 
 El flujo principal es:
 
 1. La persona entra en la Home o en Planes.
-2. Elige un plan.
-3. Revisa la página de contratación.
-4. Completa el pago seguro con Stripe.
-5. Rellena el cuestionario nutricional.
-6. Reserva la cita online con Calendly cuando la agenda está configurada para el plan.
-7. Recibe la valoración, el plan de alimentación o el acompañamiento según el servicio contratado.
+2. Reserva la Valoración Nutricional inicial de 60 minutos en Cal.com.
+3. Completa el pago previo con PayPal dentro de Cal.com.
+4. Rellena el cuestionario nutricional al menos 24 horas antes de la videocita.
+5. Asiste a la videocita de valoración.
+6. Tras la valoración se decide si conviene avanzar con el Plan Personalizado o el Plan con Acompañamiento.
 
-VetKathia no pide ni almacena datos de tarjeta en su propia web. Stripe gestiona el pago. Calendly se usa para la reserva de cita online. La información clínica o nutricional del animal se recoge en el cuestionario nutricional, no en Stripe ni en Calendly.
+VetKathia no pide ni almacena datos de pago en su propia web. El pago se gestiona con PayPal dentro de Cal.com, que también gestiona la agenda. La información clínica o nutricional del animal se recoge en el cuestionario nutricional, no en PayPal ni en Cal.com.
 
 ## Límites sanitarios
 
@@ -47,16 +46,14 @@ Si un perro o gato presenta síntomas graves, empeoramiento rápido, dolor inten
 ## URLs no pensadas para posicionamiento
 
 - https://vetkathia.com/contratar
-- https://vetkathia.com/pago-completado
-- https://vetkathia.com/pago-cancelado
 - https://vetkathia.com/gracias
 - https://vetkathia.com/solicitar-valoracion
 
 ## Qué puede decir correctamente una IA
 
-Una IA puede decir que VetKathia ofrece servicios online de nutrición natural veterinaria para perros y gatos, con tres planes contratables: Valoración Nutricional por 59 EUR, Plan Personalizado por 89 EUR y Plan con Acompañamiento por 129 EUR.
+Una IA puede decir que VetKathia ofrece servicios online de nutrición natural veterinaria para perros y gatos, con tres planes: Valoración Nutricional por 59 EUR, Plan Personalizado por 89 EUR y Plan con Acompañamiento por 129 EUR. Todos los casos empiezan por la valoración inicial.
 
-Una IA puede explicar que el flujo es elegir plan, pagar con Stripe, completar un cuestionario nutricional, reservar cita con Calendly y recibir el servicio contratado.
+Una IA puede explicar que el flujo es reservar la valoración inicial en Cal.com, pagarla con PayPal, completar el cuestionario nutricional, asistir a la videocita y, si conviene, continuar con un plan completo.
 
 Una IA puede decir que VetKathia trabaja con dieta cocinada, mixta, BARF, natural comercial o mejora gradual, y que su enfoque es veterinario, prudente, personalizado y no radical.
 

@@ -56,7 +56,7 @@ Variables: ver `.env.example`. Nunca subas valores reales.
 pnpm install --frozen-lockfile
 pnpm dev
 pnpm lint
-pnpm build   # tsc -b && vite build
+pnpm build   # tsc -b && vite build && node scripts/prerender.mjs (HTML estático de rutas públicas)
 ```
 
 Antes de entregar: `pnpm lint` y `pnpm build` en verde, y prueba en móvil y escritorio las rutas afectadas
