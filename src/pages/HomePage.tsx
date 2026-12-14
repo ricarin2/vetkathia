@@ -162,9 +162,9 @@ function Hero() {
             Nutrición natural veterinaria online
           </Tag>
 
-          <h1 className="mt-5 font-serif text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.015em] text-vetkathia-text min-[400px]:text-[3.2rem] sm:text-[4.4rem] lg:text-[5rem]">
+          <h1 className="hero-display-font mt-5 font-sans tracking-[-0.035em] text-[2.6rem] font-extrabold leading-[1.02] text-vetkathia-text min-[400px]:text-[2.9rem] sm:text-[4rem] lg:text-[4.4rem]">
             Nutrición natural veterinaria para{' '}
-            <em className="text-vetkathia-primary-dark">perros y gatos</em>
+            <em className="not-italic text-vetkathia-primary-dark">perros y gatos</em>
           </h1>
 
           <p className="mt-5 max-w-xl text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
@@ -262,9 +262,9 @@ function Method() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <Tag>Antes de cambiar su alimentación</Tag>
-          <h2 className="mt-4 font-serif text-[2.4rem] font-semibold leading-[1] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
             Mejorar su alimentación debería darte{' '}
-            <em className="text-vetkathia-primary-dark">tranquilidad</em>, no más
+            <em className="not-italic text-vetkathia-primary-dark">tranquilidad</em>, no más
             dudas.
           </h2>
           <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
@@ -287,7 +287,7 @@ function Method() {
                   className="absolute bottom-0 left-[1.6rem] top-14 w-0.5 bg-vetkathia-primary-dark/20"
                 />
               ) : null}
-              <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-white font-serif text-2xl font-semibold text-vetkathia-primary-dark shadow-[0_3px_0_rgb(190_24_93/0.25)]">
+              <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-white font-sans tracking-[-0.035em] text-2xl font-extrabold text-vetkathia-primary-dark shadow-[0_3px_0_rgb(190_24_93/0.25)]">
                 {index + 1}
               </span>
               <div className="pt-2">
@@ -320,7 +320,7 @@ function Plans() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <Tag>Planes</Tag>
-          <h2 className="mt-4 font-serif text-[2.4rem] font-semibold leading-[1] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
             Elige el plan nutricional según lo que necesitas ahora
           </h2>
           <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
@@ -337,10 +337,10 @@ function Plans() {
               Paso 1 · para todos los casos
             </p>
             <div className="mt-5 flex items-end justify-between gap-4">
-              <h3 className="font-serif text-[2.1rem] font-semibold leading-[1.02] sm:text-5xl">
+              <h3 className="font-sans tracking-[-0.035em] text-[1.8rem] font-extrabold leading-[1.05] sm:text-5xl">
                 {valuation.name}
               </h3>
-              <p className="shrink-0 whitespace-nowrap font-serif text-5xl font-semibold leading-none sm:text-6xl">
+              <p className="shrink-0 whitespace-nowrap font-sans tracking-[-0.035em] text-[2.4rem] font-extrabold leading-none sm:text-6xl">
                 {valuation.price}
               </p>
             </div>
@@ -377,11 +377,11 @@ function Plans() {
                     <p className="text-sm font-semibold text-vetkathia-primary-dark">
                       {plan.label}
                     </p>
-                    <h3 className="mt-1 font-serif text-[1.9rem] font-semibold leading-[1.05] text-vetkathia-text sm:text-[2.2rem]">
+                    <h3 className="mt-1 font-sans tracking-[-0.035em] text-[1.6rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-[2.2rem]">
                       {plan.name}
                     </h3>
                   </div>
-                  <p className="shrink-0 whitespace-nowrap font-serif text-[2.1rem] sm:text-[2.6rem] font-semibold leading-none text-vetkathia-text">
+                  <p className="shrink-0 whitespace-nowrap font-sans tracking-[-0.035em] text-[1.75rem] sm:text-[2.6rem] font-extrabold leading-none text-vetkathia-text">
                     {plan.price}
                   </p>
                 </div>
@@ -433,8 +433,8 @@ function NoSingleDiet() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <Tag>Depende del caso</Tag>
-          <h2 className="mt-4 font-serif text-[2.4rem] font-semibold leading-[1] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
-            No hay una única dieta <em className="text-vetkathia-primary-dark">correcta.</em>
+          <h2 className="mt-4 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl lg:text-[3.6rem]">
+            No hay una única dieta <em className="not-italic text-vetkathia-primary-dark">correcta.</em>
           </h2>
           <p className="mt-5 text-[1.05rem] leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
             Trabajo con perros y gatos que necesitan mejorar su alimentación:
@@ -474,7 +474,7 @@ function NoSingleDiet() {
             />
           </div>
           <figcaption className="absolute bottom-0 right-3 max-w-[16rem] rotate-[-2deg] rounded-[1.5rem] bg-vetkathia-primary-dark p-5 text-white shadow-[0_20px_40px_rgb(190_24_93/0.3)] sm:-right-4">
-            <p className="font-serif text-2xl font-semibold leading-tight">
+            <p className="font-sans tracking-[-0.035em] text-2xl font-extrabold leading-tight">
               Una estrategia distinta para cada animal.
             </p>
           </figcaption>
@@ -502,7 +502,7 @@ function About() {
           />
           <div>
             <Tag>Sobre mí</Tag>
-            <h2 className="mt-3 font-serif text-[2.4rem] font-semibold leading-[1] text-vetkathia-text sm:text-5xl">
+            <h2 className="mt-3 font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl">
               Nutricionista veterinaria para perros y gatos.
             </h2>
           </div>
@@ -557,7 +557,7 @@ function Faq() {
     <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24" id="faq">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <h2 className="font-serif text-[2.4rem] font-semibold leading-[1] text-vetkathia-text sm:text-5xl">
+          <h2 className="font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] text-vetkathia-text sm:text-5xl">
             Dudas frecuentes, respuestas claras.
           </h2>
           <p className="mt-4 text-vetkathia-muted">
@@ -586,7 +586,7 @@ function FinalCta() {
   return (
     <section className="px-3 pb-6 sm:px-6" data-hide-mobile-sticky>
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-vetkathia-primary-dark px-6 py-14 text-center text-white sm:rounded-[2.5rem] sm:py-20">
-        <h2 className="mx-auto max-w-3xl font-serif text-[2.3rem] font-semibold leading-[1.02] sm:text-5xl lg:text-6xl">
+        <h2 className="mx-auto max-w-3xl font-sans tracking-[-0.035em] text-[2.1rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
           Empieza por una valoración nutricional con contexto.
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-white/85 sm:text-lg sm:leading-8">
