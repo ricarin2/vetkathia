@@ -1,4 +1,12 @@
-import { ArrowRight, Check, Video } from 'lucide-react'
+import {
+  ArrowRight,
+  Cat,
+  Check,
+  Dog,
+  HeartPulse,
+  Video,
+  type LucideIcon,
+} from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
@@ -36,7 +44,7 @@ const visibleHomeFaq = visibleHomeFaqIds
 const heroChecks = [
   'Videollamada de 60\u00a0min desde casa',
   'Perros y gatos, también senior',
-  'Un plan para su caso, sin recetas estándar',
+  'Revisión de su caso, sin recetas estándar',
 ]
 
 // Cita literal destacada bajo la foto (solo historias con permiso y cita literal).
@@ -47,33 +55,50 @@ const featuredStory = publicTestimonialCases
 
 type ForWhoKey = 'perro' | 'gato' | 'senior'
 
-const forWhoOptions: Array<{ key: ForWhoKey; label: string; title: string; text: string }> = [
+const forWhoOptions: Array<{
+  icon: LucideIcon
+  key: ForWhoKey
+  label: string
+  review: string[]
+  text: string
+  title: string
+}> = [
   {
+    icon: Dog,
     key: 'perro',
+    review: [
+      'Qué come ahora y cómo lo tolera',
+      'Su peso y condición corporal',
+      'Si conviene cambiar y cómo hacerlo poco a poco',
+    ],
     label: 'Perro',
     text: 'Digestiones sensibles, sobrepeso, alergias o un pienso que no termina de sentarle bien. Reviso qué come y cómo le sienta antes de cambiar nada.',
     title: 'Tu perro',
   },
   {
+    icon: Cat,
     key: 'gato',
+    review: [
+      'Su dieta actual y cuánto bebe',
+      'Su peso y condición corporal',
+      'Cambios graduales que pueda aceptar',
+    ],
     label: 'Gato',
     text: 'Su alimentación se plantea desde sus necesidades como especie, no como la de un perro pequeño. Y con cambios graduales, a su ritmo.',
     title: 'Tu gato no es un perro pequeño',
   },
   {
+    icon: HeartPulse,
     key: 'senior',
+    review: [
+      'Apetito, digestión y peso',
+      'Diagnósticos o tratamientos que ya tenga',
+      'Qué ajustar ahora en su alimentación',
+    ],
     label: 'Senior',
     text: 'Con los años cambian sus necesidades, su digestión y a veces su apetito. Revisamos qué le conviene ahora, sin copiar lo que comía de joven.',
     title: 'Se está haciendo mayor',
   },
-]
-
-const dietOptions = [
-  'Comida cocinada',
-  'Alimentación mixta',
-  'BARF',
-  'Natural comercial',
-  'Transición gradual',
 ]
 
 const homeAboutMethod = [
@@ -180,19 +205,10 @@ function Hero() {
             </TextLink>
           </div>
 
-          <div className="mt-5 flex items-center gap-3 text-sm text-vetkathia-muted">
-            <img
-              alt=""
-              className="aspect-square h-11 w-11 shrink-0 rounded-full object-cover object-[50%_18%] ring-2 ring-white"
-              height="44"
-              src={kathiaPhoto}
-              width="44"
-            />
-            <p className="leading-5">
-              <strong className="font-semibold text-vetkathia-text">Kathia</strong>
-              {collegiate ? <>, veterinaria colegiada {collegiate}</> : ', veterinaria'}
-            </p>
-          </div>
+          <p className="mt-5 text-sm leading-6 text-vetkathia-muted">
+            <strong className="font-semibold text-vetkathia-text">Kathia</strong>
+            {collegiate ? <>, veterinaria colegiada {collegiate}</> : ', veterinaria'}
+          </p>
 
         </div>
 
@@ -206,9 +222,6 @@ function Hero() {
               src={kathiaPhoto}
               width="900"
             />
-            <figcaption className="absolute bottom-3 left-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-vetkathia-text sm:left-4">
-              Kathia, veterinaria colegiada
-            </figcaption>
           </figure>
           {featuredStory ? (
             <blockquote className="mt-6 border-l-2 border-vetkathia-primary pl-4">
@@ -244,38 +257,73 @@ function ForWho() {
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <div>
           <h2 className={h2Class}>¿Para quién es?</h2>
+          <p className="mt-4 text-[1.05rem] leading-7 text-vetkathia-text/85">
+            Elige tu caso y te cuento qué revisamos en la valoración.
+          </p>
           <div
             aria-label="Elige tu caso"
-            className="mt-6 flex flex-wrap gap-2"
+            className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3"
             role="group"
           >
-            {forWhoOptions.map((item) => (
-              <button
-                aria-pressed={active === item.key}
-                className={cn(
-                  'min-h-11 cursor-pointer rounded-full border px-5 text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60',
-                  active === item.key
-                    ? 'border-vetkathia-text bg-vetkathia-text text-white'
-                    : 'border-vetkathia-border bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-text/50',
-                )}
-                key={item.key}
-                onClick={() => setActive(item.key)}
-                type="button"
-              >
-                {item.label}
-              </button>
-            ))}
+            {forWhoOptions.map(({ icon: Icon, key, label }) => {
+              const isActive = active === key
+              return (
+                <button
+                  aria-pressed={isActive}
+                  className={cn(
+                    'flex cursor-pointer flex-col items-center gap-2 rounded-[1.25rem] border-2 px-2 pb-3 pt-4 text-base font-semibold transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60',
+                    isActive
+                      ? 'border-vetkathia-primary-dark bg-white text-vetkathia-text shadow-card'
+                      : 'border-transparent bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-border',
+                  )}
+                  key={key}
+                  onClick={() => setActive(key)}
+                  type="button"
+                >
+                  <span
+                    className={cn(
+                      'flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200',
+                      isActive
+                        ? 'bg-vetkathia-primary-dark text-white'
+                        : 'bg-vetkathia-accent/20 text-vetkathia-primary-dark',
+                    )}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  {label}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        <div aria-live="polite" className="border-t border-vetkathia-text/80 pt-5 lg:pt-7">
+        <div
+          aria-live="polite"
+          className="relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-card sm:p-8"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-1.5 bg-vetkathia-primary"
+          />
           <h3 className="text-2xl font-bold tracking-[-0.01em] text-vetkathia-text">
             {option.title}
           </h3>
-          <p className="mt-3 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            {option.text}
+          <p className="mt-3 text-[1.05rem] leading-7 text-vetkathia-text/85">{option.text}</p>
+          <p className="mt-5 text-sm font-semibold text-vetkathia-primary-dark">
+            Qué revisamos
           </p>
-          <p className="mt-5 text-sm leading-6 text-vetkathia-muted">
+          <ul className="mt-2 grid gap-2">
+            {option.review.map((item) => (
+              <li className="flex gap-2.5 text-vetkathia-text" key={item}>
+                <Check
+                  className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 border-t border-vetkathia-border pt-4 text-sm leading-6 text-vetkathia-muted">
             Si ya tiene un diagnóstico, valoro siempre antes si necesita atención clínica.
           </p>
         </div>
@@ -301,28 +349,28 @@ function Method() {
             Aquí no se cambia por moda. Primero reviso su caso y después decidimos
             juntos qué cambio tiene sentido.
           </p>
-          <p className="mt-5 text-sm leading-6 text-vetkathia-muted">
-            Según el caso: {dietOptions.join(' · ')}.
-          </p>
         </div>
 
         <div>
-          <ol>
+          {/* Raíl con relleno animado al hacer scroll (solo CSS, ver .steps-rail-fill) */}
+          <ol className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-6 left-[1.6rem] top-6 w-0.5 rounded-full bg-vetkathia-border"
+            />
+            <span
+              aria-hidden="true"
+              className="steps-rail-fill absolute bottom-6 left-[1.6rem] top-6 w-0.5 rounded-full bg-vetkathia-primary"
+            />
             {trustBenefits.map((step, index) => (
               <li
-                className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0"
+                className="step-reveal relative grid grid-cols-[3.25rem_1fr] gap-4 pb-6 last:pb-0"
                 key={step.title}
               >
-                {index < trustBenefits.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-[1.35rem] top-12 w-px bg-vetkathia-border"
-                  />
-                ) : null}
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-vetkathia-text/80 bg-vetkathia-background font-sans text-lg font-extrabold tabular-nums text-vetkathia-text">
+                <span className="relative z-10 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full border-2 border-vetkathia-primary bg-vetkathia-cream font-sans text-xl font-extrabold tabular-nums text-vetkathia-primary-dark shadow-[0_0_0_6px_var(--color-vetkathia-background)]">
                   {index + 1}
                 </span>
-                <div className="pt-2">
+                <div className="rounded-[1.25rem] border border-vetkathia-border bg-vetkathia-cream px-5 py-4">
                   <h3 className="text-xl font-bold text-vetkathia-text">{step.title}</h3>
                   <p className="mt-1.5 leading-7 text-vetkathia-text/85">
                     {step.description}
