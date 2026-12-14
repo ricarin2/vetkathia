@@ -9,6 +9,7 @@ import { HomePage } from '../pages/HomePage'
 import { LegalPage } from '../pages/LegalPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { PlansPage } from '../pages/PlansPage'
+import { PrototypeHomePage } from '../pages/PrototypeHomePage'
 import { RequestAssessmentPage } from '../pages/RequestAssessmentPage'
 import { ThanksPage } from '../pages/ThanksPage'
 
@@ -16,6 +17,8 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Prototipo de diseño, fuera del layout principal y con noindex */}
+        <Route path="/prototipo-home" element={<PrototypeHomePage />} />
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/planes" element={<PlansPage />} />
