@@ -14,7 +14,10 @@ import {
   hasDemoTestimonialCases,
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
+import { trackCTAClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
+import { getWhatsAppHref } from '../../lib/integrations'
+import { WhatsAppIcon } from '../common/WhatsAppIcon'
 import { Button, Container, Input } from '../ui'
 
 type FooterSocialItem = {
@@ -54,8 +57,57 @@ export function Footer() {
   const showNewsletter = Boolean(newsletter?.enabled && newsletter.providerUrl)
   const contactEmail = siteConfig.contact.email.trim()
 
+  const whatsappHref = getWhatsAppHref()
+
   return (
     <footer className="border-t border-vetkathia-border/55 bg-[linear-gradient(180deg,#FFFDFB_0%,#FFF5F0_100%)]">
+      {/* ¿Necesitas ayuda? Contacto directo antes de reservar */}
+      <div className="bg-vetkathia-accent/15">
+        <Container className="grid items-center gap-8 py-12 sm:py-14 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
+          <div className="text-center lg:text-left">
+            <h2 className="font-sans text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-vetkathia-text sm:text-4xl">
+              ¿Necesitas ayuda?
+            </h2>
+            <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85 lg:mx-0">
+              Si tienes dudas antes de reservar, escríbeme y te respondo yo.
+            </p>
+            <div className="mt-6 flex flex-col items-center gap-2 lg:items-start">
+              {whatsappHref ? (
+                <a
+                  className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-7 text-lg font-semibold text-vetkathia-text shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
+                  href={whatsappHref}
+                  onClick={() => trackCTAClick('WhatsApp', 'footer ayuda')}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <WhatsAppIcon aria-hidden="true" className="h-6 w-6 text-[#1f9d55]" />
+                  Escríbeme por WhatsApp
+                </a>
+              ) : null}
+              {contactEmail ? (
+                <a
+                  className="inline-flex min-h-11 items-center font-semibold text-vetkathia-text"
+                  href={`mailto:${contactEmail}`}
+                >
+                  {whatsappHref ? 'o ' : ''}
+                  <span className="ml-1 text-vetkathia-primary-dark underline decoration-1 underline-offset-4">
+                    escríbeme un email
+                  </span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+          <img
+            alt="Perros y gatos esperando tranquilos"
+            className="mx-auto w-full max-w-sm rounded-[1.75rem] lg:max-w-md"
+            height="629"
+            loading="lazy"
+            src="/images/ayuda-perro-gato.jpg"
+            width="800"
+          />
+        </Container>
+      </div>
+
       <Container className="py-6 sm:py-10 lg:py-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-[1.1fr_0.7fr_0.7fr_1.25fr] lg:gap-9">
           <div className="col-span-2 max-w-md lg:col-span-1">

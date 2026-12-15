@@ -1,7 +1,13 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Clock, X } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { plans, valuationCreditNote, type Plan } from '../../data/plans'
+import {
+  pathologyIncludes,
+  pathologyPlans,
+  plans,
+  valuationCreditNote,
+  type Plan,
+} from '../../data/plans'
 import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui'
@@ -11,7 +17,7 @@ const bookingHref = '/contratar?plan=valuation'
 const priceClass =
   'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
 
-function Includes({ items }: { items: string[] }) {
+function Includes({ items, notItems = [] }: { items: string[]; notItems?: string[] }) {
   return (
     <>
       <h4 className="mt-6 text-sm font-bold text-vetkathia-text">¿Qué incluye?</h4>
@@ -23,6 +29,15 @@ function Includes({ items }: { items: string[] }) {
               aria-hidden="true"
             />
             {item}
+          </li>
+        ))}
+        {notItems.map((item) => (
+          <li className="flex gap-2.5 leading-6 text-vetkathia-muted" key={item}>
+            <X className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-muted" aria-hidden="true" />
+            <span>
+              <span className="sr-only">No incluye: </span>
+              {item}
+            </span>
           </li>
         ))}
       </ul>
@@ -45,7 +60,13 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       aria-labelledby={`plan-${plan.key}`}
       className="flex flex-col rounded-[1.75rem] border-2 border-vetkathia-primary-dark bg-white p-6 shadow-card sm:p-8"
     >
-      <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-vetkathia-surface px-3 py-1 text-sm font-semibold text-vetkathia-text">
+          <Clock className="h-4 w-4" aria-hidden="true" />
+          60&nbsp;min
+        </p>
+      </div>
       <div className="mt-1 flex items-start justify-between gap-4">
         <h3
           className="text-2xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text"
@@ -55,11 +76,8 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
         </h3>
         <p className={cn(priceClass, 'text-[2.75rem]')}>{plan.price}</p>
       </div>
-      <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
-        Precio final. Pago con PayPal al reservar.
-      </p>
 
-      <Includes items={plan.includes} />
+      <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
 
       <Button
@@ -76,7 +94,33 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
   )
 }
 
-function LaterPlanCard({ compact, plan }: { compact?: boolean; plan: Plan }) {
+function PlanButton({
+  className = 'mt-6',
+  name,
+  planKey,
+  price,
+}: {
+  className?: string
+  name: string
+  planKey: string
+  price: string
+}) {
+  return (
+    <Button
+      className={className}
+      fullWidth
+      onClick={() => trackPlanClick(name)}
+      rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+      size="lg"
+      to={`/contratar?plan=${planKey}`}
+      variant="outline"
+    >
+      Contratar · {price.replace(' ', '\u00a0')}
+    </Button>
+  )
+}
+
+function LaterPlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       aria-labelledby={`plan-${plan.key}`}
@@ -99,13 +143,61 @@ function LaterPlanCard({ compact, plan }: { compact?: boolean; plan: Plan }) {
         </p>
       ) : null}
 
-      {compact ? null : <Includes items={plan.includes} />}
-      <ForWho className="bg-white" text={plan.forWho} />
+      <Includes items={plan.includes} notItems={plan.notIncludes} />
+      <PlanButton name={plan.name} planKey={plan.key} price={plan.price} />
 
-      <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
-        No se reserva aquí: te lo propongo tras la videollamada y tú decides.
-      </p>
     </article>
+  )
+}
+
+/** Planes para animales con patología: dos niveles, mismo contenido. */
+function PathologyBlock() {
+  return (
+    <section
+      aria-labelledby="planes-patologia"
+      className="mt-5 rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8"
+    >
+      <div className="lg:grid lg:grid-cols-[1fr_1.4fr] lg:gap-10">
+        <div>
+          <p className="text-sm font-semibold text-vetkathia-muted">Si tiene una enfermedad</p>
+          <h3
+            className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+            id="planes-patologia"
+          >
+            Plan con patología
+          </h3>
+          <p className="mt-2 leading-6 text-vetkathia-text/85">
+            Al reservar me indicas si tiene alguna enfermedad y lo confirmamos en la
+            valoración.
+          </p>
+          <Includes items={pathologyIncludes} />
+        </div>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:self-start">
+          {pathologyPlans.map((plan) => (
+            <li className="rounded-2xl bg-vetkathia-surface p-5" key={plan.key}>
+              <div className="flex items-start justify-between gap-3">
+                <h4 className="min-w-0 text-lg font-bold leading-snug text-vetkathia-text">
+                  {plan.name}
+                </h4>
+                <p className={cn(priceClass, 'text-[2rem]')}>{plan.price}</p>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-vetkathia-text/85">{plan.examples}</p>
+              <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
+                Valoración incluida: si ya la hiciste, pagas{' '}
+                <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
+              </p>
+              <PlanButton
+                className="mt-4"
+                name={plan.name}
+                planKey={plan.key}
+                price={plan.price}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 
@@ -119,7 +211,7 @@ export function PlanCards({
   location,
 }: {
   className?: string
-  /** En la home, los planes posteriores sin la lista de lo que incluyen. */
+  /** En la home, enlace a /planes bajo las tarjetas. */
   compact?: boolean
   location: string
 }) {
@@ -130,9 +222,11 @@ export function PlanCards({
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
-          <LaterPlanCard compact={compact} key={plan.key} plan={plan} />
+          <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
+      <PathologyBlock />
+
       <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
         {valuationCreditNote}
       </p>
@@ -142,7 +236,7 @@ export function PlanCards({
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
             to="/planes"
           >
-            Ver qué incluye cada plan
+            Ver precios y dudas sobre los planes
           </Link>
         </div>
       ) : null}

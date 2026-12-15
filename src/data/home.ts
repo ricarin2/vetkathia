@@ -1,6 +1,18 @@
 export const homeFaq = [
   {
     content:
+      'Reservas la valoración y rellenas un cuestionario sobre lo que come, su salud y su rutina. Después hablamos 60 minutos por videollamada: revisamos su caso y sales sabiendo qué cambiar primero. Solo necesitas un móvil u ordenador con cámara; si tienes analíticas o informes recientes, tenlos a mano.',
+    id: 'como-funciona',
+    title: '¿Cómo es la consulta online?',
+  },
+  {
+    content:
+      'La valoración (59 €) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades y transición, hecha para tu animal. Solo te lo propongo si lo necesita, y los 59 € de la valoración se descuentan.',
+    id: 'valoracion-o-plan',
+    title: '¿Qué diferencia hay entre la valoración y el plan?',
+  },
+  {
+    content:
       'Entonces te llevas la orientación de la valoración y no pagas nada más. El plan solo se propone si su caso lo necesita, y siempre decides tú.',
     id: 'sin-plan',
     title: '¿Y si después no necesita un plan?',
@@ -19,10 +31,9 @@ export const homeFaq = [
   },
   {
     content:
-      'Sí. Puedes contratar aunque tu perro o gato coma pienso, croquetas o alimento seco. Primero se revisa el punto de partida y después se decide si conviene mejorar cantidades, rutina, composición, transición o tipo de alimentación.',
+      'Sí. No hace falta pasarse a la comida casera ni al BARF. Revisamos lo que come ahora y decidimos juntos si basta con ajustar el pienso, combinarlo con comida natural o cambiar poco a poco.',
     id: 'sigue-con-pienso',
-    title:
-      '¿Puedo contratar si mi perro o gato come pienso, croquetas o alimento seco?',
+    title: '¿Puedo seguir dándole pienso?',
   },
   {
     content:

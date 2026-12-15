@@ -44,12 +44,13 @@ export function TestimonialsSection({
                 ? 'Ejemplos visuales de historias'
                 : (title ?? 'Familias que revisaron su alimentación')}
             </h2>
-            <p className="mt-4 leading-7 text-vetkathia-text/85">
-              {hasDemoTestimonialCases
-                ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
-                : (intro ??
-                  'Compartidas con permiso. Cada animal es distinto y no son una promesa de resultado.')}
-            </p>
+            {hasDemoTestimonialCases || intro ? (
+              <p className="mt-4 leading-7 text-vetkathia-text/85">
+                {hasDemoTestimonialCases
+                  ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
+                  : intro}
+              </p>
+            ) : null}
           </div>
           <Link
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
@@ -76,11 +77,6 @@ export function TestimonialsSection({
             />
           ))}
         </div>
-        {homeTestimonialCases.length > 1 ? (
-          <p className="mt-3 text-sm text-vetkathia-muted lg:hidden">
-            Desliza para ver las {homeTestimonialCases.length}&nbsp;historias
-          </p>
-        ) : null}
 
         {/* Escritorio: una destacada y el resto en lista */}
         <div className="mt-10 hidden gap-12 lg:grid lg:grid-cols-[1.1fr_0.9fr]">
@@ -110,11 +106,11 @@ export function TestimonialsSection({
           </ul>
         </div>
 
-        <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
-          {hasDemoTestimonialCases
-            ? 'Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.'
-            : 'Experiencias individuales compartidas por sus familias. La evolución depende de cada caso y este servicio no sustituye urgencias ni seguimiento clínico habitual.'}
-        </p>
+        {hasDemoTestimonialCases ? (
+          <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
+            Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.
+          </p>
+        ) : null}
       </div>
     </section>
   )
