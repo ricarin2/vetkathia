@@ -10,7 +10,7 @@ export async function submitAssessment(values: AssessmentFormValues) {
   if (!integrationStatus.formConfigured) {
     if (!import.meta.env.DEV) {
       throw new Error(
-        'El formulario no está configurado para recibir cuestionarios.',
+        'Ahora mismo no puedo recibir el cuestionario por aquí. No se ha enviado nada.',
       )
     }
 

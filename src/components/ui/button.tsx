@@ -33,7 +33,7 @@ const variantClasses: Record<VetKathiaButtonVariant, string> = {
   primary:
     'bg-vetkathia-primary-dark text-white shadow-[0_18px_40px_rgba(232,62,115,0.24)] hover:shadow-[0_22px_52px_rgba(232,62,115,0.34)]',
   secondary:
-    'bg-[#FFFDFB] text-vetkathia-text ring-1 ring-vetkathia-border/55 hover:bg-vetkathia-surface hover:shadow-card',
+    'bg-vetkathia-cream text-vetkathia-text ring-1 ring-vetkathia-border/55 hover:bg-vetkathia-surface hover:shadow-card',
   outline:
     'border border-vetkathia-border/70 bg-white text-vetkathia-text hover:border-vetkathia-primary/55 hover:bg-vetkathia-background hover:text-vetkathia-primary-dark hover:shadow-card',
   ghost:
@@ -71,10 +71,14 @@ export function Button({
     'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,box-shadow,color,transform] duration-[360ms] ease-out motion-reduce:transition-none',
     'hover:-translate-y-0.5 active:translate-y-px motion-reduce:hover:translate-y-0',
     'cursor-pointer focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-vetkathia-primary-dark/60',
-    'disabled:pointer-events-none disabled:opacity-55',
-    isDisabled && 'pointer-events-none opacity-55',
+    'disabled:pointer-events-none',
+    isLoading && 'pointer-events-none opacity-55',
     fullWidth && 'w-full',
     variantClasses[resolvedVariant],
+    // Deshabilitado (no cargando): gris plano, que no parezca pulsable.
+    disabled &&
+      !isLoading &&
+      'pointer-events-none border-transparent! bg-vetkathia-border/70! text-vetkathia-muted! shadow-none! hover:translate-y-0',
     sizeClasses[size],
     className,
   )

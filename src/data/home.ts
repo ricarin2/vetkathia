@@ -24,9 +24,9 @@ export const homePlans = [
       'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
     includes: [
       'Videocita online de 60 minutos',
-      'Cuestionario inicial',
-      'Revisión del caso',
-      'Orientación profesional',
+      'Cuestionario previo para preparar la cita',
+      'Revisión de lo que come ahora y cómo le sienta',
+      'Orientación sobre qué cambiar primero',
     ],
     label: 'Para orientarte',
     name: 'Valoración Nutricional',

@@ -65,7 +65,7 @@ export function Accordion({
               <span className="pr-2">{item.title}</span>
               <span
                 className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-vetkathia-border/55 bg-[#FFFDFB] text-vetkathia-primary-dark transition-[background-color,border-color] duration-[260ms] ease-out',
+                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-vetkathia-border/55 bg-vetkathia-cream text-vetkathia-primary-dark transition-[background-color,border-color] duration-[260ms] ease-out',
                   isOpen && 'border-vetkathia-border bg-white',
                 )}
               >

@@ -60,7 +60,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-[1.1fr_0.7fr_0.7fr_1.25fr] lg:gap-9">
           <div className="col-span-2 max-w-md lg:col-span-1">
             <Link
-              className="inline-flex items-center gap-3 rounded-2xl focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+              className="inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
               to="/"
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-vetkathia-primary text-white shadow-[0_14px_34px_rgba(232,62,115,0.2)]">
@@ -117,7 +117,7 @@ export function Footer() {
 
       <div className="border-t border-vetkathia-border/45">
         <Container className="py-4 sm:py-5">
-          <p className="max-w-4xl text-xs leading-5 text-vetkathia-muted sm:text-sm sm:leading-6">
+          <p className="max-w-4xl text-sm leading-6 text-vetkathia-muted sm:leading-6">
             © {new Date().getFullYear()} VetKathia. Contenido informativo y
             servicio online de nutrición. No sustituye urgencias veterinarias ni
             seguimiento clínico habitual.
@@ -137,7 +137,7 @@ function FooterContact({ email }: { email: string }) {
         Contacto
       </h2>
       <a
-        className="mt-3 inline-flex w-fit rounded-xl px-2 py-1 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+        className="mt-1 inline-flex min-h-11 w-fit items-center rounded-xl px-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
         href={`mailto:${email}`}
       >
         {email}
@@ -158,7 +158,7 @@ function FooterColumn({
       <h2 className="text-sm font-semibold text-vetkathia-primary-dark">
         {title}
       </h2>
-      <div className="mt-3 grid gap-2 lg:mt-4 lg:gap-2.5">{children}</div>
+      <div className="mt-3 grid gap-0 lg:mt-4 lg:gap-0.5">{children}</div>
     </div>
   )
 }
@@ -175,7 +175,7 @@ function FooterLink({
   if (isExternal) {
     return (
       <a
-        className="w-fit rounded-xl px-2 py-1 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+        className="inline-flex min-h-11 w-fit items-center rounded-xl px-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
         href={href}
         rel="noreferrer"
         target="_blank"
@@ -187,7 +187,7 @@ function FooterLink({
 
   return (
     <Link
-      className="w-fit rounded-xl px-2 py-1 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+      className="inline-flex min-h-11 w-fit items-center rounded-xl px-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
       to={href}
     >
       {children}
@@ -215,7 +215,7 @@ function FooterSocialLinks({
             <span className="text-xs font-bold">{item.label}</span>
           )
           const classes =
-            'inline-flex h-11 w-11 items-center justify-center rounded-full border border-vetkathia-border/45 bg-white/78 text-vetkathia-text shadow-[0_10px_24px_rgba(59,39,36,0.045)] transition-[background-color,border-color,color,transform] duration-200 focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25'
+            'inline-flex h-11 w-11 items-center justify-center rounded-full border border-vetkathia-border/45 bg-white/78 text-vetkathia-text shadow-[0_10px_24px_rgba(59,39,36,0.045)] transition-[background-color,border-color,color,transform] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25'
 
           return (
             <a
@@ -331,7 +331,7 @@ function NewsletterBlock({
         !hasSocialLinks && 'lg:mt-0',
       )}
     >
-      <h2 className="font-sans text-lg font-black leading-tight text-vetkathia-text">
+      <h2 className="font-sans text-lg font-extrabold leading-tight text-vetkathia-text">
         {newsletter.title}
       </h2>
       <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
@@ -358,7 +358,7 @@ function NewsletterBlock({
           Aceptas recibir comunicaciones de VetKathia. Puedes darte de baja
           cuando quieras. Consulta la{' '}
           <Link
-            className="font-semibold text-vetkathia-primary-dark underline-offset-4 hover:underline focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+            className="font-semibold text-vetkathia-primary-dark underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
             to="/privacidad"
           >
             privacidad

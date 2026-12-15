@@ -78,7 +78,7 @@ export function RiskSection() {
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-sans text-xl font-black leading-tight text-vetkathia-text">
+                      <h3 className="font-sans text-xl font-extrabold leading-tight text-vetkathia-text">
                         {item.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">

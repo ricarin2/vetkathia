@@ -155,7 +155,7 @@ export function CasesPage() {
 
 function EmptyCases() {
   return (
-    <div className="mx-auto max-w-3xl rounded-[1.7rem] border border-vetkathia-border/35 bg-[#FFFDFB] px-5 py-9 text-center shadow-[0_16px_42px_rgba(59,39,36,0.045)] sm:px-8">
+    <div className="mx-auto max-w-3xl rounded-[1.7rem] border border-vetkathia-border/35 bg-vetkathia-cream px-5 py-9 text-center shadow-[0_16px_42px_rgba(59,39,36,0.045)] sm:px-8">
       <div
         className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-vetkathia-surface text-vetkathia-primary-dark ring-1 ring-vetkathia-border/40"
         aria-hidden="true"
@@ -199,7 +199,7 @@ function CaseCard({
               Demo visual
             </span>
           ) : null}
-          <h3 className="mt-2 font-sans text-xl font-black leading-tight text-vetkathia-text">
+          <h3 className="mt-2 font-sans text-xl font-extrabold leading-tight text-vetkathia-text">
             {testimonialCase.petName}
             {testimonialCase.ageLabel ? (
               <span className="font-semibold text-vetkathia-muted">

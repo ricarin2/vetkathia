@@ -33,7 +33,7 @@ export function Header() {
         >
           {mainNavigation.map((item) => (
             <Link
-              className="rounded-full px-4 py-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-[360ms] ease-out hover:bg-vetkathia-surface hover:text-vetkathia-text focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25"
+              className="rounded-full px-4 py-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-[360ms] ease-out hover:bg-vetkathia-surface hover:text-vetkathia-text focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
               key={item.href}
               onClick={() => {
                 trackCTAClick(item.label, 'header nav')
@@ -51,22 +51,11 @@ export function Header() {
             size="sm"
             to="/contratar?plan=valuation"
           >
-            Reservar valoración
+            Reservar valoración · 59&nbsp;€
           </Button>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
-          <Button
-            className="px-3"
-            onClick={() => {
-              trackCTAClick('Planes', 'header mobile')
-            }}
-            size="sm"
-            to="/planes"
-            variant="secondary"
-          >
-            Planes
-          </Button>
           <MobileNav />
         </div>
       </Container>

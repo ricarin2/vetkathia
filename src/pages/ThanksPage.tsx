@@ -1,108 +1,118 @@
-import { AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { useEffect } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 
+import { SEOHead } from '../components/common/SEOHead'
+import { Button } from '../components/ui'
 import { trackCTAClick, trackThankYouView } from '../lib/analytics'
 import { getSelectedPlan } from '../lib/planCheckout'
-import { SEOHead } from '../components/common/SEOHead'
-import { Badge, Button, Card, Container, Section } from '../components/ui'
 
 const nextSteps = [
-  'Comprueba que has completado el cuestionario al menos 24 horas antes de tu cita.',
-  'Kathia validará manualmente la reserva antes de revisar el caso.',
-  'Si falta algún dato o se necesita atención presencial, te lo indicará con claridad.',
+  'Comprueba que lo has enviado al menos 24 horas antes de tu cita.',
+  'Validaré la reserva antes de revisar el caso.',
+  'Si falta algún dato o hace falta atención presencial, te lo diré con claridad.',
 ]
 
 export function ThanksPage() {
   const [searchParams] = useSearchParams()
+  const location = useLocation()
   const selectedPlan = getSelectedPlan(searchParams.get('plan'))
+  // Solo se confirma el envío si llegamos desde un envío correcto del cuestionario.
+  const wasSent = Boolean(
+    (location.state as { questionnaireSent?: boolean } | null)?.questionnaireSent,
+  )
 
   useEffect(() => {
+    if (!wasSent) return
     trackThankYouView({
       planKey: selectedPlan ?? undefined,
     })
-  }, [selectedPlan])
+  }, [selectedPlan, wasSent])
 
   return (
     <>
       <SEOHead
         canonicalPath="/gracias"
-        description="Cuestionario recibido en VetKathia. Revisaré la información enviada para preparar el servicio contratado."
+        description="Cuestionario recibido en VetKathia. Revisaré la información enviada para preparar la valoración."
         noindex
-        title="Cuestionario recibido | VetKathia"
+        title={wasSent ? 'Cuestionario recibido | VetKathia' : 'Cuestionario | VetKathia'}
       />
 
-      <Section className="pt-10 sm:pt-14 lg:pt-18">
-        <Container size="md">
-          <Card className="text-center" tone="highlight">
-            <Badge tone="soft">Cuestionario enviado</Badge>
-            <CheckCircle2
-              className="mx-auto mt-7 h-12 w-12 text-vetkathia-primary"
-              aria-hidden="true"
-            />
-            <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
-              Cuestionario recibido
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-vetkathia-muted">
-              He recibido la información de tu perro o gato para preparar tu
-              valoración nutricional inicial.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <section className="px-5 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14 lg:px-10">
+        <div className="mx-auto max-w-3xl">
+          {wasSent ? (
+            <>
+              <CheckCircle2
+                className="h-10 w-10 text-vetkathia-primary-dark"
+                aria-hidden="true"
+              />
+              <h1 className="mt-4 font-sans text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.25rem]">
+                Cuestionario recibido
+              </h1>
+              <p className="mt-4 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+                Gracias. Con esta información prepararé tu valoración nutricional.
+              </p>
+
+              <h2 className="mt-10 text-xl font-bold text-vetkathia-text">Qué pasa ahora</h2>
+              <ol className="mt-3 border-t border-vetkathia-text/80">
+                {nextSteps.map((step, index) => (
+                  <li
+                    className="flex gap-3 border-b border-vetkathia-border py-3"
+                    key={step}
+                  >
+                    <span className="font-sans font-extrabold tabular-nums text-vetkathia-primary-dark">
+                      {index + 1}
+                    </span>
+                    <span className="leading-6 text-vetkathia-text">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-8 border-l-2 border-vetkathia-primary pl-4 text-sm leading-6 text-vetkathia-text">
+                Si tu animal tiene síntomas graves, no esperes a la cita: contacta con
+                tu veterinario habitual o con un servicio de urgencias.
+              </p>
+
               <Button
+                className="mt-8 w-full sm:w-auto"
                 onClick={() => trackCTAClick('Volver al inicio', 'gracias')}
+                size="lg"
                 to="/"
-                variant="outline"
               >
                 Volver al inicio
               </Button>
-              {!selectedPlan ? (
+            </>
+          ) : (
+            <>
+              <h1 className="font-sans text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.25rem]">
+                Cuestionario nutricional
+              </h1>
+              <p className="mt-4 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+                Esta página confirma el envío del cuestionario, pero no veo que se
+                haya enviado desde aquí. Si ya reservaste, usa el enlace al
+                cuestionario que recibiste tras la reserva.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button
-                  onClick={() => trackCTAClick('Ver planes', 'gracias')}
-                  to="/planes"
+                  onClick={() => trackCTAClick('Reservar valoración inicial', 'gracias sin envío')}
+                  size="lg"
+                  to="/contratar?plan=valuation"
                 >
-                  Ver planes
+                  Reservar valoración · 59&nbsp;€
                 </Button>
-              ) : null}
-            </div>
-          </Card>
-        </Container>
-      </Section>
-
-      <Section className="pt-0">
-        <Container className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <Card>
-            <h2 className="font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
-              Qué ocurre ahora
-            </h2>
-            <div className="mt-6 grid gap-4">
-              {nextSteps.map((step, index) => (
-                <div className="flex gap-3" key={step}>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-vetkathia-surface text-sm font-semibold text-vetkathia-primary-dark">
-                    {index + 1}
-                  </span>
-                  <p className="pt-1 leading-7 text-vetkathia-muted">{step}</p>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          <div className="grid gap-6">
-            <Card tone="warm">
-              <div className="flex gap-3">
-                <AlertTriangle
-                  className="mt-1 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
-                  aria-hidden="true"
-                />
-                <p className="leading-7 text-vetkathia-text">
-                  Si tu animal presenta síntomas graves, no esperes mi
-                  respuesta: contacta con tu veterinario habitual o con un
-                  servicio de urgencias.
-                </p>
+                <Button
+                  onClick={() => trackCTAClick('Volver al inicio', 'gracias sin envío')}
+                  size="lg"
+                  to="/"
+                  variant="outline"
+                >
+                  Volver al inicio
+                </Button>
               </div>
-            </Card>
-          </div>
-        </Container>
-      </Section>
+            </>
+          )}
+        </div>
+      </section>
     </>
   )
 }

@@ -130,7 +130,7 @@ export function HeroPremium({
           </MotionDiv>
 
           <MotionH1
-            className="hero-display-font mt-4 max-w-3xl break-words text-[2rem] font-black leading-[1.05] tracking-normal text-vetkathia-text min-[390px]:text-[2.16rem] sm:text-5xl lg:text-[3.55rem] lg:leading-[1.03] xl:text-[3.85rem]"
+            className="hero-display-font mt-4 max-w-3xl break-words text-[2rem] font-extrabold leading-[1.05] tracking-normal text-vetkathia-text min-[390px]:text-[2.16rem] sm:text-5xl lg:text-[3.55rem] lg:leading-[1.03] xl:text-[3.85rem]"
             variants={itemVariants}
           >
             Nutrición natural veterinaria para{' '}
@@ -244,7 +244,7 @@ export function HeroPremium({
                   <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-sm font-black leading-5 text-vetkathia-text sm:text-sm">
+                  <p className="text-sm font-extrabold leading-5 text-vetkathia-text sm:text-sm">
                     {item.label}
                   </p>
                   <p className="mt-1 hidden text-xs font-medium leading-5 text-vetkathia-muted sm:block">
