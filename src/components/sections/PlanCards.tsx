@@ -56,7 +56,7 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
         <p className={cn(priceClass, 'text-[2.75rem]')}>{plan.price}</p>
       </div>
       <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
-        Precio final. Pago con PayPal al reservar.
+        Precio final. Se paga al reservar.
       </p>
 
       <Includes items={plan.includes} />

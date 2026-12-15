@@ -1,12 +1,16 @@
 import {
   ArrowRight,
   CalendarCheck,
+  Cat,
+  Dog,
   FileText,
+  HeartPulse,
   Mic,
+  Quote,
   Video,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { StructuredData } from '../components/common/StructuredData'
@@ -28,8 +32,14 @@ const testHref = '/test-alimentacion'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-web.jpg'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
-// Cuatro objeciones reales; el precio ya se explica en «Cómo funciona».
-const visibleHomeFaqIds = ['sigue-con-pienso', 'gatos', 'sin-plan', 'veterinario']
+// Las dudas que más frenan la reserva, en el orden en que surgen.
+const visibleHomeFaqIds = [
+  'como-funciona',
+  'valoracion-o-plan',
+  'sigue-con-pienso',
+  'gatos',
+  'veterinario',
+]
 
 const visibleHomeFaq = visibleHomeFaqIds
   .map((id) => homeFaq.find((item) => item.id === id))
@@ -132,25 +142,18 @@ function VideoCallVisual() {
         </div>
       </div>
 
-      {/* Esquema del plan (decorativo, sin datos reales) */}
-      <div
-        aria-hidden="true"
-        className="float-soft absolute -bottom-1 right-3 w-[56%] max-w-[15rem] rounded-2xl border border-vetkathia-border bg-white p-4 shadow-card sm:right-6 lg:-right-6"
-      >
-        <p className="flex items-center gap-1.5 text-xs font-bold text-vetkathia-primary-dark">
-          <FileText className="h-4 w-4" />
-          Plan de alimentación
-        </p>
-        <div className="mt-3 grid gap-1.5">
-          <span className="h-1.5 w-full rounded-full bg-vetkathia-border" />
-          <span className="h-1.5 w-4/5 rounded-full bg-vetkathia-border" />
-          <span className="h-1.5 w-3/5 rounded-full bg-vetkathia-border" />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5 text-[0.7rem] font-semibold text-vetkathia-text">
-          <span className="rounded-full bg-vetkathia-surface px-2 py-0.5">Cantidades</span>
-          <span className="rounded-full bg-vetkathia-surface px-2 py-0.5">Transición</span>
-        </div>
-      </div>
+      {/* Comida natural: lo que se trabaja en la consulta */}
+      <figure className="float-soft absolute -bottom-1 right-3 w-[46%] max-w-[13rem] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-card sm:right-6 lg:-right-6">
+        <img
+          alt="Bol de comida natural para perros y gatos"
+          className="aspect-[5/4] w-full object-cover"
+          decoding="async"
+          height="560"
+          loading="lazy"
+          src="/images/comida-natural-bol.jpg"
+          width="680"
+        />
+      </figure>
     </div>
   )
 }
@@ -160,24 +163,16 @@ function Hero() {
     <section className="px-5 pb-12 pt-8 sm:px-8 sm:pt-12 lg:px-10 lg:pb-24 lg:pt-16" id="nutricion">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="text-center lg:text-left">
-          <p className="text-sm font-semibold text-vetkathia-primary-dark">
-            Nutrición veterinaria
-          </p>
-          <h1 className="mx-auto mt-2 max-w-xl font-sans text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem] lg:mx-0 lg:text-[4rem]">
+          <h1 className="mx-auto max-w-xl font-sans text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem] lg:mx-0 lg:text-[4rem]">
             Nutrición veterinaria online para <Accent>perros&nbsp;y&nbsp;gatos</Accent>
           </h1>
           <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
-            Videoconsulta de 60&nbsp;minutos con Kathia, veterinaria. Revisamos qué
-            come y cómo le sienta. Si necesita un plan, te lo propongo.
+            Te ayudo a mejorar la alimentación de tu perro o gato con un plan
+            seguro, realista y adaptado a su especie, edad, salud, digestión y
+            rutina.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="hero" />
-          <p className="mt-3 text-sm text-vetkathia-muted">
-            Pago con PayPal
-            {kathiaProfile.collegiateNumber
-              ? ` · N.º de colegiada ${kathiaProfile.collegiateNumber}`
-              : ''}
-          </p>
-          <div className="mt-1">
+          <div className="mt-2">
             <TestLink location="hero" />
           </div>
         </div>
@@ -193,7 +188,7 @@ function Hero() {
 const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
   {
     icon: CalendarCheck,
-    text: 'Eliges hora y pagas con PayPal. Después me cuentas su caso en un cuestionario.',
+    text: 'Eliges día y hora. Después me cuentas su caso en un cuestionario.',
     title: 'Reservas la valoración',
   },
   {
@@ -243,33 +238,104 @@ function HowItWorks() {
 
 /* ---------- 3. ¿Te suena? ---------- */
 
-const problems = [
-  'Cambias de pienso y nada le sienta bien.',
-  'Heces blandas, gases o digestiones flojas a menudo.',
-  'Se hace mayor: come con menos ganas o ha cambiado de peso.',
-  'Lees de BARF, cocinada, pienso… y no sabes qué le conviene.',
+type CaseKey = 'perro' | 'gato' | 'senior'
+
+const caseOptions: Array<{ icon: LucideIcon; key: CaseKey; label: string; problems: string[] }> = [
+  {
+    icon: Dog,
+    key: 'perro',
+    label: 'Perro',
+    problems: [
+      'Cambias de pienso y nada le sienta bien.',
+      'Heces blandas, gases o digestiones flojas a menudo.',
+      'Lees de BARF, cocinada, pienso… y no sabes qué es mejor para él.',
+    ],
+  },
+  {
+    icon: Cat,
+    key: 'gato',
+    label: 'Gato',
+    problems: [
+      'Come poco o es muy selectivo.',
+      'Ha ganado peso y no sabes cuánto darle.',
+      'Te han dicho que bebe poco y no sabes cómo ayudarle.',
+    ],
+  },
+  {
+    icon: HeartPulse,
+    key: 'senior',
+    label: 'Senior',
+    problems: [
+      'Come con menos ganas que antes.',
+      'Ha perdido o ganado peso con los años.',
+      'Tiene un diagnóstico y no sabes qué debe comer ahora.',
+    ],
+  },
 ]
 
 function Problem() {
+  const [active, setActive] = useState<CaseKey>('perro')
+  const option = caseOptions.find((item) => item.key === active) ?? caseOptions[0]
+
   return (
     <section className={cn(sectionClass, 'bg-vetkathia-surface')}>
-      <div className="mx-auto max-w-3xl">
-        <SectionHeader>
+      <div className="mx-auto max-w-4xl">
+        <SectionHeader intro="Elige tu caso.">
           ¿Te <Accent>suena</Accent>?
         </SectionHeader>
-        <ul className="reveal mx-auto mt-8 max-w-xl border-t border-vetkathia-text/80">
-          {problems.map((problem) => (
+
+        <div
+          aria-label="Elige tu caso"
+          className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2.5 sm:gap-3"
+          role="group"
+        >
+          {caseOptions.map(({ icon: Icon, key, label }) => {
+            const isActive = active === key
+            return (
+              <button
+                aria-pressed={isActive}
+                className={cn(
+                  'flex cursor-pointer flex-col items-center gap-2 rounded-[1.25rem] border-2 px-2 pb-3 pt-4 text-base font-semibold transition-[background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-[0.98]',
+                  isActive
+                    ? 'border-vetkathia-primary-dark bg-white text-vetkathia-text shadow-card'
+                    : 'border-transparent bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-border',
+                )}
+                key={key}
+                onClick={() => setActive(key)}
+                type="button"
+              >
+                <span
+                  className={cn(
+                    'flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200',
+                    isActive
+                      ? 'bg-vetkathia-primary-dark text-white'
+                      : 'bg-vetkathia-accent/20 text-vetkathia-primary-dark',
+                  )}
+                >
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                {label}
+              </button>
+            )
+          })}
+        </div>
+
+        <ul aria-live="polite" className="mt-6 grid gap-3 sm:grid-cols-3" key={active}>
+          {option.problems.map((problem, index) => (
             <li
-              className="border-b border-vetkathia-border py-4 text-lg font-semibold leading-7 text-vetkathia-text"
+              className="panel-in flex gap-3 rounded-[1.25rem] bg-white p-5 shadow-card"
               key={problem}
+              style={{ animationDelay: `${index * 60}ms` }}
             >
-              {problem}
+              <Quote className="h-5 w-5 shrink-0 text-vetkathia-primary" aria-hidden="true" />
+              <p className="font-semibold leading-6 text-vetkathia-text">{problem}</p>
             </li>
           ))}
         </ul>
-        <p className="mx-auto mt-6 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85">
-          Es normal. Lo que come influye en <Accent>cómo se siente cada día</Accent>,
-          en perros y en gatos, y no hay una dieta que sirva para todos.
+
+        <p className="reveal mx-auto mt-8 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85">
+          Es normal. Lo que come influye en <Accent>cómo se siente cada día</Accent>, y no
+          hay una dieta que sirva para todos.
         </p>
         <div className="mt-3 text-center">
           <TestLink location="home te suena" />
@@ -397,7 +463,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description="Videoconsulta de 60 min con Kathia, veterinaria colegiada, para mejorar la alimentación de tu perro o gato. Valoración: 59 €. Plan solo si lo necesita."
+        description="Nutrición veterinaria online: dietas naturales personalizadas para tu perro o gato, según su edad, salud y digestión. Valoración de 60 min: 59 €."
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData
@@ -413,10 +479,7 @@ export function HomePage() {
       <HowItWorks />
       <Problem />
       <Guide />
-      <TestimonialsSection
-        intro="Compartidas con permiso. Cada animal es distinto."
-        title="Así les fue a otras familias"
-      />
+      <TestimonialsSection title="Así les fue a otras familias" />
       <FaqAndClosing />
     </>
   )
