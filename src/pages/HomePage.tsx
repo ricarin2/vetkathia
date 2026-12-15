@@ -100,14 +100,17 @@ function BookButton({
 
 function TestLink({ location }: { location: string }) {
   return (
-    <Link
-      className={linkClass}
-      onClick={() => trackCTAClick('Hacer el test', location)}
-      to={testHref}
-    >
-      Haz el test gratuito (1&nbsp;min)
-      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-    </Link>
+    <p className="flex flex-col items-center gap-0.5 text-center">
+      <span className="text-sm text-vetkathia-muted">¿No sabes si su comida es adecuada?</span>
+      <Link
+        className={linkClass}
+        onClick={() => trackCTAClick('Hacer el test', location)}
+        to={testHref}
+      >
+        Haz el test de alimentación gratis (1&nbsp;min)
+        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+      </Link>
+    </p>
   )
 }
 
@@ -384,8 +387,10 @@ function Guide() {
             </p>
           ) : null}
           <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Me dedico a la alimentación de perros y gatos. Cada caso lo reviso yo,
-            de principio a fin: desde el cuestionario hasta el plan.
+            Me dedico a la nutrición de perros y gatos: dietas naturales, comida
+            casera y cambios de alimentación hechos con criterio veterinario, con
+            especial cuidado en animales senior y digestiones delicadas. Cada caso
+            lo reviso yo, del cuestionario al plan.
           </p>
         </div>
 

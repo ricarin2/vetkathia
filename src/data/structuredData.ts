@@ -337,7 +337,7 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, sin radicalismos y adaptada a cada caso.',
+      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, con criterio veterinario y adaptada a cada caso.',
     name: 'Kathia, veterinaria de nutrición online | VetKathia',
     path: '/sobre-mi',
     primaryEntityId: ids.kathia,

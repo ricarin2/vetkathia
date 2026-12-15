@@ -31,7 +31,7 @@ export function AboutPage() {
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description="Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, sin radicalismos y adaptada a cada caso."
+        description="Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, con criterio veterinario y adaptada a cada caso."
         title="Kathia, veterinaria de nutrición online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />
@@ -45,7 +45,7 @@ export function AboutPage() {
             </h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
               Me dedico a la alimentación natural de perros y gatos. Te ayudo a
-              decidir con criterio, sin radicalismos y con un plan adaptado a su
+              decidir con criterio, sin extremos y con un plan adaptado a su
               edad, salud y rutina.
             </p>
             <Ficha className="mt-7 max-w-xl" rows={profileRows} />
