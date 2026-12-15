@@ -64,7 +64,6 @@ servicio depende del webhook `POST /api/stripe-webhook`, no de la página de
 - React Hook Form
 - Zod
 - Lucide React
-- GSAP para microanimaciones sutiles en escritorio
 
 Three.js no está activo en la versión actual. Se sustituyó por un fondo CSS ligero
 para evitar peso innecesario en un detalle decorativo.
@@ -125,11 +124,8 @@ public/
   llms.txt
   robots.txt
   sitemap.xml
-  _redirects
-  images/
-    kathia-vet-web.jpg
-    vetkathia-hero-pets.jpg
-    placeholders SVG propios
+  fonts/            Inter y Cormorant Garamond (woff2 propios)
+  images/           fotos en WebP (varios anchos), logos y og-vetkathia.jpg
 
 src/
   components/
@@ -362,10 +358,8 @@ dentro de Cal.com.
 
 ## Assets Y Contenido
 
-- La home usa imágenes propias/locales en `public/images/`, incluyendo
-  `/images/kathia-vet-web.jpg` para la sección Sobre Kathia y assets JPG del
-  hero.
-- También hay placeholders SVG propios para futuras sustituciones visuales.
+- La web usa imágenes propias/locales en `public/images/`, en WebP con varios
+  anchos (`srcset`). `og-vetkathia.jpg` es la imagen para redes sociales.
 - No se usan imágenes externas con copyright.
 - No hay testimonios reales inventados.
 - Los casos demo están marcados como demo visual y no deben presentarse como
@@ -450,24 +444,7 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
 - Build command: `pnpm build`.
 - Output directory: `dist`.
 - Environment variables: añadir solo las necesarias.
-- Fallback SPA configurado en `vercel.json`.
-- La SPA renderiza una página interna `404` para rutas desconocidas con
-  `noindex,follow`. Si se necesita un código HTTP 404 real, hay que ajustar
-  reglas de Vercel o servir una página 404 estática; el fallback SPA puede
-  devolver HTTP 200 para rutas desconocidas.
+- `scripts/prerender.mjs` genera un HTML por ruta (las públicas con contenido,
+  las del embudo con la plantilla SPA) y `dist/404.html`, que Vercel sirve con
+  estado 404 real para rutas desconocidas.
 
-### Netlify / Cloudflare Pages
-
-- Build command: `pnpm build`.
-- Publish directory: `dist`.
-- Environment variables: añadir solo las necesarias.
-- Fallback SPA configurado en `public/_redirects`.
-- La SPA renderiza una página interna `404`, pero el fallback `200` de
-  `public/_redirects` puede comportarse como soft 404 si no se configura una
-  respuesta 404 real en la plataforma.
-
-Fallback usado:
-
-```txt
-/* /index.html 200
-```

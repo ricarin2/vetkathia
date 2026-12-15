@@ -37,7 +37,7 @@ if (!template.includes(headMarker) || !template.includes(appMarker)) {
 }
 
 // Plantilla sin contenido para rutas que no se prerenderizan (checkout,
-// formulario, gracias, 404...). vercel.json reescribe hacia este archivo.
+// formulario, gracias...). Se copia también como archivo propio de cada ruta.
 await writeFile(join(distDir, 'spa.html'), template)
 
 // React 19 emite al principio las etiquetas "hoistable" (title, meta, link)
