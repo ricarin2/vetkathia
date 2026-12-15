@@ -79,7 +79,7 @@ export function TestimonialsSection({
         </div>
 
         {/* Escritorio: una destacada y el resto en lista */}
-        <div className="mt-10 hidden gap-12 lg:grid lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mt-10 hidden items-center gap-12 lg:grid lg:grid-cols-[1.1fr_0.9fr]">
           <StoryCard featured testimonialCase={featured} />
           <ul className="border-t border-vetkathia-text/80">
             {rest.map((testimonialCase) => (
@@ -222,7 +222,7 @@ function CaseAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full bg-vetkathia-surface text-vetkathia-primary-dark',
+        'flex shrink-0 items-center justify-center rounded-full border border-vetkathia-border bg-white text-vetkathia-primary-dark',
         avatarSizes[size],
       )}
     >

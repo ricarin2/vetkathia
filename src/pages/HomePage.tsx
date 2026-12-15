@@ -406,15 +406,10 @@ function Problem() {
         </div>
 
         {/* Nota de Kathia: solo en escritorio, donde la columna derecha quedaba vacía. */}
-        <aside className="reveal relative hidden rounded-[2rem] bg-white p-9 shadow-card lg:block">
-          <span
-            aria-hidden="true"
-            className="absolute -top-4 left-9 rounded-full bg-vetkathia-primary-dark px-3 py-1 text-xs font-semibold text-white"
-          >
-            Lo que veo en consulta
-          </span>
+        <aside className="reveal relative hidden rounded-[2rem] bg-white p-9 shadow-card lg:block lg:self-center">
+          <Quote aria-hidden="true" className="h-8 w-8 text-vetkathia-primary" />
           <p
-            className="panel-in text-xl font-medium leading-8 text-vetkathia-text"
+            className="panel-in mt-4 text-xl font-medium leading-8 text-vetkathia-text"
             key={active}
           >
             {option.note}

@@ -32,7 +32,7 @@ export const plans: Plan[] = [
       'Videollamada de 60\u00a0min con Kathia, veterinaria',
       'Cuestionario previo para preparar la cita',
       'Revisión de lo que come y cómo le sienta',
-      'Revisión de sus analíticas, si las tienes',
+      'Revisión de sus análisis, si los tienes',
       'Qué cambiar primero y si necesita un plan',
     ],
     key: 'valuation',
@@ -114,7 +114,7 @@ export const pathologyPlans: PathologyPlan[] = [
 
 export const pathologyIncludes = [
   'La videollamada de valoración de 60\u00a0min',
-  'Revisión de sus analíticas e informes',
+  'Revisión de sus análisis e informes',
   'Plan de menú adaptado a su patología, en PDF (máx. 10 días)',
   '1 mes de seguimiento por email o WhatsApp',
 ]

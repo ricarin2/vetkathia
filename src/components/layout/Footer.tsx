@@ -37,21 +37,21 @@ const socialIcons: Partial<Record<SiteSocialLink['label'], SocialIconComponent>>
 const trustLogos = [
   {
     alt: 'Universidad Alfonso X el Sabio',
-    className: 'h-9 sm:h-10',
+    displayHeight: 40,
     height: 188,
     src: '/images/logos/uax.png',
     width: 600,
   },
   {
     alt: 'Colegio Oficial de Veterinarios de Madrid',
-    className: 'h-10 sm:h-11',
+    displayHeight: 44,
     height: 75,
     src: '/images/logos/colegio-veterinarios-madrid.png',
     width: 268,
   },
   {
     alt: 'Naturcanin',
-    className: 'h-7 sm:h-8',
+    displayHeight: 30,
     height: 39,
     src: '/images/logos/naturcanin.svg',
     width: 203,
@@ -201,7 +201,8 @@ export function Footer() {
               <li key={logo.src}>
                 <img
                   alt={logo.alt}
-                  className={cn('w-auto object-contain', logo.className)}
+                  className="w-auto object-contain"
+                  style={{ height: logo.displayHeight }}
                   height={logo.height}
                   loading="lazy"
                   src={logo.src}
