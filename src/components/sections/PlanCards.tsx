@@ -5,12 +5,12 @@ import {
   pathologyIncludes,
   pathologyPlans,
   plans,
-  valuationCreditNote,
   type Plan,
 } from '../../data/plans'
 import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui'
+import { PlanComparison } from './PlanComparison'
 
 const bookingHref = '/contratar?plan=valuation'
 
@@ -227,9 +227,7 @@ export function PlanCards({
       </div>
       <PathologyBlock />
 
-      <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
-        {valuationCreditNote}
-      </p>
+      <PlanComparison className="mt-5" />
       {compact ? (
         <div className="mt-2 text-center">
           <Link
