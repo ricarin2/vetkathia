@@ -72,4 +72,20 @@ for (const route of prerenderRoutes) {
   console.log(`prerender: ${route} -> dist/${file}`)
 }
 
+// Rutas del embudo que dependen de la URL o del estado (no se prerenderizan):
+// se sirven como archivo propio con la plantilla SPA para no depender del rewrite.
+const spaShellRoutes = [
+  'solicitar-valoracion',
+  'contratar',
+  'checkout',
+  'pago-completado',
+  'pago-cancelado',
+  'gracias',
+]
+
+for (const route of spaShellRoutes) {
+  await writeFile(join(distDir, `${route}.html`), template)
+  console.log(`spa: /${route} -> dist/${route}.html`)
+}
+
 await rm(ssrDir, { force: true, recursive: true })
