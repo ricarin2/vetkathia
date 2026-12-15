@@ -25,6 +25,8 @@ const filterOptions: Array<{ label: string; value: CaseFilter }> = [
 export function CasesPage() {
   const [activeFilter, setActiveFilter] = useState<CaseFilter>('todos')
   const hasCases = displayTestimonialCases.length > 0
+  // El filtro solo tiene sentido si hay historias de perros y de gatos: hoy todas son de perros.
+  const showFilter = new Set(displayTestimonialCases.map((item) => item.species)).size > 1
   const filteredCases = useMemo(() => {
     if (activeFilter === 'todos') return displayTestimonialCases
 
@@ -94,6 +96,7 @@ export function CasesPage() {
                 </p>
               ) : null}
 
+              {showFilter ? (
               <div className="flex flex-wrap justify-center gap-2">
                 {filterOptions.map((option) => {
                   const isActive = activeFilter === option.value
@@ -114,6 +117,7 @@ export function CasesPage() {
                   )
                 })}
               </div>
+              ) : null}
 
               <div className="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-2">
                 {filteredCases.map((testimonialCase) => (
