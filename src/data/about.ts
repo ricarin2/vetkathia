@@ -55,16 +55,16 @@ export const visibleAboutCredentials = [
 
 export const aboutTrustPillars = [
   {
-    text: 'Reviso especie, edad, salud, digestión, rutina y alimentación actual antes de recomendar cambios.',
-    title: 'Enfoque veterinario',
+    text: 'Antes de cambiar nada, reviso su edad, peso, salud, análisis y lo que come hoy.',
+    title: 'Criterio veterinario',
   },
   {
-    text: 'No trabajo desde una dieta única ni desde mensajes extremos. Natural no significa improvisado.',
-    title: 'Sin radicalismos',
+    text: 'Sabrás qué cambiar, por qué y en qué orden. Sin dietas de moda.',
+    title: 'Te explico cada cambio',
   },
   {
-    text: 'El plan debe poder aplicarse en casa, con cantidades, transición y ajustes según el caso.',
-    title: 'Planes adaptados',
+    text: 'Menú con cantidades exactas y cambios poco a poco, adaptado a tu rutina.',
+    title: 'Fácil de seguir en casa',
   },
   {
     text: 'No sustituye urgencias ni el seguimiento clínico habitual cuando hay patologías complejas.',
@@ -77,7 +77,7 @@ export const aboutBlocks = [
     items: [
       'Valoro especie, etapa de vida, salud, alimentación actual y rutina familiar.',
       'Busco planes realistas y aplicables en el día a día.',
-      'Trabajo sin radicalismos: natural no significa improvisado.',
+      'Trabajo sin extremos: natural no significa improvisado.',
     ],
     title: 'Mi enfoque',
   },

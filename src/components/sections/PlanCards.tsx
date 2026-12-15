@@ -5,12 +5,12 @@ import {
   pathologyIncludes,
   pathologyPlans,
   plans,
-  valuationCreditNote,
   type Plan,
 } from '../../data/plans'
 import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui'
+import { PlanComparison } from './PlanComparison'
 
 const bookingHref = '/contratar?plan=valuation'
 
@@ -217,6 +217,26 @@ export function PlanCards({
 }) {
   const [valuation, ...later] = plans
 
+  // Home: solo el primer paso y el comparador; las tarjetas de cada plan viven en /planes.
+  if (compact) {
+    return (
+      <div className={className}>
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-start">
+          <ValuationCard location={location} plan={valuation} />
+          <PlanComparison />
+        </div>
+        <div className="mt-3 text-center">
+          <Link
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+            to="/planes"
+          >
+            Ver todos los planes y contratar
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className={className}>
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
@@ -226,20 +246,7 @@ export function PlanCards({
         ))}
       </div>
       <PathologyBlock />
-
-      <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
-        {valuationCreditNote}
-      </p>
-      {compact ? (
-        <div className="mt-2 text-center">
-          <Link
-            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
-            to="/planes"
-          >
-            Ver precios y dudas sobre los planes
-          </Link>
-        </div>
-      ) : null}
+      <PlanComparison className="mt-5" />
     </div>
   )
 }

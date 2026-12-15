@@ -100,7 +100,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Reservas la Valoración Nutricional inicial de 60 minutos y completas el pago previo con PayPal en Cal.com. Después rellenas el cuestionario nutricional al menos 24 horas antes de la cita. Tras la valoración se decide si conviene avanzar con un plan completo.',
+          'Reservas la Valoración Nutricional inicial de 60 minutos y pagas con tarjeta en Cal.com. Después rellenas el cuestionario nutricional al menos 24 horas antes de la cita. Tras la valoración se decide si conviene avanzar con un plan completo.',
         id: 'contratacion-online',
         title: '¿Cómo funciona la contratación online?',
       },
@@ -180,8 +180,8 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'El pago de la valoración se completa con PayPal dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
-        id: 'pago-paypal',
+          'El pago de la valoración se hace con tarjeta dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
+        id: 'pago',
         title: '¿VetKathia guarda mis datos de pago?',
       },
       {
@@ -198,7 +198,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         content:
-          'Los datos de contacto y la información del cuestionario se usan para preparar la valoración. VetKathia no envía datos clínicos a PayPal ni a Cal.com; el cuestionario se gestiona mediante el formulario configurado para ese fin.',
+          'Los datos de contacto y la información del cuestionario se usan para preparar la valoración. VetKathia no envía datos clínicos a Cal.com ni a la pasarela de pago; el cuestionario se gestiona mediante el formulario configurado para ese fin.',
         id: 'datos',
         title: '¿Cómo se tratan mis datos?',
       },

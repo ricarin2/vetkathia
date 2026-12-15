@@ -1,9 +1,12 @@
 import {
   ArrowRight,
+  BadgeCheck,
+  Briefcase,
   CalendarCheck,
   Cat,
   Dog,
   FileText,
+  GraduationCap,
   HeartPulse,
   Mic,
   Quote,
@@ -98,16 +101,21 @@ function BookButton({
   )
 }
 
-function TestLink({ location }: { location: string }) {
+function TestLink({ location, question = false }: { location: string; question?: boolean }) {
   return (
-    <Link
-      className={linkClass}
-      onClick={() => trackCTAClick('Hacer el test', location)}
-      to={testHref}
-    >
-      Haz el test gratuito (1&nbsp;min)
-      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-    </Link>
+    <p className="flex flex-col items-center gap-0.5 text-center">
+      {question ? (
+        <span className="text-sm text-vetkathia-muted">¿No sabes si su comida es adecuada?</span>
+      ) : null}
+      <Link
+        className={linkClass}
+        onClick={() => trackCTAClick('Hacer el test', location)}
+        to={testHref}
+      >
+        Haz el test de alimentación gratis (1&nbsp;min)
+        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+      </Link>
+    </p>
   )
 }
 
@@ -182,7 +190,7 @@ function Hero() {
             label="Reservar valoración"
             location="hero"
           />
-          <div className="mt-2">
+          <div className="mt-2 lg:[&>p]:items-start">
             <TestLink location="hero" />
           </div>
         </div>
@@ -221,10 +229,17 @@ function HowItWorks() {
           Cómo <Accent>funciona</Accent>
         </SectionHeader>
 
-        <ol className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-8">
+        <ol className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-8 lg:mt-14 lg:gap-12">
           {steps.map(({ icon: Icon, text, title }, index) => (
-            <li className="step-reveal flex gap-4 sm:flex-col sm:gap-3" key={title}>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-vetkathia-primary bg-vetkathia-cream text-vetkathia-primary-dark">
+            <li className="step-reveal relative flex gap-4 sm:flex-col sm:gap-3" key={title}>
+              {/* Escritorio: línea que une los pasos. */}
+              {index < steps.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-16 right-[-2rem] top-6 hidden h-px bg-vetkathia-border lg:block"
+                />
+              ) : null}
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-vetkathia-primary bg-vetkathia-cream text-vetkathia-primary-dark">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
@@ -238,11 +253,22 @@ function HowItWorks() {
           ))}
         </ol>
 
-        <div className="scroll-mt-24 pt-12 lg:pt-16" data-hide-mobile-sticky id="planes">
-          <h3 className="text-center text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl">
-            Qué incluye cada paso y cuánto cuesta
-          </h3>
-          <PlanCards className="mt-8" compact location="home" />
+        {/* Escritorio: los precios van en su propio bloque para separarlos de los pasos. */}
+        <div
+          className="scroll-mt-24 pt-12 lg:mt-20 lg:rounded-[2.25rem] lg:bg-vetkathia-surface lg:px-12 lg:pb-12 lg:pt-14"
+          data-hide-mobile-sticky
+          id="planes"
+        >
+          <div className="text-center lg:mx-auto lg:max-w-2xl">
+            <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl lg:text-4xl">
+              Qué incluye cada paso y cuánto cuesta
+            </h3>
+            <p className="mt-3 text-[1.0625rem] leading-7 text-vetkathia-text/85">
+              Empiezas por la valoración. Si después necesita un plan, aquí ves qué
+              incluye cada opción antes de decidir.
+            </p>
+          </div>
+          <PlanCards className="mt-8 lg:mt-10" compact location="home" />
         </div>
       </div>
     </section>
@@ -253,11 +279,18 @@ function HowItWorks() {
 
 type CaseKey = 'perro' | 'gato' | 'senior'
 
-const caseOptions: Array<{ icon: LucideIcon; key: CaseKey; label: string; problems: string[] }> = [
+const caseOptions: Array<{
+  icon: LucideIcon
+  key: CaseKey
+  label: string
+  note: string
+  problems: string[]
+}> = [
   {
     icon: Dog,
     key: 'perro',
     label: 'Perro',
+    note: 'Muchas veces el problema no es el tipo de comida, sino las cantidades o un cambio hecho demasiado rápido. Antes de cambiar de dieta, miramos qué come hoy y cómo le sienta.',
     problems: [
       'Cambias de pienso y nada le sienta bien.',
       'Heces blandas, gases o digestiones flojas a menudo.',
@@ -268,6 +301,7 @@ const caseOptions: Array<{ icon: LucideIcon; key: CaseKey; label: string; proble
     icon: Cat,
     key: 'gato',
     label: 'Gato',
+    note: 'En gatos importa tanto qué comen como cómo se lo ofrecemos: la textura, el número de tomas y el agua. Pequeños ajustes en casa suelen marcar la diferencia.',
     problems: [
       'Come poco o es muy selectivo.',
       'Ha ganado peso y no sabes cuánto darle.',
@@ -278,6 +312,7 @@ const caseOptions: Array<{ icon: LucideIcon; key: CaseKey; label: string; proble
     icon: HeartPulse,
     key: 'senior',
     label: 'Senior',
+    note: 'Con los años cambian sus necesidades. Revisamos su peso, sus análisis y cualquier diagnóstico antes de tocar su dieta, sin prisas y paso a paso.',
     problems: [
       'Come con menos ganas que antes.',
       'Ha perdido o ganado peso con los años.',
@@ -292,67 +327,113 @@ function Problem() {
 
   return (
     <section className={cn(sectionClass, 'bg-vetkathia-surface')}>
-      <div className="mx-auto max-w-4xl">
-        <SectionHeader intro="Elige tu caso.">
-          ¿Te <Accent>suena</Accent>?
-        </SectionHeader>
+      {/* Móvil: columna centrada. Escritorio: casos a la izquierda y nota de Kathia a la derecha. */}
+      <div className="mx-auto max-w-4xl lg:grid lg:max-w-6xl lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+        <div>
+          <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
+            <h2 className={h2Class}>
+              ¿Te <Accent>suena</Accent>?
+            </h2>
+            <p className="mt-4 text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+              Elige tu caso.
+            </p>
+          </div>
 
-        <div
-          aria-label="Elige tu caso"
-          className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2.5 sm:gap-3"
-          role="group"
-        >
-          {caseOptions.map(({ icon: Icon, key, label }) => {
-            const isActive = active === key
-            return (
-              <button
-                aria-pressed={isActive}
-                className={cn(
-                  'flex cursor-pointer flex-col items-center gap-2 rounded-[1.25rem] border-2 px-2 pb-3 pt-4 text-base font-semibold transition-[background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-[0.98]',
-                  isActive
-                    ? 'border-vetkathia-primary-dark bg-white text-vetkathia-text shadow-card'
-                    : 'border-transparent bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-border',
-                )}
-                key={key}
-                onClick={() => setActive(key)}
-                type="button"
-              >
-                <span
+          <div
+            aria-label="Elige tu caso"
+            className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2.5 sm:gap-3 lg:mx-0"
+            role="group"
+          >
+            {caseOptions.map(({ icon: Icon, key, label }) => {
+              const isActive = active === key
+              return (
+                <button
+                  aria-pressed={isActive}
                   className={cn(
-                    'flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200',
+                    'flex cursor-pointer flex-col items-center gap-2 rounded-[1.25rem] border-2 px-2 pb-3 pt-4 text-base font-semibold transition-[background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-[0.98]',
                     isActive
-                      ? 'bg-vetkathia-primary-dark text-white'
-                      : 'bg-vetkathia-accent/20 text-vetkathia-primary-dark',
+                      ? 'border-vetkathia-primary-dark bg-white text-vetkathia-text shadow-card'
+                      : 'border-transparent bg-vetkathia-cream text-vetkathia-text hover:border-vetkathia-border',
                   )}
+                  key={key}
+                  onClick={() => setActive(key)}
+                  type="button"
                 >
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                {label}
-              </button>
-            )
-          })}
+                  <span
+                    className={cn(
+                      'flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-200',
+                      isActive
+                        ? 'bg-vetkathia-primary-dark text-white'
+                        : 'bg-vetkathia-accent/20 text-vetkathia-primary-dark',
+                    )}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+
+          <ul
+            aria-live="polite"
+            className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-8 lg:grid-cols-1 lg:gap-0 lg:border-t lg:border-vetkathia-border"
+            key={active}
+          >
+            {option.problems.map((problem, index) => (
+              <li
+                className="panel-in flex gap-3 rounded-[1.25rem] bg-white p-5 shadow-card lg:items-center lg:gap-4 lg:rounded-none lg:border-b lg:border-vetkathia-border lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none"
+                key={problem}
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <Quote className="h-5 w-5 shrink-0 text-vetkathia-primary lg:hidden" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="hidden h-2 w-2 shrink-0 rounded-full bg-vetkathia-primary-dark lg:block"
+                />
+                <p className="font-semibold leading-6 text-vetkathia-text lg:text-lg">{problem}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="reveal mx-auto mt-8 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85 lg:mx-0 lg:text-left">
+            Lo que come influye en <Accent>cómo se siente cada día</Accent>. En la
+            valoración revisamos justo esto y te digo qué cambiar primero.
+          </p>
+          <div className="mt-3 text-center lg:text-left lg:[&>p]:items-start">
+            <TestLink location="home te suena" question />
+          </div>
         </div>
 
-        <ul aria-live="polite" className="mt-6 grid gap-3 sm:grid-cols-3" key={active}>
-          {option.problems.map((problem, index) => (
-            <li
-              className="panel-in flex gap-3 rounded-[1.25rem] bg-white p-5 shadow-card"
-              key={problem}
-              style={{ animationDelay: `${index * 60}ms` }}
-            >
-              <Quote className="h-5 w-5 shrink-0 text-vetkathia-primary" aria-hidden="true" />
-              <p className="font-semibold leading-6 text-vetkathia-text">{problem}</p>
-            </li>
-          ))}
-        </ul>
-
-        <p className="reveal mx-auto mt-8 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85">
-          Lo que come influye en <Accent>cómo se siente cada día</Accent>. En la
-          valoración revisamos justo esto y te digo qué cambiar primero.
-        </p>
-        <div className="mt-3 text-center">
-          <TestLink location="home te suena" />
-        </div>
+        {/* Nota de Kathia: solo en escritorio, donde la columna derecha quedaba vacía. */}
+        <aside className="reveal relative hidden rounded-[2rem] bg-white p-9 shadow-card lg:block">
+          <span
+            aria-hidden="true"
+            className="absolute -top-4 left-9 rounded-full bg-vetkathia-primary-dark px-3 py-1 text-xs font-semibold text-white"
+          >
+            Lo que veo en consulta
+          </span>
+          <p
+            className="panel-in text-xl font-medium leading-8 text-vetkathia-text"
+            key={active}
+          >
+            {option.note}
+          </p>
+          <div className="mt-7 flex items-center gap-3 border-t border-vetkathia-border pt-5">
+            <img
+              alt=""
+              className="h-12 w-12 rounded-full object-cover object-[50%_20%]"
+              height="48"
+              loading="lazy"
+              src={kathiaPhoto}
+              width="48"
+            />
+            <div>
+              <p className="font-bold text-vetkathia-text">Kathia</p>
+              <p className="text-sm text-vetkathia-muted">Veterinaria · nutrición de perros y gatos</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   )
@@ -378,14 +459,26 @@ function Guide() {
           <h2 className={cn(h2Class, 'mt-5')}>
             Soy Kathia, <Accent>veterinaria</Accent>
           </h2>
-          {kathiaProfile.collegiateNumber ? (
-            <p className="mt-3 text-sm font-semibold text-vetkathia-muted">
-              Veterinaria colegiada · N.º {kathiaProfile.collegiateNumber}
-            </p>
-          ) : null}
-          <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Me dedico a la alimentación de perros y gatos. Cada caso lo reviso yo,
-            de principio a fin: desde el cuestionario hasta el plan.
+          {/* Formación y colegiación: datos verificables, sin logos de terceros. */}
+          <ul className="mt-4 flex max-w-3xl flex-col items-center gap-1.5 text-[0.8125rem] text-vetkathia-text sm:flex-row sm:flex-wrap sm:justify-center sm:text-sm">
+            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+              <GraduationCap className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+              Veterinaria por la Universidad Alfonso X el Sabio
+            </li>
+            {kathiaProfile.collegiateNumber ? (
+              <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+                <BadgeCheck className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+                Colegio de Veterinarios de Madrid · n.º {kathiaProfile.collegiateNumber}
+              </li>
+            ) : null}
+            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+              <Briefcase className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+              Asesora de nutrición en Naturcanin
+            </li>
+          </ul>
+          <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-base sm:leading-7">
+            Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
+            mayor o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
         </div>
 

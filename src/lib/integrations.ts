@@ -1,4 +1,4 @@
-import { getLegalReadinessStatus } from '../data/legal'
+import { getLegalReadinessStatus, hasLegalPlaceholders } from '../data/legal'
 
 export type CheckoutMode = 'payment_links' | 'checkout_sessions'
 export type CalendlyEmbedMode = 'inline' | 'link' | 'popup'
@@ -52,9 +52,11 @@ const stripePaymentLinks: Record<IntegrationPlanKey, string> = {
 const checkoutApiUrl =
   import.meta.env.VITE_CHECKOUT_API_URL ?? '/api/create-checkout-session'
 const checkoutMode = readCheckoutMode(import.meta.env.VITE_CHECKOUT_MODE)
-const calComBookingUrl = import.meta.env.VITE_CAL_COM_BOOKING_URL ?? ''
+// Evento público de la valoración en Cal.com. VITE_CAL_COM_BOOKING_URL lo sobrescribe.
+const calComBookingUrl =
+  import.meta.env.VITE_CAL_COM_BOOKING_URL || 'https://cal.com/vetkathia/valoracion-nutricional'
 
-/** Productos que se pueden contratar en Cal.com (cada uno, su evento con PayPal). */
+/** Productos que se pueden contratar en Cal.com (cada uno, su evento de pago). */
 export type BookablePlanKey =
   | 'valuation'
   | 'personalized'
@@ -105,7 +107,12 @@ export const integrations = {
   // WhatsApp público de VetKathia, con prefijo de país. VITE_WHATSAPP_NUMBER lo sobrescribe.
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '34680548718').replace(/\D/g, ''),
   formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
-  legalContentReady: readBooleanFlag(import.meta.env.VITE_LEGAL_CONTENT_READY),
+  // Las legales están revisadas (Ricardo, 15/12/2026): se dan por listas si no queda ningún
+  // [COMPLETAR: …]. VITE_LEGAL_CONTENT_READY=false las vuelve a bloquear.
+  legalContentReady: readBooleanFlag(
+    import.meta.env.VITE_LEGAL_CONTENT_READY,
+    !hasLegalPlaceholders(),
+  ),
   requirePaymentBeforeForm: readBooleanFlag(
     import.meta.env.VITE_REQUIRE_PAYMENT_BEFORE_FORM,
   ),
