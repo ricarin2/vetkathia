@@ -4,6 +4,7 @@ import type { LegalPageKey } from '../data/legal'
 import { getLegalIntro, getVisibleLegalSections, legalPages } from '../data/legal'
 import { createBreadcrumbStructuredData } from '../data/structuredData'
 import { getIntegrationStatus, integrations } from '../lib/integrations'
+import { CookieDeclaration } from '../components/common/CookieDeclaration'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Badge, Card, Container, Section } from '../components/ui'
@@ -28,25 +29,25 @@ const legalSeo: Record<
   cookies: {
     canonicalPath: '/cookies',
     description:
-      'Información sobre cookies de VetKathia pendiente de revisión profesional.',
+      'Qué cookies usa la web de VetKathia, para qué sirven y cómo cambiar tu elección.',
     title: 'Política de cookies | VetKathia',
   },
   legalNotice: {
     canonicalPath: '/aviso-legal',
     description:
-      'Aviso legal de VetKathia pendiente de revisión profesional.',
+      'Aviso legal de VetKathia: titular de la web, datos de contacto y condiciones de uso.',
     title: 'Aviso legal | VetKathia',
   },
   privacy: {
     canonicalPath: '/privacidad',
     description:
-      'Política de privacidad de VetKathia pendiente de revisión profesional.',
+      'Cómo trata VetKathia tus datos y los de tu perro o gato, con qué proveedores y cuáles son tus derechos.',
     title: 'Política de privacidad | VetKathia',
   },
   terms: {
     canonicalPath: '/condiciones',
     description:
-      'Condiciones del servicio de VetKathia pendientes de revisión profesional.',
+      'Condiciones de los servicios online de VetKathia: reserva, pago, cancelación y reembolso.',
     title: 'Condiciones del servicio | VetKathia',
   },
 }
@@ -161,6 +162,14 @@ export function LegalPage({ page }: LegalPageProps) {
                 </p>
               </Card>
             ))}
+            {page === 'cookies' ? (
+              <Card className="scroll-mt-28 shadow-none" id="lista-de-cookies">
+                <h2 className="font-sans text-xl font-semibold leading-tight text-vetkathia-text">
+                  Lista de cookies
+                </h2>
+                <CookieDeclaration />
+              </Card>
+            ) : null}
           </div>
         </Container>
       </Section>

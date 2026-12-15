@@ -99,7 +99,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y tipografías de la web) y WhatsApp, solo si decides escribirnos por ahí.',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail, tipografías de la web y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y WhatsApp, solo si decides escribirnos por ahí.',
         title: 'Destinatarios y proveedores',
       },
       {
@@ -123,7 +123,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La web no usa cookies de analítica ni de publicidad. Tienes el detalle en la política de cookies.',
+          'Solo usamos cookies de estadística (Google Analytics) si las aceptas en el aviso de cookies. Nos dicen cuántas personas visitan la web y qué páginas ven, sin identificarte ni usar datos del cuestionario. No usamos cookies de publicidad. Tienes el detalle en la política de cookies.',
         title: 'Cookies y analítica',
       },
     ],
@@ -139,8 +139,18 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La web no instala cookies de analítica, de publicidad ni de redes sociales. Por eso no te pedimos consentimiento al entrar.',
+          'Al entrar te mostramos un aviso de cookies gestionado por Cookiebot (Usercentrics A/S, Dinamarca). Las cookies necesarias funcionan siempre porque sin ellas la web no puede recordar tu elección. Las de estadística solo se instalan si las aceptas, y puedes rechazarlas con el mismo esfuerzo que aceptarlas. No usamos cookies de publicidad ni de redes sociales.',
+        title: 'Cómo pedimos tu permiso',
+      },
+      {
+        content:
+          'Necesarias: la cookie CookieConsent de Cookiebot guarda tu elección durante 12 meses. Estadística (solo si las aceptas): Google Analytics 4, de Google Ireland Ltd., usa las cookies _ga y _ga_<ID> durante un máximo de 2 años para contar visitas y ver qué páginas se usan. No enviamos a Google tu nombre, tu email ni nada del cuestionario. Google puede tratar datos en EE. UU. dentro del Marco de Privacidad de Datos UE-EE. UU. Al final de esta página tienes la lista completa y actualizada que genera Cookiebot.',
         title: 'Cookies utilizadas',
+      },
+      {
+        content:
+          'Puedes cambiar o retirar tu permiso cuando quieras desde el enlace «Preferencias de cookies» del pie de la web. También puedes borrar las cookies desde la configuración de tu navegador.',
+        title: 'Cambiar tu elección',
       },
       {
         content:
@@ -154,7 +164,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Si en el futuro activamos cookies de analítica o publicidad, actualizaremos esta política y te pediremos permiso antes de instalarlas.',
+          'Si añadimos otras cookies, por ejemplo de publicidad, actualizaremos esta política y te pediremos permiso antes de instalarlas.',
         title: 'Cambios',
       },
     ],

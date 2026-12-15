@@ -1,3 +1,4 @@
+import { sendGoogleEvent } from './googleAnalytics'
 import { getTrafficAttribution } from './trafficAttribution'
 import { type PlanKey } from './planCheckout'
 
@@ -103,11 +104,8 @@ function emitAnalyticsEvent(eventName: string, payload: AnalyticsPayload = {}) {
     console.log('[analytics]', eventName, eventPayload)
   }
 
-  // Future adapters can be connected here without changing page components.
-  // Gate real providers with `integrations.analyticsEnabled` when they are added:
-  // window.plausible?.(eventName, { props: eventPayload })
-  // window.gtag?.('event', eventName, eventPayload)
-  // window.posthog?.capture(eventName, eventPayload)
+  // GA4 solo recibe el evento si hay ID y la persona aceptó las cookies de estadística.
+  sendGoogleEvent(eventName, eventPayload)
 }
 
 export function trackViewHome(payload: AnalyticsPayload = {}) {
