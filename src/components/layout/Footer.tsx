@@ -71,14 +71,13 @@ export function Footer() {
                   {siteConfig.name}
                 </span>
                 <span className="mt-1 block text-xs font-semibold text-vetkathia-muted">
-                  Nutrición natural veterinaria
+                  Nutrición veterinaria online
                 </span>
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">
-              VetKathia ofrece nutrición natural veterinaria para perros y
-              gatos, con planes de alimentación personalizados, realistas y
-              planteados desde un enfoque profesional.
+              Videoconsulta con Kathia, veterinaria, para revisar y mejorar la
+              alimentación de tu perro o gato.
             </p>
           </div>
 

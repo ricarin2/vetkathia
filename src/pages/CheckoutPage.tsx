@@ -141,23 +141,10 @@ export function CheckoutPage() {
                 Si después necesitas un plan completo
               </h2>
               <p className="mt-2 leading-7 text-vetkathia-text/85">
-                Solo si tu caso lo requiere, te lo recomiendo tras la videocita. Los
-                59&nbsp;€ de la valoración se descuentan del total.
+                Solo si su caso lo requiere, te lo propongo tras la videocita. Los
+                59&nbsp;€ de la valoración se descuentan: el Plan Personalizado
+                serían 30&nbsp;€ más y el de Acompañamiento, 70&nbsp;€ más.
               </p>
-              <dl className="mt-4 border-t border-vetkathia-text/80">
-                {[
-                  ['Plan Personalizado · 89 € total', '+30 €'],
-                  ['Con Acompañamiento · 129 € total', '+70 €'],
-                ].map(([label, value]) => (
-                  <div
-                    className="flex items-baseline justify-between gap-4 border-b border-vetkathia-border py-3"
-                    key={label}
-                  >
-                    <dt className="text-sm text-vetkathia-muted">{label}</dt>
-                    <dd className="font-semibold text-vetkathia-text">{value}</dd>
-                  </div>
-                ))}
-              </dl>
               <Link
                 className="mt-2 inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
                 onClick={() => trackCTAClick('Ver planes', 'contratar')}

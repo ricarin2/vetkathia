@@ -1,58 +1,84 @@
-export const plans = [
+export type PlanKey = 'valuation' | 'personalized' | 'accompaniment'
+
+export type Plan = {
+  /** Descripción para datos estructurados. */
+  bestFor: string
+  description: string
+  /** Lo que paga de más quien ya hizo la valoración (planes posteriores). */
+  extra?: string
+  /** «¿Es para mí?» en las tarjetas de precio. */
+  forWho: string
+  includes: string[]
+  key: PlanKey
+  name: string
+  price: string
+  /** Cuándo se contrata: primer paso o tras la videollamada. */
+  when: string
+}
+
+// Precios temporales. El plan posterior nunca es automático: Kathia lo
+// recomienda tras la videollamada y el cliente decide.
+export const plans: Plan[] = [
   {
     bestFor:
       'Es el primer paso para todos: revisamos su caso antes de cambiar nada.',
-    cta: 'Reservar valoración inicial',
     description:
       'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
+    forWho:
+      'Para empezar. Si tienes dudas con su comida, su peso o su digestión, o quieres cambiar de alimentación con criterio.',
     includes: [
-      'Videocita online de 60 minutos',
+      'Videollamada de 60\u00a0min con Kathia, veterinaria',
       'Cuestionario previo para preparar la cita',
-      'Revisión de lo que come ahora y cómo le sienta',
-      'Orientación sobre qué cambiar primero',
+      'Revisión de lo que come y cómo le sienta',
+      'Qué cambiar primero y si necesita un plan',
     ],
+    key: 'valuation',
     name: 'Valoración Nutricional',
-    notIncludes: [
-      'Plan de alimentación completo',
-      'Cantidades detalladas',
-      'Seguimiento posterior',
-    ],
     price: '59 €',
+    when: 'Primer paso',
   },
   {
     bestFor:
       'Se recomienda tras la videollamada si su caso necesita un plan completo. Precio total con la valoración incluida.',
-    cta: 'Empezar por valoración inicial',
     description:
       'Plan de alimentación completo con cantidades, guía de transición y recomendaciones prácticas, tras la valoración.',
+    extra: '30\u00a0€',
+    forWho:
+      'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
       'Plan de alimentación individual',
-      'Cantidades',
-      'Guía de transición',
-      'Recomendaciones prácticas',
+      'Cantidades exactas',
+      'Guía de transición paso a paso',
+      'Recomendaciones prácticas para casa',
     ],
-    isRecommended: true,
+    key: 'personalized',
     name: 'Plan Personalizado',
-    notIncludes: ['Seguimiento ampliado', 'Canal de dudas definido'],
     price: '89 €',
+    when: 'Después, si lo necesita',
   },
   {
     bestFor:
       'Se recomienda tras la videollamada si además conviene revisar cómo lo lleva. Precio total con la valoración incluida.',
-    cta: 'Empezar por valoración inicial',
     description:
       'Plan personalizado completo más una revisión posterior y ajustes del plan, tras la valoración.',
+    extra: '70\u00a0€',
+    forWho:
+      'Si además conviene revisar cómo lo lleva y ajustar: seniors, digestión sensible o cambios grandes.',
     includes: [
-      'Plan de alimentación individual',
-      'Cantidades',
-      'Guía de transición',
-      'Revisión posterior',
+      'Todo lo del Plan Personalizado',
+      'Revisión posterior para ver cómo lo lleva',
       'Ajustes del plan',
     ],
+    key: 'accompaniment',
     name: 'Plan con Acompañamiento',
     price: '129 €',
+    when: 'Después, si lo necesita',
   },
 ]
+
+/** Lo que se repite en todas las páginas: los 59 € cuentan para el plan. */
+export const valuationCreditNote =
+  'Tu valoración cuenta: si después sigues con un plan, los 59\u00a0€ se descuentan y solo pagas la diferencia.'
 
 export const plansFaq = [
   {

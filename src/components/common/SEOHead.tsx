@@ -13,10 +13,10 @@ type SEOHeadProps = {
   title: string
 }
 
-const defaultOgImage = '/images/vetkathia-hero-pets-1200.jpg'
+const defaultOgImage = '/images/og-vetkathia.jpg'
 const defaultOgImageAlt =
-  'Perro y gato junto a un plan de alimentación natural veterinaria VetKathia'
-const defaultOgImageHeight = 900
+  'Kathia, veterinaria de VetKathia: nutrición veterinaria online para perros y gatos'
+const defaultOgImageHeight = 630
 const defaultOgImageWidth = 1200
 const fallbackSiteUrl = 'https://vetkathia.vercel.app'
 

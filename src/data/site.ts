@@ -47,9 +47,9 @@ export const siteConfig: {
   planCalendlyLinks: PlanLinkMap
 } = {
   name: 'VetKathia',
-  tagline: 'Nutrición natural veterinaria para perros y gatos',
+  tagline: 'Nutrición veterinaria online para perros y gatos',
   description:
-    'Nutrición natural veterinaria online para perros y gatos, con valoración nutricional, planes personalizados y acompañamiento opcional.',
+    'Nutrición veterinaria online online para perros y gatos, con valoración nutricional, planes personalizados y acompañamiento opcional.',
   contact: {
     email: integrations.contactEmail,
   },

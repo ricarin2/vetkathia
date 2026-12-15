@@ -1,0 +1,151 @@
+import { ArrowRight, Check } from 'lucide-react'
+import { Link } from 'react-router'
+
+import { plans, valuationCreditNote, type Plan } from '../../data/plans'
+import { trackPlanClick } from '../../lib/analytics'
+import { cn } from '../../lib/cn'
+import { Button } from '../ui'
+
+const bookingHref = '/contratar?plan=valuation'
+
+const priceClass =
+  'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
+
+function Includes({ items }: { items: string[] }) {
+  return (
+    <>
+      <h4 className="mt-6 text-sm font-bold text-vetkathia-text">¿Qué incluye?</h4>
+      <ul className="mt-3 grid gap-2.5">
+        {items.map((item) => (
+          <li className="flex gap-2.5 leading-6 text-vetkathia-text" key={item}>
+            <Check
+              className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
+              aria-hidden="true"
+            />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function ForWho({ className, text }: { className?: string; text: string }) {
+  return (
+    <div className={cn('mt-6 rounded-2xl px-4 py-4', className)}>
+      <h4 className="text-sm font-bold text-vetkathia-text">¿Es para mí?</h4>
+      <p className="mt-1 leading-6 text-vetkathia-text/85">{text}</p>
+    </div>
+  )
+}
+
+function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
+  return (
+    <article
+      aria-labelledby={`plan-${plan.key}`}
+      className="flex flex-col rounded-[1.75rem] border-2 border-vetkathia-primary-dark bg-white p-6 shadow-card sm:p-8"
+    >
+      <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
+      <div className="mt-1 flex items-start justify-between gap-4">
+        <h3
+          className="text-2xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text"
+          id={`plan-${plan.key}`}
+        >
+          {plan.name}
+        </h3>
+        <p className={cn(priceClass, 'text-[2.75rem]')}>{plan.price}</p>
+      </div>
+      <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
+        Precio final. Pago con PayPal al reservar.
+      </p>
+
+      <Includes items={plan.includes} />
+      <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
+
+      <Button
+        className="mt-6"
+        fullWidth
+        onClick={() => trackPlanClick(plan.name, { location })}
+        rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+        size="lg"
+        to={bookingHref}
+      >
+        Reservar valoración
+      </Button>
+    </article>
+  )
+}
+
+function LaterPlanCard({ compact, plan }: { compact?: boolean; plan: Plan }) {
+  return (
+    <article
+      aria-labelledby={`plan-${plan.key}`}
+      className="flex flex-col rounded-[1.75rem] border border-vetkathia-border bg-vetkathia-cream p-6 sm:p-8"
+    >
+      <p className="text-sm font-semibold text-vetkathia-muted">{plan.when}</p>
+      <div className="mt-1 flex items-start justify-between gap-4">
+        <h3
+          className="min-w-0 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+          id={`plan-${plan.key}`}
+        >
+          {plan.name}
+        </h3>
+        <p className={cn(priceClass, 'text-[2rem] sm:text-[2.25rem]')}>{plan.price}</p>
+      </div>
+      {plan.extra ? (
+        <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
+          Valoración incluida: si ya la hiciste, pagas{' '}
+          <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
+        </p>
+      ) : null}
+
+      {compact ? null : <Includes items={plan.includes} />}
+      <ForWho className="bg-white" text={plan.forWho} />
+
+      <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
+        No se reserva aquí: te lo propongo tras la videollamada y tú decides.
+      </p>
+    </article>
+  )
+}
+
+/**
+ * Tarjetas de precio: la valoración primero y destacada; los planes después,
+ * como siguiente paso opcional. Datos de src/data/plans.ts.
+ */
+export function PlanCards({
+  className,
+  compact = false,
+  location,
+}: {
+  className?: string
+  /** En la home, los planes posteriores sin la lista de lo que incluyen. */
+  compact?: boolean
+  location: string
+}) {
+  const [valuation, ...later] = plans
+
+  return (
+    <div className={className}>
+      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
+        <ValuationCard location={location} plan={valuation} />
+        {later.map((plan) => (
+          <LaterPlanCard compact={compact} key={plan.key} plan={plan} />
+        ))}
+      </div>
+      <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
+        {valuationCreditNote}
+      </p>
+      {compact ? (
+        <div className="mt-2 text-center">
+          <Link
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+            to="/planes"
+          >
+            Ver qué incluye cada plan
+          </Link>
+        </div>
+      ) : null}
+    </div>
+  )
+}

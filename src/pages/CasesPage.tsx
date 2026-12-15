@@ -39,7 +39,7 @@ export function CasesPage() {
           isDemoMode
             ? 'Ejemplos visuales para validar el formato de casos de VetKathia antes de publicar historias reales con permiso.'
             : hasPublicTestimonialCases
-              ? 'Historias reales compartidas con permiso por familias que revisaron la alimentación de su perro o gato con criterio veterinario.'
+              ? 'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.'
               : 'Página no indexable de casos de VetKathia, pendiente de publicar historias reales con permiso.'
         }
         noindex={!hasPublicTestimonialCases}
@@ -47,7 +47,7 @@ export function CasesPage() {
           isDemoMode
             ? 'Casos demo | VetKathia'
             : hasPublicTestimonialCases
-              ? 'Historias reales | VetKathia'
+              ? 'Casos reales de alimentación de perros y gatos | VetKathia'
               : 'Casos | VetKathia'
         }
       />
