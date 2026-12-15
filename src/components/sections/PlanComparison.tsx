@@ -20,7 +20,7 @@ const rows: Array<{ cells: Cell[]; label: string }> = [
   { cells: [true, true, true, true], label: 'Videollamada de 60 min' },
   { cells: [true, true, true, true], label: 'Revisión de análisis' },
   { cells: [true, true, true, true], label: 'Qué cambiar primero' },
-  { cells: [false, '7 días', '7 días', '10 días'], label: 'Menú en PDF' },
+  { cells: [false, '7 días', '7 días', '10 días'], label: 'Menú en PDF (plazo de entrega)' },
   { cells: [false, true, true, true], label: 'Cantidades exactas' },
   { cells: [false, true, true, true], label: 'Guía de transición' },
   { cells: [false, false, false, true], label: 'Adaptado a su patología' },

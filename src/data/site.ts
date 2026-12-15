@@ -49,7 +49,7 @@ export const siteConfig: {
   name: 'VetKathia',
   tagline: 'Nutrición veterinaria online para perros y gatos',
   description:
-    'Nutrición veterinaria online online para perros y gatos, con valoración nutricional, planes personalizados y acompañamiento opcional.',
+    'Nutrición veterinaria online para perros y gatos, con valoración nutricional, planes personalizados y acompañamiento opcional.',
   contact: {
     email: integrations.contactEmail,
   },

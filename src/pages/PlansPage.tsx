@@ -34,7 +34,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description="Valoración nutricional online de 60 min por 59 €. Si tu perro o gato necesita un plan, pagas solo la diferencia: 89 € o 129 € en total."
+        description="Valoración nutricional online de 60 min por 59 €. Si tu perro o gato necesita un plan, pagas solo la diferencia: 89 €, 129 € o, con patología, 139–199 € en total."
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData

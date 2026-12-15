@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 
-import { trackCTAClick } from '../../lib/analytics'
+import { WhatsAppIcon } from '../common/WhatsAppIcon'
+import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
+import { getWhatsAppHref } from '../../lib/integrations'
 import { Button } from '../ui'
 
 const SCROLL_THRESHOLD = 420
@@ -84,6 +86,8 @@ export function MobileStickyCTA() {
 
   if (shouldHide) return null
 
+  const whatsappHref = getWhatsAppHref()
+
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-vetkathia-border/35 bg-vetkathia-background/88 px-4 pb-[calc(0.65rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_30px_rgba(59,39,36,0.065)] backdrop-blur md:hidden ${
@@ -94,7 +98,9 @@ export function MobileStickyCTA() {
       aria-hidden={!isVisible}
       inert={!isVisible}
     >
+      <div className="flex items-center gap-2.5">
       <Button
+        className="flex-1"
         fullWidth
         onClick={() =>
           trackCTAClick('Reservar valoración inicial', 'mobile sticky cta')
@@ -104,6 +110,19 @@ export function MobileStickyCTA() {
       >
         Reservar valoración · 59&nbsp;€
       </Button>
+      {whatsappHref ? (
+        <a
+          aria-label="Escribir por WhatsApp"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-vetkathia-border bg-white text-[#1f9d55] shadow-card focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-95"
+          href={whatsappHref}
+          onClick={() => trackWhatsAppClick('barra movil')}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <WhatsAppIcon aria-hidden="true" className="h-6 w-6" />
+        </a>
+      ) : null}
+      </div>
     </div>
   )
 }

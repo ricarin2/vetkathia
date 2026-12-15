@@ -118,6 +118,26 @@ export function trackBookingClick(planName: string) {
   })
 }
 
+/**
+ * Vuelta desde Cal.com tras reservar (redirección configurada en el evento,
+ * ?source=calcom). Indica una reserva probable, no prueba el pago: el cobro se
+ * confirma en Cal.com. Se envía una vez por sesión del navegador.
+ */
+export function trackBookingReturn(planName: string) {
+  try {
+    if (window.sessionStorage.getItem('vk_booking_return')) return
+    window.sessionStorage.setItem('vk_booking_return', '1')
+  } catch {
+    // Sin sessionStorage (modo privado estricto): se envía igualmente.
+  }
+  const planKey = planKeysByName[planName]
+  emitAnalyticsEvent('booking_return', {
+    currency: 'EUR',
+    planName,
+    value: planKey ? planAnalytics[planKey].price : undefined,
+  })
+}
+
 /** Cuestionario enviado: es el contacto cualificado (lead) de la web. */
 export function trackLead(payload: AnalyticsPayload = {}) {
   emitAnalyticsEvent('generate_lead', payload)

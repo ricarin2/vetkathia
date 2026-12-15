@@ -37,7 +37,7 @@ export function ThanksPage() {
         canonicalPath="/gracias"
         description="Cuestionario recibido en VetKathia. Revisaré la información enviada para preparar la valoración."
         noindex
-        title={wasSent ? 'Cuestionario recibido | VetKathia' : 'Cuestionario | VetKathia'}
+        title={wasSent ? 'Cuestionario recibido | VetKathia' : 'Cuestionario nutricional | VetKathia'}
       />
 
       <section className="px-5 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14 lg:px-10">

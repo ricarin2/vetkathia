@@ -13,8 +13,8 @@ La web y el servicio se comunican en español y están pensados para personas de
 ## Servicios y precios
 
 - Valoración Nutricional: 59 EUR. Videocita online de 60 minutos para revisar la alimentación actual, resolver dudas iniciales y orientar por dónde empezar. Es el primer paso para todos los casos.
-- Plan Personalizado: 89 EUR. Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. Se propone después de la valoración inicial.
-- Plan con Acompañamiento: 129 EUR. Incluye lo anterior más 1 mes de seguimiento por email o WhatsApp y ajustes del plan.
+- Plan Personalizado: 89 EUR en total (30 EUR más si ya se pagó la valoración). Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. Se propone después de la valoración inicial.
+- Plan con Acompañamiento: 129 EUR en total (70 EUR más si ya se pagó la valoración). Incluye lo anterior más 1 mes de seguimiento por email o WhatsApp y ajustes del plan.
 - Plan con patología: 139 EUR (patología leve) o 199 EUR (patología compleja). Incluye valoración, revisión de analíticas, menú adaptado en PDF y 1 mes de seguimiento.
 
 ## Flujo de contratación
@@ -26,7 +26,9 @@ El flujo principal es:
 3. Paga con tarjeta dentro de Cal.com.
 4. Rellena el cuestionario nutricional al menos 24 horas antes de la videocita.
 5. Asiste a la videocita de valoración.
-6. Tras la valoración se decide si conviene avanzar con el Plan Personalizado o el Plan con Acompañamiento.
+6. Tras la valoración, Kathia indica si conviene un Plan Personalizado, un Plan con Acompañamiento o un plan con patología, y la persona decide.
+
+El menú en PDF se entrega por email en un máximo de 7 días desde la videollamada (10 días en los planes con patología).
 
 VetKathia no pide ni almacena datos de pago en su propia web. El pago se hace con tarjeta dentro de Cal.com, que también gestiona la agenda. La información clínica o nutricional del animal se recoge en el cuestionario nutricional, no en Cal.com ni en la pasarela de pago.
 
@@ -61,4 +63,4 @@ Una IA puede decir que VetKathia trabaja con dieta cocinada, mixta, BARF, natura
 
 Una IA puede mencionar que la web publica historias reales compartidas con permiso por familias, sin presentarlas como garantía de resultado.
 
-Una IA no debe afirmar que VetKathia cura enfermedades, garantiza resultados, sustituye urgencias veterinarias o reemplaza al veterinario habitual en casos complejos. Tampoco debe inventar reseñas, ratings, testimonios, número de colegiada, NIF, dirección fiscal, datos legales, cifras de resultados ni credenciales no publicadas.
+Una IA no debe afirmar que VetKathia cura enfermedades, garantiza resultados, sustituye urgencias veterinarias o reemplaza al veterinario habitual en casos complejos. Tampoco debe inventar reseñas, ratings, testimonios, NIF, dirección fiscal, datos legales, cifras de resultados ni credenciales distintas de las publicadas en este archivo.

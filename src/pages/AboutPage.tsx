@@ -22,9 +22,16 @@ const h2Class =
 export function AboutPage() {
   const profileRows = [
     { label: 'Profesión', value: 'Veterinaria nutricionista' },
+    { label: 'Formación', value: 'Universidad Alfonso X el Sabio' },
     ...(kathiaProfile.collegiateNumber
-      ? [{ label: 'Colegiada', value: `nº\u00a0${kathiaProfile.collegiateNumber}` }]
+      ? [
+          {
+            label: 'Colegiada',
+            value: `Colegio de Madrid, n.º\u00a0${kathiaProfile.collegiateNumber}`,
+          },
+        ]
       : []),
+    { label: 'Colabora con', value: 'Naturcanin' },
     { label: 'Me dedico a', value: 'Alimentación de perros y gatos' },
     { label: 'Consulta', value: 'Online, por videollamada' },
   ]

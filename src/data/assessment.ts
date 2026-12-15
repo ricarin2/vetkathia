@@ -41,8 +41,8 @@ export const symptomOptions = [
 export const nextSteps = [
   'Revisaré la información enviada.',
   'Si falta algún dato importante, te lo pediré.',
-  'Confirmarás o completarás la reserva online si queda pendiente.',
-  'Prepararé la valoración, el plan de alimentación o el acompañamiento según el plan contratado.',
+  'Prepararé la videollamada con tu caso ya revisado.',
+  'En la videollamada te diré qué cambiar primero y si necesita un plan completo.',
   'Si detecto signos que requieren atención clínica presencial, te lo indicaré.',
 ]
 

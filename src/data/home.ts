@@ -43,19 +43,13 @@ export const homeFaq = [
   },
   {
     content:
-      'Sí. VetKathia es una consulta de nutrición veterinaria online para perros y gatos, por videollamada.',
-    id: 'online',
-    title: '¿La consulta es online?',
-  },
-  {
-    content:
-      'En los planes que incluyen plan personalizado, recibirás cantidades, recomendaciones prácticas y una guía de transición.',
+      'Sí, en todos los planes: menú en PDF con cantidades exactas, guía de transición y recomendaciones prácticas. La valoración sola no incluye cantidades.',
     id: 'cantidades',
     title: '¿Recibiré cantidades y recomendaciones claras?',
   },
   {
     content:
-      'El plazo dependerá del caso y del plan elegido. Se confirmará antes de empezar para que sepas qué esperar.',
+      'El menú en PDF te llega por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología.',
     id: 'plazo',
     title: '¿Cuánto tarda en entregarse el plan?',
   },
@@ -73,7 +67,7 @@ export const homeFaq = [
   },
   {
     content:
-      'La Valoración Nutricional inicial es el primer paso para todos los casos. Tras la videocita se decide con criterio si conviene avanzar con un Plan Personalizado o con Acompañamiento.',
+      'La Valoración Nutricional es el primer paso para todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides.',
     id: 'no-se-plan',
     title: '¿Qué plan elijo si tengo dudas?',
   },
