@@ -45,7 +45,7 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 
 - **Cal.com + pago con tarjeta**: evento de la valoración en `https://cal.com/vetkathia/valoracion-nutricional` (fallback en `integrations.ts`).
   Los cobros extra manuales pueden ir por PayPal; nunca PayPal "amigos y familiares" para una venta.
-- **Formspree**: cuestionario. Plan gratuito con límite de envíos mensual; comprueba límites actuales antes de afirmarlos.
+- **Formspree**: cuestionario, endpoint `https://formspree.io/f/mgayyqyl` (fallback en `integrations.ts`). Plan gratuito: 50 envíos/mes y sin adjuntos (los análisis se piden por email o WhatsApp).
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
   Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.

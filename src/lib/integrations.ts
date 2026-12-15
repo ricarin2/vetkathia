@@ -106,7 +106,9 @@ export const integrations = {
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL ?? 'vetkathia@gmail.com',
   // WhatsApp público de VetKathia, con prefijo de país. VITE_WHATSAPP_NUMBER lo sobrescribe.
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '34680548718').replace(/\D/g, ''),
-  formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
+  // Formulario de Formspree del cuestionario. VITE_FORMSPREE_ENDPOINT lo sobrescribe.
+  formEndpoint:
+    import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mgayyqyl',
   // Las legales están revisadas (Ricardo, 15/12/2026): se dan por listas si no queda ningún
   // [COMPLETAR: …]. VITE_LEGAL_CONTENT_READY=false las vuelve a bloquear.
   legalContentReady: readBooleanFlag(
