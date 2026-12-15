@@ -32,6 +32,7 @@ export const plans: Plan[] = [
       'Videollamada de 60\u00a0min con Kathia, veterinaria',
       'Cuestionario previo para preparar la cita',
       'Revisión de lo que come y cómo le sienta',
+      'Revisión de sus analíticas, si las tienes',
       'Qué cambiar primero y si necesita un plan',
     ],
     key: 'valuation',
@@ -49,7 +50,7 @@ export const plans: Plan[] = [
     forWho:
       'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
-      'La valoración de 60\u00a0min',
+      'La videollamada de valoración de 60\u00a0min',
       'Plan de menú hecho para su caso, en PDF',
       'Cantidades exactas',
       'Guía de transición paso a paso',
@@ -71,7 +72,7 @@ export const plans: Plan[] = [
       'Si además conviene revisar cómo lo lleva y ajustar: seniors, digestión sensible o cambios grandes.',
     includes: [
       'Todo lo del Plan Personalizado',
-      'Una revisión posterior para ver cómo lo lleva',
+      '1 mes de seguimiento por email o WhatsApp',
       'Ajustes del plan según cómo responda',
     ],
     key: 'accompaniment',
