@@ -20,7 +20,7 @@ const contactEmail = 'vetkathia@gmail.com'
 const responsible = [
   `Titular de la web y de los servicios: Kathia Sovero, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
   `NIF: 86284056Q.`,
-  `Dirección de contacto: ${missing('dirección postal de contacto')}.`,
+  `Dirección de contacto: Calle Isla de Tavira 12, ${missing('código postal y ciudad')}, España.`,
   `Email: ${contactEmail}.`,
 ].join(' ')
 
