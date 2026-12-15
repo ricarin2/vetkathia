@@ -4,11 +4,11 @@ import { Link } from 'react-router'
 
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { Button } from '../components/ui'
 import { valuationCreditNote } from '../data/plans'
 import { createDietTestPageStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackDietTestComplete } from '../lib/analytics'
 import { cn } from '../lib/cn'
+import { BookingButton } from '../components/common/BookingButton'
 
 /*
  * Test orientativo y gratuito. Las respuestas no salen del navegador: no se
@@ -146,16 +146,15 @@ export function DietTestPage() {
                   Valoración Nutricional: 60&nbsp;min por videollamada, 59&nbsp;€.
                 </p>
 
-                <Button
+                <BookingButton
                   className="mt-6"
                   fullWidth
                   onClick={() => trackCTAClick('Reservar valoración inicial', 'test resultado')}
                   rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
                   size="lg"
-                  to="/contratar?plan=valuation"
                 >
                   Reservar valoración
-                </Button>
+                </BookingButton>
                 <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
                   {valuationCreditNote}
                 </p>

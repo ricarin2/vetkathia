@@ -7,6 +7,7 @@ import { Button } from '../components/ui'
 import { trackCTAClick, trackThankYouView } from '../lib/analytics'
 import { integrations } from '../lib/integrations'
 import { getSelectedPlan } from '../lib/planCheckout'
+import { BookingButton } from '../components/common/BookingButton'
 
 const nextSteps = [
   'Comprueba que lo has enviado al menos 24 horas antes de tu cita.',
@@ -101,13 +102,12 @@ export function ThanksPage() {
                 y te lo envío.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button
+                <BookingButton
                   onClick={() => trackCTAClick('Reservar valoración inicial', 'gracias sin envío')}
                   size="lg"
-                  to="/contratar?plan=valuation"
                 >
                   Reservar valoración · 59&nbsp;€
-                </Button>
+                </BookingButton>
                 <Button
                   onClick={() => trackCTAClick('Volver al inicio', 'gracias sin envío')}
                   size="lg"

@@ -7,7 +7,7 @@ import { mainNavigation } from '../../data/site'
 import { hasPublicTestimonialCases } from '../../data/testimonials'
 import { trackCTAClick } from '../../lib/analytics'
 import { integrations } from '../../lib/integrations'
-import { Button } from '../ui'
+import { BookingButton } from '../common/BookingButton'
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -111,17 +111,16 @@ export function MobileNav() {
           </nav>
 
           <div className="mt-auto pt-8">
-            <Button
+            <BookingButton
               fullWidth
               onClick={() => {
                 trackCTAClick('Reservar valoración inicial', 'mobile nav')
                 setIsOpen(false)
               }}
               size="lg"
-              to="/contratar?plan=valuation"
             >
               Reservar valoración · 59&nbsp;€
-            </Button>
+            </BookingButton>
             {integrations.contactEmail ? (
               <p className="mt-4 text-center text-sm text-vetkathia-muted">
                 ¿Dudas? Escríbeme a{' '}

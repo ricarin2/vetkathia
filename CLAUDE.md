@@ -29,13 +29,15 @@ dilo explícitamente, no lo asumas.
 
 ## Flujo prioritario
 
-`/planes → /contratar → Cal.com (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
+`Botón «Reservar valoración» (BookingButton) → Cal.com directo (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
 
 Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO/AEO, 4) analítica,
 5) escalabilidad (CRM, área privada) solo tras validar.
 
 Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
-- El botón de reserva solo aparece si `calComConfigured` **y** `legalReady`. Con las legales
+- Los botones de la valoración van directos a Cal.com (`BookingButton`, `getValuationBookingHref`, decisión de Ricardo
+  del 15/12/2026). `/contratar` queda como respaldo noindex y para los planes posteriores pendientes de su enlace de Cal.com.
+- El enlace a Cal.com solo se usa si `calComConfigured` **y** `legalReady` (si no, el botón lleva a `/contratar`, bloqueado). Con las legales
   incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.
 - Sin `VITE_FORMSPREE_ENDPOINT`, en producción el envío se bloquea; nunca redirigir a `/gracias` con falso éxito.
 - Volver de Cal.com no es prueba de pago. El pago se confirma en Cal.com, no en la web.

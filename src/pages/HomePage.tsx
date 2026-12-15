@@ -19,14 +19,15 @@ import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
 import { PlanCards } from '../components/sections/PlanCards'
 import { TestimonialsSection } from '../components/sections/TestimonialsSection'
-import { Accordion, Button } from '../components/ui'
+import { Accordion } from '../components/ui'
 import { aboutTrustPillars, kathiaProfile } from '../data/about'
 import { homeFaq } from '../data/home'
 import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
 import { cn } from '../lib/cn'
+import { BookingButton } from '../components/common/BookingButton'
+import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
-const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59 €'
 const testHref = '/test-alimentacion'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
@@ -91,15 +92,14 @@ function BookButton({
   location: string
 }) {
   return (
-    <Button
+    <BookingButton
       className={className}
       onClick={() => trackCTAClick('Reservar valoración inicial', location)}
       rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
       size="lg"
-      to={bookingHref}
     >
       {label}
-    </Button>
+    </BookingButton>
   )
 }
 
@@ -172,6 +172,7 @@ function Hero() {
             <br />
             Valoración 60&nbsp;min por videollamada · 59&nbsp;€
           </p>
+          <BookingLegalNote className="mx-auto mt-1 max-w-xs lg:mx-0" />
           <div className="mt-2 lg:[&>p]:items-start">
             <TestLink location="hero" />
           </div>
@@ -235,9 +236,9 @@ function HowItWorks() {
           ))}
         </ol>
 
-        {/* Escritorio: los precios van en su propio bloque para separarlos de los pasos. */}
+        {/* Escritorio: una línea separa los precios de los pasos, a todo el ancho del contenido. */}
         <div
-          className="scroll-mt-24 pt-12 lg:mt-20 lg:rounded-[2.25rem] lg:bg-vetkathia-surface lg:px-12 lg:pb-12 lg:pt-14"
+          className="scroll-mt-24 pt-12 lg:mt-20 lg:border-t lg:border-vetkathia-border lg:pt-20"
           data-hide-mobile-sticky
           id="planes"
         >
@@ -578,6 +579,7 @@ function FaqAndClosing() {
             lo necesita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
+          <BookingLegalNote className="mx-auto mt-3 max-w-xs" />
         </div>
       </div>
     </section>

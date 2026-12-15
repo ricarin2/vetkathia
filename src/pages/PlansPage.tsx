@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
 import { PlanCards } from '../components/sections/PlanCards'
-import { Accordion, Button } from '../components/ui'
+import { Accordion } from '../components/ui'
 import { plansFaq } from '../data/plans'
 import { createPlansStructuredData } from '../data/structuredData'
 import {
@@ -14,8 +14,9 @@ import {
   trackViewPlans,
 } from '../lib/analytics'
 import { cn } from '../lib/cn'
+import { BookingButton } from '../components/common/BookingButton'
+import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
-const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
 
 const h2Class =
@@ -85,15 +86,15 @@ export function PlansPage() {
             onItemOpen={(item) => trackFAQOpen(item.title)}
           />
           <div className="mt-8 text-center">
-            <Button
+            <BookingButton
               className="w-full sm:w-auto"
               onClick={() => trackPlanClick('Valoración Nutricional')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
-              to={bookingHref}
             >
               {bookingLabel}
-            </Button>
+            </BookingButton>
+            <BookingLegalNote className="mx-auto mt-3 max-w-sm" />
           </div>
         </div>
       </section>

@@ -5,7 +5,8 @@ import { createFaqPageStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { Accordion, Button } from '../components/ui'
+import { Accordion } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
 
 export function FaqPage() {
   return (
@@ -70,15 +71,14 @@ export function FaqPage() {
             Lo vemos en la valoración de 60&nbsp;minutos. Reservas y pagas en Cal.com
             y después rellenas el cuestionario para que prepare la cita.
           </p>
-          <Button
+          <BookingButton
             className="mt-7 w-full sm:w-auto"
             onClick={() => trackCTAClick('Reservar valoración inicial', 'faq final')}
             rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
             size="lg"
-            to="/contratar?plan=valuation"
           >
             Reservar valoración · 59&nbsp;€
-          </Button>
+          </BookingButton>
         </div>
       </section>
     </>

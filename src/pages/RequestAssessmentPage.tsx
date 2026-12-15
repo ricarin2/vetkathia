@@ -60,6 +60,7 @@ import {
   Select,
   Textarea,
 } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
 
 const baseDefaultValues: AssessmentFormValues = {
   additionalComments: '',
@@ -388,15 +389,14 @@ export function RequestAssessmentPage() {
                 Reserva y completa el pago de la valoración en Cal.com para
                 acceder al cuestionario posterior a la cita.
               </p>
-              <Button
+              <BookingButton
                 className="mt-7"
                 onClick={() =>
                   trackCTAClick('Reservar valoración inicial', 'cuestionario reserva previa')
                 }
-                to="/contratar?plan=valuation"
               >
                 Reservar valoración inicial
-              </Button>
+              </BookingButton>
             </Card>
           </Container>
         </Section>

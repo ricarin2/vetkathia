@@ -13,7 +13,7 @@ type ContainerProps = HTMLAttributes<HTMLDivElement> & {
 const sizeClasses: Record<ContainerSize, string> = {
   sm: 'max-w-3xl',
   md: 'max-w-5xl',
-  lg: 'max-w-6xl',
+  lg: 'max-w-[77rem]', // 72rem de contenido + padding: alinea con las secciones max-w-6xl
   xl: 'max-w-7xl',
 }
 

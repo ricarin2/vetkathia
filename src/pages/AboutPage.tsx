@@ -7,9 +7,10 @@ import { trackCTAClick } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { Button, Ficha } from '../components/ui'
+import { Ficha } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
+import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
-const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
 const kathiaSrcSet =
@@ -59,15 +60,14 @@ export function AboutPage() {
             </p>
             <Ficha className="mt-7 max-w-xl" rows={profileRows} />
             <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-              <Button
+              <BookingButton
                 className="w-full sm:w-auto"
                 onClick={() => trackCTAClick('Reservar valoración inicial', 'sobre mi hero')}
                 rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
                 size="lg"
-                to={bookingHref}
               >
                 {bookingLabel}
-              </Button>
+              </BookingButton>
               <a
                 className="inline-flex min-h-11 items-center self-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text sm:self-auto"
                 href="#enfoque"
@@ -75,6 +75,7 @@ export function AboutPage() {
                 Conocer mi enfoque
               </a>
             </div>
+            <BookingLegalNote className="mt-3 max-w-sm text-center sm:text-left" />
           </div>
 
           <figure className="-mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
@@ -148,15 +149,14 @@ export function AboutPage() {
             plan completo, te lo recomiendo y tú decides.
           </p>
           <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
-            <Button
+            <BookingButton
               className="w-full sm:w-auto"
               onClick={() => trackCTAClick('Reservar valoración inicial', 'sobre mi final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
-              to={bookingHref}
             >
               {bookingLabel}
-            </Button>
+            </BookingButton>
             <Link
               className="inline-flex min-h-11 items-center self-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text sm:self-auto"
               to="/planes"

@@ -11,7 +11,8 @@ import { trackCTAClick } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { createCasesPageStructuredData } from '../data/structuredData'
-import { Button, Container, Section } from '../components/ui'
+import { Container, Section } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
 
 type CaseFilter = 'todos' | TestimonialCase['species']
 
@@ -114,7 +115,7 @@ export function CasesPage() {
                 })}
               </div>
 
-              <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              <div className="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-2">
                 {filteredCases.map((testimonialCase) => (
                   <CaseCard
                     key={testimonialCase.id}
@@ -144,14 +145,13 @@ export function CasesPage() {
               lo que come y qué cambiar primero. Si después necesita un plan, te
               lo recomiendo y los 59&nbsp;€ se descuentan.
             </p>
-            <Button
+            <BookingButton
               className="mt-7"
               onClick={() => trackCTAClick('Reservar valoración inicial', 'casos final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              to="/contratar?plan=valuation"
             >
               Reservar valoración · 59&nbsp;€
-            </Button>
+            </BookingButton>
           </div>
         </Container>
       </Section>

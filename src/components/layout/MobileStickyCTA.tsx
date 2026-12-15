@@ -4,7 +4,7 @@ import { useLocation } from 'react-router'
 import { WhatsAppIcon } from '../common/WhatsAppIcon'
 import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
 import { getWhatsAppHref } from '../../lib/integrations'
-import { Button } from '../ui'
+import { BookingButton } from '../common/BookingButton'
 
 const SCROLL_THRESHOLD = 420
 const STICKY_CTA_SPACE = '5.25rem'
@@ -99,17 +99,16 @@ export function MobileStickyCTA() {
       inert={!isVisible}
     >
       <div className="flex items-center gap-2.5">
-      <Button
+      <BookingButton
         className="flex-1"
         fullWidth
         onClick={() =>
           trackCTAClick('Reservar valoración inicial', 'mobile sticky cta')
         }
         size="md"
-        to="/contratar?plan=valuation"
       >
         Reservar valoración · 59&nbsp;€
-      </Button>
+      </BookingButton>
       {whatsappHref ? (
         <a
           aria-label="Escribir por WhatsApp"
