@@ -49,7 +49,7 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
   Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.
-- **Calendly**: legado. Queda código (`CalendlyEmbed`, `CalendlyPlaceholder`, variables `VITE_CALENDLY_*`).
+- **Calendly**: legado. Queda configuración (`VITE_CALENDLY_*` en `integrations.ts`, `site.ts` y eventos en `analytics.ts`).
   No lo uses en flujos nuevos; verifica antes de tocarlo o eliminarlo.
 
 Variables: ver `.env.example`. Nunca subas valores reales.
@@ -68,7 +68,7 @@ y sus estados de error. Rutas en `src/routes/AppRouter.tsx` (`/pago-completado` 
 redirigen a `/contratar?plan=valuation`; `/checkout` es alias de `/contratar`).
 
 Stack (versiones exactas en `package.json`): React 19 + Vite + TypeScript, Tailwind 4, React Router 7,
-React Hook Form + Zod, Framer Motion, GSAP. No migrar de stack ni rehacer la web desde cero.
+React Hook Form + Zod, Lucide. Animaciones con CSS (Framer Motion y GSAP se quitaron por no usarse). No migrar de stack ni rehacer la web desde cero.
 
 ## Diseño
 

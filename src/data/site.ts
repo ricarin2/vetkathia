@@ -89,10 +89,6 @@ export const siteConfig: {
       href: 'https://www.tiktok.com/@vetkathia',
       label: 'TikTok',
     },
-    {
-      href: 'https://www.facebook.com/vetkathia',
-      label: 'Facebook',
-    },
     ...(integrations.youtubeUrl.trim()
       ? [
           {
