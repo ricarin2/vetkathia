@@ -99,7 +99,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail, tipografías de la web y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y WhatsApp, solo si decides escribirnos por ahí.',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y WhatsApp, solo si decides escribirnos por ahí.',
         title: 'Destinatarios y proveedores',
       },
       {
@@ -159,7 +159,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Las tipografías de la web se cargan desde Google Fonts, que recibe tu dirección IP para enviarlas pero no instala cookies. Al reservar vas a la web de Cal.com y, si nos escribes por WhatsApp, a WhatsApp: cada uno aplica su propia política de cookies.',
+          'Las tipografías se sirven desde la propia web, sin terceros. Al reservar vas a la web de Cal.com y, si nos escribes por WhatsApp, a WhatsApp: cada uno aplica su propia política de cookies.',
         title: 'Herramientas y proveedores',
       },
       {
