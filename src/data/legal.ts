@@ -11,7 +11,6 @@ export type LegalPageContent = {
   title: string
 }
 
-const missing = (field: string) => `[COMPLETAR: ${field}]`
 const placeholderMarker = '[COMPLETAR:'
 const internalOnlySectionTitles = new Set(['Datos pendientes de confirmación'])
 
