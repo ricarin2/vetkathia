@@ -1,5 +1,5 @@
 import { aboutCredentials } from './about'
-import { plans } from './plans'
+import { pathologyIncludes, pathologyPlans, plans } from './plans'
 import { siteConfig } from './site'
 
 const fallbackSiteUrl = 'https://www.vetkathia.com'
@@ -12,6 +12,8 @@ const schemaContext = 'https://schema.org'
 const ids = {
   kathia: `${siteUrl}/#kathia`,
   serviceAcompanamiento: `${siteUrl}/#service-acompanamiento`,
+  servicePatologiaCompleja: `${siteUrl}/#service-patologia-compleja`,
+  servicePatologiaLeve: `${siteUrl}/#service-patologia-leve`,
   servicePlanPersonalizado: `${siteUrl}/#service-plan-personalizado`,
   serviceValoracion: `${siteUrl}/#service-valoracion`,
   vetkathia: `${siteUrl}/#vetkathia`,
@@ -40,9 +42,10 @@ type PageStructuredDataConfig = {
 }
 
 type PlanStructuredDataDefinition = {
-  key: 'valuation' | 'personalized' | 'accompaniment'
+  description: string
+  name: string
   offerId: string
-  planIndex: number
+  price: string
   serviceId: string
   serviceType: string
 }
@@ -56,28 +59,40 @@ const socialProfileUrls = (siteConfig.socialLinks ?? [])
   .map((link) => link.href)
   .filter((href) => href.startsWith('https://'))
 
+function toPriceValue(price: string) {
+  return price.replace(/[^\d,.]/g, '').replace(',', '.')
+}
+
+const pathologyDescription = `Plan con patología, tras la valoración: ${pathologyIncludes
+  .join(', ')
+  .toLowerCase()}. Kathia confirma en la videollamada si corresponde.`
+
 const planDefinitions: PlanStructuredDataDefinition[] = [
-  {
-    key: 'valuation',
-    offerId: `${ids.serviceValoracion}-offer`,
-    planIndex: 0,
-    serviceId: ids.serviceValoracion,
-    serviceType: 'Valoración nutricional online',
-  },
-  {
-    key: 'personalized',
-    offerId: `${ids.servicePlanPersonalizado}-offer`,
-    planIndex: 1,
-    serviceId: ids.servicePlanPersonalizado,
-    serviceType: 'Plan nutricional personalizado online',
-  },
-  {
-    key: 'accompaniment',
-    offerId: `${ids.serviceAcompanamiento}-offer`,
-    planIndex: 2,
-    serviceId: ids.serviceAcompanamiento,
-    serviceType: 'Plan nutricional online con acompañamiento',
-  },
+  ...[
+    { id: ids.serviceValoracion, serviceType: 'Valoración nutricional online' },
+    { id: ids.servicePlanPersonalizado, serviceType: 'Plan nutricional personalizado online' },
+    { id: ids.serviceAcompanamiento, serviceType: 'Plan nutricional online con acompañamiento' },
+  ].map(({ id, serviceType }, index) => ({
+    description: `${plans[index].description} ${plans[index].bestFor}`,
+    name: plans[index].name,
+    offerId: `${id}-offer`,
+    price: toPriceValue(plans[index].price),
+    serviceId: id,
+    serviceType,
+  })),
+  ...pathologyPlans.map((plan) => {
+    const id =
+      plan.key === 'pathology-mild' ? ids.servicePatologiaLeve : ids.servicePatologiaCompleja
+
+    return {
+      description: `${pathologyDescription} Ejemplos: ${plan.examples}`,
+      name: `Plan con patología: ${plan.name.toLowerCase()}`,
+      offerId: `${id}-offer`,
+      price: toPriceValue(plan.price),
+      serviceId: id,
+      serviceType: 'Plan nutricional online para animales con patología',
+    }
+  }),
 ]
 
 function absoluteUrl(path: string) {
@@ -108,16 +123,6 @@ function withContext(node: StructuredDataNode) {
   }
 }
 
-function getPlanPrice(planIndex: number) {
-  return plans[planIndex].price.replace(/[^\d,.]/g, '').replace(',', '.')
-}
-
-function getPlanDescription(planIndex: number) {
-  const plan = plans[planIndex]
-
-  return `${plan.description} ${plan.bestFor}`
-}
-
 const websiteNode = {
   '@id': ids.website,
   '@type': 'WebSite',
@@ -136,7 +141,7 @@ const vetKathiaNode = {
   '@type': 'ProfessionalService',
   areaServed,
   description:
-    'Nutrición veterinaria online para perros y gatos: valoración de 60 minutos por videollamada y, si el caso lo necesita, plan de alimentación personalizado o con acompañamiento.',
+    'Nutrición veterinaria online para perros y gatos: valoración de 60 minutos por videollamada y, si el caso lo necesita, plan de alimentación personalizado, con acompañamiento o adaptado a una patología.',
   founder: {
     '@id': ids.kathia,
   },
@@ -186,8 +191,6 @@ const kathiaPersonNode = {
 
 function createPlanNodes() {
   return planDefinitions.flatMap((definition) => {
-    const plan = plans[definition.planIndex]
-
     return [
       {
         '@id': definition.serviceId,
@@ -196,10 +199,10 @@ function createPlanNodes() {
         availableChannel: {
           '@type': 'ServiceChannel',
           availableLanguage: 'es',
-          serviceUrl: absoluteUrl(`/contratar?plan=${definition.key}`),
+          serviceUrl: absoluteUrl('/planes'),
         },
-        description: getPlanDescription(definition.planIndex),
-        name: plan.name,
+        description: definition.description,
+        name: definition.name,
         offers: {
           '@id': definition.offerId,
         },
@@ -216,13 +219,13 @@ function createPlanNodes() {
         itemOffered: {
           '@id': definition.serviceId,
         },
-        name: plan.name,
-        price: getPlanPrice(definition.planIndex),
+        name: definition.name,
+        price: definition.price,
         priceCurrency: 'EUR',
         seller: {
           '@id': ids.vetkathia,
         },
-        url: absoluteUrl(`/contratar?plan=${definition.key}`),
+        url: absoluteUrl('/planes'),
       },
     ]
   })
@@ -330,7 +333,7 @@ export function createPlansStructuredData(
       { name: 'Planes', path: '/planes' },
     ],
     description:
-      'Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado o con acompañamiento.',
+      'Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.',
     faqItems,
     name: 'Planes y precios de nutrición veterinaria online | VetKathia',
     path: '/planes',
@@ -366,6 +369,32 @@ export function createAboutPageStructuredData() {
     name: 'Kathia, veterinaria de nutrición online | VetKathia',
     path: '/sobre-mi',
     primaryEntityId: ids.kathia,
+  })
+}
+
+export function createCasesPageStructuredData() {
+  return createPageGraph({
+    breadcrumb: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Historias reales', path: '/casos' },
+    ],
+    description:
+      'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.',
+    name: 'Casos reales de alimentación de perros y gatos | VetKathia',
+    path: '/casos',
+  })
+}
+
+export function createDietTestPageStructuredData() {
+  return createPageGraph({
+    breadcrumb: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Test de alimentación', path: '/test-alimentacion' },
+    ],
+    description:
+      'Test gratuito de 1 minuto: seis preguntas para saber si la alimentación de tu perro o gato merece una revisión veterinaria.',
+    name: 'Test: ¿necesita tu perro o gato revisar su dieta? | VetKathia',
+    path: '/test-alimentacion',
   })
 }
 

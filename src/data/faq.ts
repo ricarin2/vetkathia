@@ -62,34 +62,21 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'La Valoración Nutricional sirve para revisar la alimentación actual y orientarte sobre si conviene cambiar y por dónde empezar. El Plan Personalizado añade un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. El Acompañamiento suma revisión posterior y ajustes del plan para aplicar los cambios con más apoyo.',
+          'La Valoración Nutricional (59 €) es la videollamada de 60 minutos: revisamos su alimentación y te digo qué cambiar primero. El Plan Personalizado (89 € en total) añade un menú en PDF con cantidades y guía de transición. El Plan con Acompañamiento (129 €) suma 1 mes de seguimiento por email o WhatsApp y ajustes. Si tiene una enfermedad, el plan con patología (139 € o 199 €) adapta el menú a su caso e incluye también 1 mes de seguimiento.',
         id: 'diferencia-planes',
-        title:
-          '¿Qué diferencia hay entre valoración, plan personalizado y acompañamiento?',
+        title: '¿Qué diferencia hay entre la valoración y los planes?',
       },
       {
         content:
-          'No. La valoración nutricional orienta el punto de partida, revisa la alimentación actual y ayuda a decidir por dónde empezar. No incluye un plan completo ni cantidades detalladas.',
-        id: 'valoracion-cantidades',
-        title: '¿La valoración incluye cantidades?',
-      },
-      {
-        content:
-          'Sí. El Plan Personalizado incluye un plan de alimentación individual, cantidades, guía de transición y recomendaciones prácticas para aplicar en casa.',
+          'Sí, en todos los planes: menú en PDF con cantidades exactas, guía de transición y recomendaciones prácticas para casa. La valoración sola no incluye cantidades: sirve para revisar su caso y decidir qué cambiar primero.',
         id: 'cantidades',
         title: '¿Recibiré cantidades y recomendaciones claras?',
       },
       {
         content:
-          'El Plan Personalizado incluye la pauta completa, cantidades y transición. La revisión posterior y los ajustes quedan dentro del Plan con Acompañamiento.',
+          'El Plan Personalizado incluye el menú completo, sin revisión posterior. El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento por email o WhatsApp para resolver dudas y ajustar el plan según cómo responda.',
         id: 'seguimiento-personalizado',
-        title: '¿El plan personalizado incluye seguimiento?',
-      },
-      {
-        content:
-          'Si necesitas resolver dudas durante la aplicación y revisar ajustes, el plan más adecuado es el Plan con Acompañamiento. La valoración y el plan personalizado tienen un alcance más concreto.',
-        id: 'dudas-despues-plan',
-        title: '¿Puedo resolver dudas después de recibir el plan?',
+        title: '¿Hay seguimiento después del plan?',
       },
     ],
     title: 'Planes y entregables',
@@ -100,7 +87,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Reservas la Valoración Nutricional inicial de 60 minutos y pagas con tarjeta en Cal.com. Después rellenas el cuestionario nutricional al menos 24 horas antes de la cita. Tras la valoración se decide si conviene avanzar con un plan completo.',
+          'Eliges día y hora de la Valoración Nutricional en Cal.com y la pagas allí con tarjeta. Después rellenas el cuestionario nutricional al menos 24 horas antes de la videocita, para que pueda preparar tu caso. Tras la valoración te digo si conviene un plan completo y tú decides.',
         id: 'contratacion-online',
         title: '¿Cómo funciona la contratación online?',
       },
@@ -112,21 +99,15 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         content:
-          'Después de reservar y pagar en Cal.com, completas el cuestionario nutricional al menos 24 horas antes de la videocita. Esa información ayuda a preparar la valoración con contexto.',
-        id: 'despues-de-pagar',
-        title: '¿Qué ocurre después de pagar?',
-      },
-      {
-        content:
           'Necesitarás tus datos de contacto, datos básicos del animal, alimentación actual, objetivo, rutina y cualquier información de salud relevante. Si hay diagnósticos, medicación, síntomas, analíticas o análisis recientes, puedes indicarlo para revisar el caso con más contexto.',
         id: 'cuestionario-info',
         title: '¿Qué información necesito para el cuestionario?',
       },
       {
         content:
-          'El plazo depende del caso y del plan elegido. Se confirma dentro del proceso para que sepas qué esperar antes de avanzar con la preparación del servicio.',
+          'El menú en PDF te llega por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El mes de seguimiento empieza al entregar el plan.',
         id: 'plazo',
-        title: '¿Cuánto tarda la entrega?',
+        title: '¿Cuánto tarda en llegar el plan?',
       },
       {
         content:
@@ -183,12 +164,6 @@ export const faqCategories: FaqCategory[] = [
           'El pago de la valoración se hace con tarjeta dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
         id: 'pago',
         title: '¿VetKathia guarda mis datos de pago?',
-      },
-      {
-        content:
-          'La cita online se reserva en Cal.com al pagar la valoración inicial. Después se completa el cuestionario nutricional antes de la videocita.',
-        id: 'reserva-cita',
-        title: '¿Cuándo reservo la cita?',
       },
       {
         content:

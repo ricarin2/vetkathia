@@ -3,8 +3,10 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 
 import { SEOHead } from '../components/common/SEOHead'
+import { StructuredData } from '../components/common/StructuredData'
 import { Button } from '../components/ui'
 import { valuationCreditNote } from '../data/plans'
+import { createDietTestPageStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackDietTestComplete } from '../lib/analytics'
 import { cn } from '../lib/cn'
 
@@ -65,6 +67,7 @@ export function DietTestPage() {
         description="Test gratuito de 1 minuto: seis preguntas para saber si la alimentación de tu perro o gato merece una revisión veterinaria."
         title="Test: ¿necesita tu perro o gato revisar su dieta? | VetKathia"
       />
+      <StructuredData data={createDietTestPageStructuredData()} />
 
       <section className="px-5 pb-16 pt-8 sm:px-8 sm:pt-12 lg:px-10 lg:pb-24 lg:pt-16">
         <div className="mx-auto max-w-xl">

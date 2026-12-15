@@ -41,6 +41,7 @@ import {
   trackQuestionnaireSubmitError,
   trackLead,
   trackQuestionnaireSubmitSuccess,
+  trackBookingReturn,
   trackQuestionnaireView,
 } from '../lib/analytics'
 import { submitAssessment } from '../lib/submitAssessment'
@@ -101,7 +102,6 @@ const formSteps: FormStep[] = [
       'name',
       'email',
       'phone',
-      'cityCountry',
       'species',
       'petName',
       'age',
@@ -226,6 +226,10 @@ export function RequestAssessmentPage() {
       planName: selectedPlanLabel || undefined,
     })
   }, [hasCalComReturn, selectedPlan, selectedPlanLabel])
+
+  useEffect(() => {
+    if (hasCalComReturn) trackBookingReturn(selectedPlanLabel || 'Valoración Nutricional')
+  }, [hasCalComReturn, selectedPlanLabel])
 
   // Aviso del navegador si se sale con datos sin enviar (el cuestionario tiene 4 pasos).
   useEffect(() => {
@@ -520,8 +524,7 @@ export function RequestAssessmentPage() {
                           autoComplete="address-level2"
                           disabled={isSubmitting}
                           error={errors.cityCountry?.message}
-                          label="País / ciudad"
-                          required
+                          label="País / ciudad (opcional)"
                           {...register('cityCountry')}
                         />
                       </div>

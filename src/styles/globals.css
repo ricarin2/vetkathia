@@ -242,14 +242,6 @@ img {
   .whatsapp-in {
     animation: fade-in 400ms ease-out 1s both;
   }
-
-  .float-soft {
-    animation: float-soft 4s ease-in-out infinite;
-  }
-
-  .live-dot {
-    animation: live-dot 2s ease-in-out infinite;
-  }
 }
 
 @keyframes fade-in {
@@ -261,25 +253,7 @@ img {
   }
 }
 
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
 
-@keyframes live-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
 
 /* Tarjetas del selector al cambiar de caso */
 @media (prefers-reduced-motion: no-preference) {

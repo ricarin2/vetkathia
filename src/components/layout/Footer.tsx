@@ -88,15 +88,23 @@ export function Footer() {
     <footer className="border-t border-vetkathia-border/55 bg-[linear-gradient(180deg,#FFFDFB_0%,#FFF5F0_100%)]">
       {/* ¿Necesitas ayuda? Contacto directo antes de reservar */}
       <div className="bg-vetkathia-accent/15">
-        <Container className="grid items-center gap-8 py-12 sm:py-14 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
-          <div className="text-center lg:text-left">
+        <Container className="py-12 sm:py-14">
+          <div className="text-center">
+            <img
+              alt="Kathia, veterinaria de VetKathia"
+              className="mx-auto mb-5 h-20 w-20 rounded-full object-cover object-top ring-4 ring-white"
+              height="192"
+              loading="lazy"
+              src="/images/kathia-vet-192.webp"
+              width="192"
+            />
             <h2 className="font-sans text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-vetkathia-text sm:text-4xl">
               ¿Necesitas ayuda?
             </h2>
-            <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85 lg:mx-0">
+            <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85">
               Si tienes dudas antes de reservar, escríbeme y te respondo yo.
             </p>
-            <div className="mt-6 flex flex-col items-center gap-2 lg:items-start">
+            <div className="mt-6 flex flex-col items-center gap-2">
               {whatsappHref ? (
                 <a
                   className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-7 text-lg font-semibold text-vetkathia-text shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
@@ -125,16 +133,6 @@ export function Footer() {
               ) : null}
             </div>
           </div>
-          <img
-            alt="Perros y gatos esperando tranquilos"
-            className="mx-auto w-full max-w-sm rounded-[1.75rem] lg:max-w-md"
-            height="629"
-            loading="lazy"
-            sizes="(min-width: 1024px) 28rem, 24rem"
-            src="/images/ayuda-perro-gato-800.webp"
-            srcSet="/images/ayuda-perro-gato-400.webp 400w, /images/ayuda-perro-gato-800.webp 800w"
-            width="800"
-          />
         </Container>
       </div>
 

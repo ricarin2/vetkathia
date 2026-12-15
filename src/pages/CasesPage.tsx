@@ -9,6 +9,8 @@ import {
 } from '../data/testimonials'
 import { trackCTAClick } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
+import { StructuredData } from '../components/common/StructuredData'
+import { createCasesPageStructuredData } from '../data/structuredData'
 import { Button, Container, Section } from '../components/ui'
 
 type CaseFilter = 'todos' | TestimonialCase['species']
@@ -51,6 +53,9 @@ export function CasesPage() {
               : 'Casos | VetKathia'
         }
       />
+      {hasPublicTestimonialCases ? (
+        <StructuredData data={createCasesPageStructuredData()} />
+      ) : null}
 
       <Section spacing="compact" tone="cream">
         <Container>
@@ -135,16 +140,17 @@ export function CasesPage() {
               ¿Quieres revisar su caso con calma?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted">
-              Elige un plan, completa la contratación online y después rellena
-              el cuestionario nutricional para preparar el servicio contratado.
+              Empieza por la valoración: 60 minutos por videollamada para revisar
+              lo que come y qué cambiar primero. Si después necesita un plan, te
+              lo recomiendo y los 59&nbsp;€ se descuentan.
             </p>
             <Button
               className="mt-7"
-              onClick={() => trackCTAClick('Ver planes', 'casos final')}
+              onClick={() => trackCTAClick('Reservar valoración inicial', 'casos final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              to="/#planes"
+              to="/contratar?plan=valuation"
             >
-              Ver planes
+              Reservar valoración · 59&nbsp;€
             </Button>
           </div>
         </Container>

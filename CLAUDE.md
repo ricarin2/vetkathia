@@ -101,7 +101,7 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
   las vuelve a bloquear.
 - Cookies: Cookiebot (plan gratuito, solo funciona en www.vetkathia.com) es el primer script de `index.html`, con
   bloqueo automático y Consent Mode v2 por defecto denegado. GA4 `G-L3E19SG91M` (fallback en `src/lib/googleAnalytics.ts`)
-  solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `generate_lead`
+  solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `booking_return` (vuelta desde Cal.com con `?source=calcom`; reserva probable, no prueba de pago), `generate_lead`
   (cuestionario enviado), `diet_test_complete`, `whatsapp_click`. Nada de datos personales ni clínicos en eventos.
   Si añades otra herramienta con cookies, actualiza antes `src/data/legal.ts` (cookies y privacidad).
 - Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.

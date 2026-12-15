@@ -8,7 +8,6 @@ import {
   FileText,
   GraduationCap,
   HeartPulse,
-  Mic,
   Quote,
   Video,
   type LucideIcon,
@@ -124,58 +123,28 @@ function TestLink({ location, question = false }: { location: string; question?:
 
 /* ---------- 1. Hero ---------- */
 
-/** Kathia en una videollamada y, asomando, el esquema de un plan: lo que se compra. */
-function VideoCallVisual() {
+/** Foto real de Kathia, sin maquetas: quién te va a atender. */
+function HeroPhoto() {
   return (
-    <div className="relative mx-auto w-full max-w-[26rem] pb-8 lg:max-w-none">
-      <div className="overflow-hidden rounded-[1.75rem] bg-vetkathia-text shadow-[0_30px_60px_rgb(59_39_36/0.18)]">
-        <div className="flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-white/90">
-          <span className="inline-flex items-center gap-2">
-            <span className="live-dot h-2 w-2 rounded-full bg-vetkathia-accent" aria-hidden="true" />
-            En línea
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Video className="h-4 w-4" aria-hidden="true" />
-            Videoconsulta · 60&nbsp;min
-          </span>
-        </div>
-        <img
-          alt={kathiaAlt}
-          className="aspect-[4/3] w-full object-cover object-[50%_22%] lg:aspect-[5/5]"
-          decoding="async"
-          fetchPriority="high"
-          height="1200"
-          sizes="(min-width: 1024px) 34rem, min(calc(100vw - 2.5rem), 26rem)"
-          src={kathiaPhoto}
-          srcSet={kathiaSrcSet}
-          width="900"
-        />
-        <div className="flex items-center justify-center gap-3 py-3" aria-hidden="true">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white">
-            <Mic className="h-4 w-4" />
-          </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white">
-            <Video className="h-4 w-4" />
-          </span>
-          <span className="h-9 w-14 rounded-full bg-vetkathia-primary" />
-        </div>
-      </div>
-
-      {/* Comida natural: lo que se trabaja en la consulta */}
-      <figure className="float-soft absolute -bottom-1 right-3 w-[46%] max-w-[13rem] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-card sm:right-6 lg:-right-6">
-        <img
-          alt="Bol de comida natural para perros y gatos"
-          className="aspect-[5/4] w-full object-cover"
-          decoding="async"
-          height="560"
-          loading="lazy"
-          sizes="13rem"
-          src="/images/comida-natural-bol-680.webp"
-          srcSet="/images/comida-natural-bol-360.webp 360w, /images/comida-natural-bol-440.webp 440w, /images/comida-natural-bol-680.webp 680w"
-          width="680"
-        />
-      </figure>
-    </div>
+    <figure className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+      <img
+        alt={kathiaAlt}
+        className="aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_22%] shadow-[0_30px_60px_rgb(59_39_36/0.14)] lg:aspect-[5/5]"
+        decoding="async"
+        fetchPriority="high"
+        height="1200"
+        sizes="(min-width: 1024px) 34rem, min(calc(100vw - 2.5rem), 26rem)"
+        src={kathiaPhoto}
+        srcSet={kathiaSrcSet}
+        width="900"
+      />
+      <figcaption className="absolute bottom-3 left-3 rounded-xl bg-white/95 px-3.5 py-2 text-left shadow-card sm:bottom-4 sm:left-4">
+        <span className="block text-sm font-bold text-vetkathia-text">Kathia Sovero</span>
+        <span className="block text-xs text-vetkathia-muted">
+          Veterinaria · Videoconsulta de 60&nbsp;min
+        </span>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -185,24 +154,30 @@ function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="text-center lg:text-left">
           <h1 className="mx-auto max-w-xl font-sans text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem] lg:mx-0 lg:text-[4rem]">
-            Nutrición veterinaria online para <Accent>perros&nbsp;y&nbsp;gatos</Accent>
+            Nutrición veterinaria online <span className="whitespace-nowrap">para <Accent>perros</Accent></span>{' '}
+            <Accent>y&nbsp;gatos</Accent>
           </h1>
           <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
-            Te ayudo a mejorar la alimentación de tu perro o gato con un plan
-            seguro, realista y adaptado a su especie, edad, salud, digestión y
-            rutina.
+            Te ayudo a mejorar la alimentación de tu perro o gato con criterio
+            veterinario y un plan realista, adaptado a su especie, edad, salud,
+            digestión y rutina.
           </p>
           <BookButton
             className="mt-7 w-full sm:w-auto"
             label="Reservar valoración"
             location="hero"
           />
+          <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
+            Kathia Sovero · Veterinaria colegiada n.º&nbsp;{kathiaProfile.collegiateNumber}
+            <br />
+            Valoración 60&nbsp;min por videollamada · 59&nbsp;€
+          </p>
           <div className="mt-2 lg:[&>p]:items-start">
             <TestLink location="hero" />
           </div>
         </div>
 
-        <VideoCallVisual />
+        <HeroPhoto />
       </div>
     </section>
   )
@@ -384,19 +359,18 @@ function Problem() {
 
           <ul
             aria-live="polite"
-            className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-8 lg:grid-cols-1 lg:gap-0 lg:border-t lg:border-vetkathia-border"
+            className="mt-6 border-t border-vetkathia-border text-left lg:mt-8"
             key={active}
           >
             {option.problems.map((problem, index) => (
               <li
-                className="panel-in flex gap-3 rounded-[1.25rem] bg-white p-5 shadow-card lg:items-center lg:gap-4 lg:rounded-none lg:border-b lg:border-vetkathia-border lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none"
+                className="panel-in flex items-baseline gap-3 border-b border-vetkathia-border py-4 lg:items-center lg:gap-4"
                 key={problem}
                 style={{ animationDelay: `${index * 60}ms` }}
               >
-                <Quote className="h-5 w-5 shrink-0 text-vetkathia-primary lg:hidden" aria-hidden="true" />
                 <span
                   aria-hidden="true"
-                  className="hidden h-2 w-2 shrink-0 rounded-full bg-vetkathia-primary-dark lg:block"
+                  className="relative top-[-2px] h-2 w-2 shrink-0 rounded-full bg-vetkathia-primary-dark lg:top-0"
                 />
                 <p className="font-semibold leading-6 text-vetkathia-text lg:text-lg">{problem}</p>
               </li>

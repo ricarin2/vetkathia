@@ -6,7 +6,7 @@ const requiredText = (message: string) => z.string().trim().min(1, message)
 export const assessmentSchema = z.object({
   additionalComments: z.string().trim().optional(),
   age: requiredText('Indica la edad aproximada.'),
-  cityCountry: requiredText('Indica tu país o ciudad.'),
+  cityCountry: z.string().trim().optional(),
   calendlyScheduled: z
     .union([z.boolean(), z.literal('false'), z.literal('true')])
     .optional()

@@ -51,7 +51,7 @@ export const plans: Plan[] = [
       'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
       'La videollamada de valoración de 60\u00a0min',
-      'Plan de menú hecho para su caso, en PDF (máx. 7 días)',
+      'Plan de menú hecho para su caso, en PDF, entregado en máx. 7 días',
       'Cantidades exactas',
       'Guía de transición paso a paso',
       'Recomendaciones prácticas para casa',
@@ -115,7 +115,7 @@ export const pathologyPlans: PathologyPlan[] = [
 export const pathologyIncludes = [
   'La videollamada de valoración de 60\u00a0min',
   'Revisión de sus análisis e informes',
-  'Plan de menú adaptado a su patología, en PDF (máx. 10 días)',
+  'Plan de menú adaptado a su patología, en PDF, entregado en máx. 10 días',
   '1 mes de seguimiento por email o WhatsApp',
 ]
 
@@ -126,7 +126,7 @@ export const valuationCreditNote =
 export const plansFaq = [
   {
     content:
-      'El plan personalizado y el plan con acompañamiento incluyen cantidades y un plan de alimentación claro. La valoración inicial no incluye un plan completo ni cantidades detalladas.',
+      'Sí, todos los planes incluyen menú en PDF con cantidades exactas. La valoración sola no incluye cantidades: sirve para revisar su caso y decidir qué cambiar primero.',
     id: 'cantidades',
     title: '¿El plan incluye cantidades?',
   },
@@ -138,7 +138,7 @@ export const plansFaq = [
   },
   {
     content:
-      'Sí, en el Plan con Acompañamiento: incluye una revisión posterior y ajustes del plan. El Plan Personalizado incluye el plan completo, sin revisión posterior.',
+      'Sí, 1 mes por email o WhatsApp en el Plan con Acompañamiento y en los planes con patología, con ajustes del plan según cómo responda. El Plan Personalizado incluye el menú completo, sin revisión posterior.',
     id: 'seguimiento',
     title: '¿Hay seguimiento?',
   },
