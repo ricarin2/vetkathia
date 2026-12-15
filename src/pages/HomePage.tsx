@@ -15,16 +15,14 @@ import { Link } from 'react-router'
 
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
-import { WhatsAppIcon } from '../components/common/WhatsAppIcon'
 import { PlanCards } from '../components/sections/PlanCards'
 import { TestimonialsSection } from '../components/sections/TestimonialsSection'
 import { Accordion, Button } from '../components/ui'
-import { kathiaProfile } from '../data/about'
+import { aboutTrustPillars, kathiaProfile } from '../data/about'
 import { homeFaq } from '../data/home'
 import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
 import { cn } from '../lib/cn'
-import { getWhatsAppHref, integrations } from '../lib/integrations'
 
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59 €'
@@ -78,7 +76,15 @@ function SectionHeader({
   )
 }
 
-function BookButton({ className, location }: { className?: string; location: string }) {
+function BookButton({
+  className,
+  label = bookingLabel,
+  location,
+}: {
+  className?: string
+  label?: string
+  location: string
+}) {
   return (
     <Button
       className={className}
@@ -87,7 +93,7 @@ function BookButton({ className, location }: { className?: string; location: str
       size="lg"
       to={bookingHref}
     >
-      {bookingLabel}
+      {label}
     </Button>
   )
 }
@@ -171,7 +177,11 @@ function Hero() {
             seguro, realista y adaptado a su especie, edad, salud, digestión y
             rutina.
           </p>
-          <BookButton className="mt-7 w-full sm:w-auto" location="hero" />
+          <BookButton
+            className="mt-7 w-full sm:w-auto"
+            label="Reservar valoración"
+            location="hero"
+          />
           <div className="mt-2">
             <TestLink location="hero" />
           </div>
@@ -229,7 +239,10 @@ function HowItWorks() {
         </ol>
 
         <div className="scroll-mt-24 pt-12 lg:pt-16" data-hide-mobile-sticky id="planes">
-          <PlanCards compact location="home" />
+          <h3 className="text-center text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl">
+            Qué incluye cada paso y cuánto cuesta
+          </h3>
+          <PlanCards className="mt-8" compact location="home" />
         </div>
       </div>
     </section>
@@ -334,8 +347,8 @@ function Problem() {
         </ul>
 
         <p className="reveal mx-auto mt-8 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85">
-          Es normal. Lo que come influye en <Accent>cómo se siente cada día</Accent>, y no
-          hay una dieta que sirva para todos.
+          Lo que come influye en <Accent>cómo se siente cada día</Accent>. En la
+          valoración revisamos justo esto y te digo qué cambiar primero.
         </p>
         <div className="mt-3 text-center">
           <TestLink location="home te suena" />
@@ -348,50 +361,54 @@ function Problem() {
 /* ---------- 4. Kathia ---------- */
 
 function Guide() {
-  const secondPhoto = kathiaProfile.kathiaSecondPhotoSrc
+  const pillars = aboutTrustPillars.slice(0, 3)
 
   return (
     <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="sobre-mi">
-      <div
-        className={cn(
-          'mx-auto grid max-w-6xl gap-10 lg:items-center lg:gap-16',
-          secondPhoto ? 'lg:grid-cols-[0.8fr_1.2fr]' : 'max-w-3xl',
-        )}
-      >
-        {secondPhoto ? (
+      <div className="mx-auto max-w-3xl">
+        <div className="reveal flex flex-col items-center text-center">
           <img
-            alt={kathiaProfile.kathiaSecondPhotoAlt ?? kathiaAlt}
-            className="aspect-[4/5] w-full rounded-[1.75rem] object-cover"
-            height="1200"
+            alt={kathiaAlt}
+            className="h-24 w-24 rounded-full object-cover object-[50%_20%] shadow-card"
+            height="96"
             loading="lazy"
-            src={secondPhoto}
-            width="900"
+            src={kathiaPhoto}
+            width="96"
           />
-        ) : null}
-        <div className={cn('reveal', secondPhoto ? 'text-center lg:text-left' : 'text-center')}>
-          <h2 className={h2Class}>
+          <h2 className={cn(h2Class, 'mt-5')}>
             Soy Kathia, <Accent>veterinaria</Accent>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Me dedico a la alimentación de perros y gatos. Antes de cambiar nada,
-            reviso su caso con criterio veterinario y sin radicalismos: pienso,
-            cocinada, mixta o BARF, según lo que le encaje.
-          </p>
           {kathiaProfile.collegiateNumber ? (
-            <p className="mt-5 inline-flex rounded-full border border-vetkathia-border bg-vetkathia-cream px-4 py-2 text-sm font-semibold text-vetkathia-text">
+            <p className="mt-3 text-sm font-semibold text-vetkathia-muted">
               Veterinaria colegiada · N.º {kathiaProfile.collegiateNumber}
             </p>
           ) : null}
-          <div className="mt-3">
-            <Link
-              className={linkClass}
-              onClick={() => trackCTAClick('Conocer mi enfoque', 'home sobre mi')}
-              to="/sobre-mi"
-            >
-              Conocer mi enfoque
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Me dedico a la alimentación de perros y gatos. Cada caso lo reviso yo,
+            de principio a fin: desde el cuestionario hasta el plan.
+          </p>
+        </div>
+
+        <ul className="reveal mx-auto mt-8 grid max-w-2xl gap-5 sm:grid-cols-3 sm:gap-6">
+          {pillars.map((pillar) => (
+            <li className="border-t-2 border-vetkathia-primary pt-4" key={pillar.title}>
+              <h3 className="font-bold text-vetkathia-text">{pillar.title}</h3>
+              <p className="mt-1 text-[0.9375rem] leading-6 text-vetkathia-text/85">
+                {pillar.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 text-center">
+          <Link
+            className={linkClass}
+            onClick={() => trackCTAClick('Conocer mi enfoque', 'home sobre mi')}
+            to="/sobre-mi"
+          >
+            Conocer mi enfoque
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
@@ -401,8 +418,6 @@ function Guide() {
 /* ---------- 6. Dudas y cierre ---------- */
 
 function FaqAndClosing() {
-  const whatsappHref = getWhatsAppHref()
-
   return (
     <section className={cn(sectionClass, 'bg-white')} id="faq">
       <div className="mx-auto max-w-3xl">
@@ -427,27 +442,11 @@ function FaqAndClosing() {
           <h2 className={h2Class}>
             ¿Empezamos por <Accent>su alimentación</Accent>?
           </h2>
-          <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
-          <p className="mt-6 font-semibold text-vetkathia-text">¿Dudas antes de reservar?</p>
-          <div className="mt-2 flex flex-col items-center gap-2">
-            {whatsappHref ? (
-              <a
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-vetkathia-border bg-white px-6 font-semibold text-vetkathia-text transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-card focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
-                href={whatsappHref}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <WhatsAppIcon aria-hidden="true" className="h-5 w-5 text-[#1f9d55]" />
-                Escríbeme por WhatsApp
-              </a>
-            ) : null}
-            <a className={linkClass} href={`mailto:${integrations.contactEmail}`}>
-              {whatsappHref ? 'o escríbeme un email' : `Escríbeme a ${integrations.contactEmail}`}
-            </a>
-          </div>
-          <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
-            No sustituye urgencias ni a tu veterinario habitual.
+          <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85">
+            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€. El plan, solo si
+            lo necesita.
           </p>
+          <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
         </div>
       </div>
     </section>

@@ -77,11 +77,6 @@ export function TestimonialsSection({
             />
           ))}
         </div>
-        {homeTestimonialCases.length > 1 ? (
-          <p className="mt-3 text-sm text-vetkathia-muted lg:hidden">
-            Desliza para ver las {homeTestimonialCases.length}&nbsp;historias
-          </p>
-        ) : null}
 
         {/* Escritorio: una destacada y el resto en lista */}
         <div className="mt-10 hidden gap-12 lg:grid lg:grid-cols-[1.1fr_0.9fr]">
@@ -111,11 +106,11 @@ export function TestimonialsSection({
           </ul>
         </div>
 
-        <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
-          {hasDemoTestimonialCases
-            ? 'Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.'
-            : 'Cada animal es distinto. Este servicio no sustituye urgencias ni a tu veterinario habitual.'}
-        </p>
+        {hasDemoTestimonialCases ? (
+          <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
+            Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.
+          </p>
+        ) : null}
       </div>
     </section>
   )

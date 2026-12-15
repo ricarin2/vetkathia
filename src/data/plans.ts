@@ -10,6 +10,8 @@ export type Plan = {
   forWho: string
   includes: string[]
   key: PlanKey
+  /** Lo que no entra, para que la diferencia entre opciones quede clara. */
+  notIncludes?: string[]
   name: string
   price: string
   /** Cuándo se contrata: primer paso o tras la videollamada. */
@@ -33,6 +35,7 @@ export const plans: Plan[] = [
       'Qué cambiar primero y si necesita un plan',
     ],
     key: 'valuation',
+    notIncludes: ['Plan de alimentación completo', 'Cantidades exactas', 'Revisión posterior'],
     name: 'Valoración Nutricional',
     price: '59 €',
     when: 'Primer paso',
@@ -46,12 +49,14 @@ export const plans: Plan[] = [
     forWho:
       'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
-      'Plan de alimentación individual',
+      'La valoración de 60\u00a0min',
+      'Plan de alimentación hecho para su caso',
       'Cantidades exactas',
       'Guía de transición paso a paso',
       'Recomendaciones prácticas para casa',
     ],
     key: 'personalized',
+    notIncludes: ['Revisión posterior ni ajustes del plan'],
     name: 'Plan Personalizado',
     price: '89 €',
     when: 'Después, si lo necesita',
@@ -66,8 +71,8 @@ export const plans: Plan[] = [
       'Si además conviene revisar cómo lo lleva y ajustar: seniors, digestión sensible o cambios grandes.',
     includes: [
       'Todo lo del Plan Personalizado',
-      'Revisión posterior para ver cómo lo lleva',
-      'Ajustes del plan',
+      'Una revisión posterior para ver cómo lo lleva',
+      'Ajustes del plan según cómo responda',
     ],
     key: 'accompaniment',
     name: 'Plan con Acompañamiento',

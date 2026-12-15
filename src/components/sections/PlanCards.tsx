@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Clock, X } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { plans, valuationCreditNote, type Plan } from '../../data/plans'
@@ -11,7 +11,7 @@ const bookingHref = '/contratar?plan=valuation'
 const priceClass =
   'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
 
-function Includes({ items }: { items: string[] }) {
+function Includes({ items, notItems = [] }: { items: string[]; notItems?: string[] }) {
   return (
     <>
       <h4 className="mt-6 text-sm font-bold text-vetkathia-text">¿Qué incluye?</h4>
@@ -23,6 +23,15 @@ function Includes({ items }: { items: string[] }) {
               aria-hidden="true"
             />
             {item}
+          </li>
+        ))}
+        {notItems.map((item) => (
+          <li className="flex gap-2.5 leading-6 text-vetkathia-muted" key={item}>
+            <X className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-muted" aria-hidden="true" />
+            <span>
+              <span className="sr-only">No incluye: </span>
+              {item}
+            </span>
           </li>
         ))}
       </ul>
@@ -45,7 +54,13 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       aria-labelledby={`plan-${plan.key}`}
       className="flex flex-col rounded-[1.75rem] border-2 border-vetkathia-primary-dark bg-white p-6 shadow-card sm:p-8"
     >
-      <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-vetkathia-surface px-3 py-1 text-sm font-semibold text-vetkathia-text">
+          <Clock className="h-4 w-4" aria-hidden="true" />
+          60&nbsp;min
+        </p>
+      </div>
       <div className="mt-1 flex items-start justify-between gap-4">
         <h3
           className="text-2xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text"
@@ -59,7 +74,7 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
         Precio final. Se paga al reservar.
       </p>
 
-      <Includes items={plan.includes} />
+      <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
 
       <Button
@@ -76,7 +91,7 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
   )
 }
 
-function LaterPlanCard({ compact, plan }: { compact?: boolean; plan: Plan }) {
+function LaterPlanCard({ plan }: { plan: Plan }) {
   return (
     <article
       aria-labelledby={`plan-${plan.key}`}
@@ -99,7 +114,7 @@ function LaterPlanCard({ compact, plan }: { compact?: boolean; plan: Plan }) {
         </p>
       ) : null}
 
-      {compact ? null : <Includes items={plan.includes} />}
+      <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-white" text={plan.forWho} />
 
       <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
@@ -119,7 +134,7 @@ export function PlanCards({
   location,
 }: {
   className?: string
-  /** En la home, los planes posteriores sin la lista de lo que incluyen. */
+  /** En la home, enlace a /planes bajo las tarjetas. */
   compact?: boolean
   location: string
 }) {
@@ -130,7 +145,7 @@ export function PlanCards({
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
-          <LaterPlanCard compact={compact} key={plan.key} plan={plan} />
+          <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
       <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
@@ -142,7 +157,7 @@ export function PlanCards({
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
             to="/planes"
           >
-            Ver qué incluye cada plan
+            Ver precios y dudas sobre los planes
           </Link>
         </div>
       ) : null}
