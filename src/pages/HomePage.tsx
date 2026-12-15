@@ -473,7 +473,7 @@ function Guide() {
             ) : null}
             <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
               <Briefcase className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
-              Asesora de nutrición en Naturcanin
+              Colabora como asesora de nutrición con Naturcanin
             </li>
           </ul>
           <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-base sm:leading-7">

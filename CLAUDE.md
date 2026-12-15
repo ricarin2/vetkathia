@@ -96,7 +96,7 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
 
 ## Legal y seguridad (bloqueante)
 
-- Las legales (`src/data/legal.ts`) están completas para Kathia Sovero como persona física (revisadas por
+- Las legales (`src/data/legal.ts`) están completas para Kathia Sovero Silva Santisteban como persona física (revisadas por
   Ricardo el 15/12/2026). Se dan por listas si no queda ningún `[COMPLETAR: …]`; `VITE_LEGAL_CONTENT_READY=false`
   las vuelve a bloquear. No hay banner de cookies porque no hay cookies de analítica ni publicidad: si se
   activan, hace falta banner y actualizar la política antes.
