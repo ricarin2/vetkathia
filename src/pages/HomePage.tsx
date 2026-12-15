@@ -443,66 +443,128 @@ function Problem() {
 
 function Guide() {
   const pillars = aboutTrustPillars.slice(0, 3)
+  const credentials: { icon: LucideIcon; label: string; value: string }[] = [
+    {
+      icon: GraduationCap,
+      label: 'Formación',
+      value: 'Veterinaria por la Universidad Alfonso X el Sabio',
+    },
+    ...(kathiaProfile.collegiateNumber
+      ? [
+          {
+            icon: BadgeCheck,
+            label: 'Colegiada',
+            value: `Colegio de Veterinarios de Madrid · n.º ${kathiaProfile.collegiateNumber}`,
+          },
+        ]
+      : []),
+    {
+      icon: Briefcase,
+      label: 'Colabora con',
+      value: 'Naturcanin, como asesora de nutrición',
+    },
+  ]
 
   return (
     <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="sobre-mi">
-      <div className="mx-auto max-w-3xl">
-        <div className="reveal flex flex-col items-center text-center">
-          <img
-            alt={kathiaAlt}
-            className="h-24 w-24 rounded-full object-cover object-[50%_20%] shadow-card"
-            height="96"
-            loading="lazy"
-            src={kathiaPhoto}
-            width="96"
-          />
-          <h2 className={cn(h2Class, 'mt-5')}>
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-20 lg:gap-y-8">
+        <div className="reveal text-center lg:col-start-2 lg:row-start-1 lg:self-end lg:text-left">
+          <h2 className={h2Class}>
             Soy Kathia, <Accent>veterinaria</Accent>
           </h2>
-          {/* Formación y colegiación: datos verificables, sin logos de terceros. */}
-          <ul className="mt-4 flex max-w-3xl flex-col items-center gap-1.5 text-[0.8125rem] text-vetkathia-text sm:flex-row sm:flex-wrap sm:justify-center sm:text-sm">
-            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
-              <GraduationCap className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
-              Veterinaria por la Universidad Alfonso X el Sabio
-            </li>
-            {kathiaProfile.collegiateNumber ? (
-              <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
-                <BadgeCheck className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
-                Colegio de Veterinarios de Madrid · n.º {kathiaProfile.collegiateNumber}
-              </li>
-            ) : null}
-            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
-              <Briefcase className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
-              Colabora como asesora de nutrición con Naturcanin
-            </li>
-          </ul>
-          <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-base sm:leading-7">
+          <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
             Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
             mayor o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
+
         </div>
 
-        <ul className="reveal mx-auto mt-8 grid max-w-2xl gap-5 sm:grid-cols-3 sm:gap-6">
-          {pillars.map((pillar) => (
-            <li className="border-t-2 border-vetkathia-primary pt-4" key={pillar.title}>
-              <h3 className="font-bold text-vetkathia-text">{pillar.title}</h3>
-              <p className="mt-1 text-[0.9375rem] leading-6 text-vetkathia-text/85">
-                {pillar.text}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {/* Ficha profesional: datos verificables en filas, sin logos de terceros. */}
+        <div className="reveal relative mx-auto w-full max-w-md lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-4 -bottom-5 top-12 hidden rounded-[2.5rem] bg-vetkathia-surface lg:block"
+          />
+          <article className="relative rounded-[2rem] border border-vetkathia-border/70 bg-white p-5 shadow-[0_24px_60px_rgba(59,39,36,0.08)] sm:p-7">
+            <header className="flex items-center gap-4 sm:gap-5">
+              <img
+                alt={kathiaAlt}
+                className="h-20 w-20 shrink-0 rounded-[1.5rem] object-cover object-[50%_20%] sm:h-24 sm:w-24"
+                height="96"
+                loading="lazy"
+                src={kathiaPhoto}
+                width="96"
+              />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-vetkathia-primary-dark">
+                  Ficha profesional
+                </p>
+                <p className="mt-0.5 text-xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-2xl">
+                  Kathia Sovero
+                </p>
+                <p className="text-[0.9375rem] text-vetkathia-muted">
+                  Veterinaria · Nutrición de perros y gatos
+                </p>
+              </div>
+            </header>
 
-        <div className="mt-6 text-center">
-          <Link
-            className={linkClass}
-            onClick={() => trackCTAClick('Conocer mi enfoque', 'home sobre mi')}
-            to="/sobre-mi"
-          >
-            Conocer mi enfoque
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+            <dl className="mt-6 space-y-2.5">
+              {credentials.map(({ icon: Icon, label, value }) => (
+                <div
+                  className="flex items-start gap-3 rounded-2xl bg-vetkathia-surface px-4 py-3.5"
+                  key={label}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
+                  />
+                  <div className="min-w-0">
+                    <dt className="text-[0.8125rem] font-semibold text-vetkathia-muted">
+                      {label}
+                    </dt>
+                    <dd className="font-semibold leading-6 text-vetkathia-text">{value}</dd>
+                  </div>
+                </div>
+              ))}
+              <div className="flex items-center gap-3 rounded-2xl bg-vetkathia-primary-dark px-4 py-3.5 text-white">
+                <HeartPulse aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <div>
+                  <dt className="sr-only">Cómo trabajo</dt>
+                  <dd className="font-semibold leading-6">
+                    Reviso cada caso yo misma, de principio a fin
+                  </dd>
+                </div>
+              </div>
+            </dl>
+          </article>
         </div>
+        <div className="reveal lg:col-start-2 lg:row-start-2 lg:self-start">
+          <ul className="mx-auto mt-0 grid max-w-2xl gap-5 text-left sm:grid-cols-3 sm:gap-6 lg:mx-0 lg:max-w-none lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-vetkathia-border">
+            {pillars.map((pillar) => (
+              <li
+                className="border-t-2 border-vetkathia-primary pt-4 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-6 lg:border-t-0 lg:border-vetkathia-border lg:py-4 lg:first:pt-0"
+                key={pillar.title}
+              >
+                <h3 className="font-bold text-vetkathia-text">{pillar.title}</h3>
+                <p className="mt-1 text-[0.9375rem] leading-6 text-vetkathia-text/85 lg:mt-0">
+                  {pillar.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 text-center lg:mt-8 lg:text-left">
+            <Link
+              className={linkClass}
+              onClick={() => trackCTAClick('Conocer mi enfoque', 'home sobre mi')}
+              to="/sobre-mi"
+            >
+              Conocer mi enfoque
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
       </div>
     </section>
   )
