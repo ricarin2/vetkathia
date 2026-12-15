@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 import { SEOHead } from '../components/common/SEOHead'
 import { Button } from '../components/ui'
 import { valuationCreditNote } from '../data/plans'
-import { trackCTAClick } from '../lib/analytics'
+import { trackCTAClick, trackDietTestComplete } from '../lib/analytics'
 import { cn } from '../lib/cn'
 
 /*
@@ -54,6 +54,7 @@ export function DietTestPage() {
     setAnswers(next)
     if (next.length === questions.length) {
       trackCTAClick('Test completado', 'test alimentacion')
+      trackDietTestComplete(getResult(next.filter(Boolean).length).title)
     }
   }
 

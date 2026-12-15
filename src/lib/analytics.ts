@@ -108,6 +108,29 @@ function emitAnalyticsEvent(eventName: string, payload: AnalyticsPayload = {}) {
   sendGoogleEvent(eventName, eventPayload)
 }
 
+/** Clic en «Elegir hora y pagar»: sale a Cal.com. No prueba que haya pagado. */
+export function trackBookingClick(planName: string) {
+  const planKey = planKeysByName[planName]
+  emitAnalyticsEvent('begin_checkout', {
+    currency: 'EUR',
+    planName,
+    value: planKey ? planAnalytics[planKey].price : undefined,
+  })
+}
+
+/** Cuestionario enviado: es el contacto cualificado (lead) de la web. */
+export function trackLead(payload: AnalyticsPayload = {}) {
+  emitAnalyticsEvent('generate_lead', payload)
+}
+
+export function trackDietTestComplete(result: string) {
+  emitAnalyticsEvent('diet_test_complete', { result })
+}
+
+export function trackWhatsAppClick(location: string) {
+  emitAnalyticsEvent('whatsapp_click', { location })
+}
+
 export function trackViewHome(payload: AnalyticsPayload = {}) {
   emitAnalyticsEvent('view_home', payload)
 }
