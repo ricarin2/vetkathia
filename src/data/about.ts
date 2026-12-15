@@ -10,6 +10,13 @@ export const aboutCredentials = {
 export type KathiaProfile = {
   kathiaPhotoSrc?: string
   kathiaPhotoAlt?: string
+  /**
+   * Hueco para una segunda foto real de Kathia (por ejemplo, en consulta o
+   * con un paciente). Mientras no exista, la home no muestra ninguna imagen
+   * en «Soy Kathia» para no repetir la del hero.
+   */
+  kathiaSecondPhotoSrc?: string
+  kathiaSecondPhotoAlt?: string
   collegiateNumber?: string
 }
 

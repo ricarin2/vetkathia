@@ -15,6 +15,9 @@ const CasesPage = lazy(() =>
 const CheckoutPage = lazy(() =>
   import('../pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })),
 )
+const DietTestPage = lazy(() =>
+  import('../pages/DietTestPage').then((m) => ({ default: m.DietTestPage })),
+)
 const FaqPage = lazy(() =>
   import('../pages/FaqPage').then((m) => ({ default: m.FaqPage })),
 )
@@ -68,6 +71,7 @@ export function AppRoutes() {
         <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/casos" element={<CasesPage />} />
         <Route path="/faq" element={<FaqPage />} />
+        <Route path="/test-alimentacion" element={<DietTestPage />} />
         <Route path="/aviso-legal" element={<LegalPage page="legalNotice" />} />
         <Route path="/privacidad" element={<LegalPage page="privacy" />} />
         <Route path="/cookies" element={<LegalPage page="cookies" />} />

@@ -1,70 +1,10 @@
-export const trustBenefits = [
-  {
-    description:
-      'Qué come ahora, su edad, salud, digestión, síntomas y rutina.',
-    title: 'Reviso el caso',
-  },
-  {
-    description:
-      'Mejora gradual, comida cocinada, alimentación mixta, BARF o comida natural comercial si encaja.',
-    title: 'Defino el camino',
-  },
-  {
-    description:
-      'Un plan claro, realista y fácil de seguir, sin improvisar.',
-    title: 'Lo aplicas en casa',
-  },
-]
-
-export const homePlans = [
-  {
-    bestFor: 'Quieres orientación inicial antes de cambiar la alimentación.',
-    cta: 'Reservar valoración inicial',
-    description:
-      'Videocita online de 60 minutos para revisar el punto de partida y orientarte con criterio profesional.',
-    includes: [
-      'Videocita online de 60 minutos',
-      'Cuestionario previo para preparar la cita',
-      'Revisión de lo que come ahora y cómo le sienta',
-      'Orientación sobre qué cambiar primero',
-    ],
-    label: 'Para orientarte',
-    name: 'Valoración Nutricional',
-    price: '59 €',
-  },
-  {
-    bestFor: 'Quieres un plan de alimentación completo con cantidades y transición.',
-    cta: 'Empezar por valoración inicial',
-    description: 'Para plan de alimentación completo con cantidades y transición.',
-    includes: [
-      'Plan de alimentación individual',
-      'Cantidades',
-      'Guía de transición',
-      'Recomendaciones prácticas',
-    ],
-    isRecommended: true,
-    label: 'Para aplicar',
-    name: 'Plan Personalizado',
-    price: '89 €',
-  },
-  {
-    bestFor: 'Quieres aplicar cambios con revisión posterior y ajustes.',
-    cta: 'Empezar por valoración inicial',
-    description: 'Para aplicar cambios con revisión posterior y ajustes.',
-    includes: [
-      'Plan de alimentación individual',
-      'Cantidades',
-      'Guía de transición',
-      'Revisión posterior',
-      'Ajustes del plan',
-    ],
-    label: 'Para acompañarte',
-    name: 'Plan con Acompañamiento',
-    price: '129 €',
-  },
-]
-
 export const homeFaq = [
+  {
+    content:
+      'Entonces te llevas la orientación de la valoración y no pagas nada más. El plan solo se propone si su caso lo necesita, y siempre decides tú.',
+    id: 'sin-plan',
+    title: '¿Y si después no necesita un plan?',
+  },
   {
     content:
       'No. BARF puede ser una opción en algunos casos, pero también trabajo con comida cocinada, comida natural comercial o transiciones progresivas.',
@@ -92,7 +32,7 @@ export const homeFaq = [
   },
   {
     content:
-      'Sí. VetKathia es una consulta online de nutrición natural veterinaria para perros y gatos.',
+      'Sí. VetKathia es una consulta de nutrición veterinaria online para perros y gatos, por videollamada.',
     id: 'online',
     title: '¿La consulta es online?',
   },

@@ -14,6 +14,7 @@ export const prerenderRoutes = [
   '/sobre-mi',
   '/casos',
   '/faq',
+  '/test-alimentacion',
   '/aviso-legal',
   '/privacidad',
   '/cookies',

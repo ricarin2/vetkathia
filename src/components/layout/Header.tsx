@@ -22,7 +22,7 @@ export function Header() {
               {siteConfig.name}
             </span>
             <span className="mt-1 hidden text-xs font-medium text-vetkathia-muted sm:block">
-              Nutrición natural veterinaria
+              Nutrición veterinaria online
             </span>
           </span>
         </Link>
