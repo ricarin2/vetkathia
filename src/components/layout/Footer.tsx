@@ -16,6 +16,7 @@ import {
 } from '../../data/testimonials'
 import { trackCTAClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
+import { openCookiePreferences } from '../../lib/googleAnalytics'
 import { getWhatsAppHref } from '../../lib/integrations'
 import { WhatsAppIcon } from '../common/WhatsAppIcon'
 import { Button, Container, Input } from '../ui'
@@ -186,6 +187,7 @@ export function Footer() {
                 {item.label}
               </FooterLink>
             ))}
+            <CookiePreferencesLink />
           </FooterColumn>
         </div>
       </Container>
@@ -224,6 +226,21 @@ export function Footer() {
         </Container>
       </div>
     </footer>
+  )
+}
+
+/** Reabre el aviso de Cookiebot; si no ha cargado, lleva a la política de cookies. */
+function CookiePreferencesLink() {
+  return (
+    <Link
+      className="inline-flex min-h-11 w-fit items-center rounded-xl px-2 text-sm font-semibold text-vetkathia-muted transition-[background-color,color] duration-200 hover:bg-white/80 hover:text-vetkathia-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+      onClick={(event) => {
+        if (openCookiePreferences()) event.preventDefault()
+      }}
+      to="/cookies#cambiar-tu-eleccion"
+    >
+      Preferencias de cookies
+    </Link>
   )
 }
 
