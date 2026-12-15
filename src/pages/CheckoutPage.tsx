@@ -33,7 +33,7 @@ const products: Product[] = [
 function getSteps(product: Product) {
   const steps = [
     'Eliges día y hora de la videollamada de 60 minutos en Cal.com.',
-    'Pagas allí mismo con PayPal. VetKathia no recibe tus datos de pago.',
+    'Pagas allí mismo con tarjeta. VetKathia no recibe tus datos de pago.',
     'Te llega el acceso al cuestionario para que prepare la cita.',
   ]
   if (product.deliveryDays) {

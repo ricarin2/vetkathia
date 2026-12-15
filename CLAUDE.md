@@ -5,7 +5,7 @@ Live: https://vetkathia.vercel.app/ · Repo: `ricarin2/vetkathia`, rama `main`.
 
 Lee también `README.md` (setup, variables, estructura) y `DESIGN.md` (sistema visual).
 `AGENTS.md` está desactualizado (pagos, reserva, tono y colores): no lo uses como fuente. El flujo
-actual es **Cal.com + PayPal**. Si el código contradice cualquier documento, manda el código:
+actual es **Cal.com con pago con tarjeta (Cal Pay)**. Si el código contradice cualquier documento, manda el código:
 dilo explícitamente, no lo asumas.
 
 ## Contexto de negocio
@@ -29,7 +29,7 @@ dilo explícitamente, no lo asumas.
 
 ## Flujo prioritario
 
-`/planes → /contratar → Cal.com (evento 60 min, pago PayPal) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
+`/planes → /contratar → Cal.com (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
 
 Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO/AEO, 4) analítica,
 5) escalabilidad (CRM, área privada) solo tras validar.
@@ -38,12 +38,13 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - El botón de reserva solo aparece si `calComConfigured` **y** `legalReady`. Con las legales
   incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.
 - Sin `VITE_FORMSPREE_ENDPOINT`, en producción el envío se bloquea; nunca redirigir a `/gracias` con falso éxito.
-- Volver de Cal.com no es prueba de pago. El pago se confirma en Cal.com/PayPal, no en la web.
+- Volver de Cal.com no es prueba de pago. El pago se confirma en Cal.com, no en la web.
 - No enviar datos clínicos a Cal.com, Stripe ni analítica; nada de datos personales en URLs.
 
 ## Integraciones
 
-- **Cal.com + PayPal**: activo (si hay variables). Nunca PayPal "amigos y familiares" para una venta.
+- **Cal.com + pago con tarjeta**: evento de la valoración en `https://cal.com/vetkathia/valoracion-nutricional` (fallback en `integrations.ts`).
+  Los cobros extra manuales pueden ir por PayPal; nunca PayPal "amigos y familiares" para una venta.
 - **Formspree**: cuestionario. Plan gratuito con límite de envíos mensual; comprueba límites actuales antes de afirmarlos.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.

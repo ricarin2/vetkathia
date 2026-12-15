@@ -52,9 +52,11 @@ const stripePaymentLinks: Record<IntegrationPlanKey, string> = {
 const checkoutApiUrl =
   import.meta.env.VITE_CHECKOUT_API_URL ?? '/api/create-checkout-session'
 const checkoutMode = readCheckoutMode(import.meta.env.VITE_CHECKOUT_MODE)
-const calComBookingUrl = import.meta.env.VITE_CAL_COM_BOOKING_URL ?? ''
+// Evento público de la valoración en Cal.com. VITE_CAL_COM_BOOKING_URL lo sobrescribe.
+const calComBookingUrl =
+  import.meta.env.VITE_CAL_COM_BOOKING_URL || 'https://cal.com/vetkathia/valoracion-nutricional'
 
-/** Productos que se pueden contratar en Cal.com (cada uno, su evento con PayPal). */
+/** Productos que se pueden contratar en Cal.com (cada uno, su evento de pago). */
 export type BookablePlanKey =
   | 'valuation'
   | 'personalized'

@@ -156,7 +156,7 @@ export const plansFaq = [
   },
   {
     content:
-      'Sí. Primero reservas la valoración nutricional inicial y completas el pago previo con PayPal en Cal.com. Después rellenas el cuestionario nutricional antes de la videocita.',
+      'Sí. Primero reservas la valoración nutricional inicial y pagas con tarjeta en Cal.com. Después rellenas el cuestionario nutricional antes de la videocita.',
     id: 'pago-web',
     title: '¿Se paga antes de empezar?',
   },
