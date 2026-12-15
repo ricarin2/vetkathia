@@ -70,9 +70,6 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
         </h3>
         <p className={cn(priceClass, 'text-[2.75rem]')}>{plan.price}</p>
       </div>
-      <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
-        Precio final. Se paga al reservar.
-      </p>
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
@@ -117,9 +114,6 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-white" text={plan.forWho} />
 
-      <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
-        No se reserva aquí: te lo propongo tras la videollamada y tú decides.
-      </p>
     </article>
   )
 }

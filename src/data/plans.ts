@@ -35,7 +35,7 @@ export const plans: Plan[] = [
       'Qué cambiar primero y si necesita un plan',
     ],
     key: 'valuation',
-    notIncludes: ['Plan de alimentación completo', 'Cantidades exactas', 'Revisión posterior'],
+    notIncludes: ['Plan de menú en PDF', 'Cantidades exactas', 'Revisión posterior'],
     name: 'Valoración Nutricional',
     price: '59 €',
     when: 'Primer paso',
@@ -50,7 +50,7 @@ export const plans: Plan[] = [
       'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
       'La valoración de 60\u00a0min',
-      'Plan de alimentación hecho para su caso',
+      'Plan de menú hecho para su caso, en PDF',
       'Cantidades exactas',
       'Guía de transición paso a paso',
       'Recomendaciones prácticas para casa',
