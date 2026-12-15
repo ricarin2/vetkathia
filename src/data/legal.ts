@@ -15,33 +15,37 @@ const missing = (field: string) => `[COMPLETAR: ${field}]`
 const placeholderMarker = '[COMPLETAR:'
 const internalOnlySectionTitles = new Set(['Datos pendientes de confirmación'])
 
+const contactEmail = 'vetkathia@gmail.com'
+
 const responsible = [
-  `Responsable del sitio y de los servicios: ${missing('nombre completo o razón profesional responsable')}.`,
-  `Identificación fiscal: ${missing('NIF/CIF si procede')}.`,
-  `Domicilio o dirección profesional a efectos legales: ${missing('domicilio profesional si debe publicarse')}.`,
-  `Contacto legal y de privacidad: ${missing('email de contacto legal')}.`,
+  `Titular de la web y de los servicios: Kathia Sovero, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
+  `NIF: 86284056Q.`,
+  `Dirección de contacto: ${missing('dirección postal de contacto')}.`,
+  `Email: ${contactEmail}.`,
 ].join(' ')
 
 const healthLimits =
-  'VetKathia presta servicios de orientación nutricional veterinaria online. No sustituye urgencias veterinarias, diagnóstico clínico presencial, pruebas, tratamiento ni el seguimiento del veterinario habitual en casos clínicos complejos o con síntomas activos.'
+  'VetKathia ofrece orientación nutricional veterinaria online. No atiende urgencias y no sustituye el diagnóstico, las pruebas, el tratamiento ni el seguimiento presencial de tu veterinario habitual, sobre todo si hay síntomas activos, medicación o una enfermedad compleja.'
+
+const services =
+  'Valoración Nutricional (videollamada de 60 minutos), Plan Personalizado, Plan con Acompañamiento (1 mes de seguimiento) y planes para animales con patología. El contenido y el precio de cada uno son los que aparecen en la página de planes en el momento de contratar.'
 
 export const legalPages: Record<LegalPageKey, LegalPageContent> = {
   legalNotice: {
     intro:
-      'Información legal editable de VetKathia. Completa los marcadores indicados antes de activar contratación o formularios reales en producción.',
+      'Información legal de VetKathia, conforme a la Ley 34/2002 de servicios de la sociedad de la información (LSSI).',
     sections: [
       {
         content: responsible,
         title: 'Responsable',
       },
       {
-        content:
-          'Este sitio informa y permite contratar servicios online de nutrición natural veterinaria para perros y gatos. Los servicios disponibles son valoración nutricional, plan personalizado y plan con acompañamiento.',
+        content: `Esta web informa sobre servicios online de nutrición veterinaria para perros y gatos y permite contratarlos: ${services}`,
         title: 'Actividad del sitio',
       },
       {
         content:
-          'Los contenidos de la web tienen finalidad informativa y comercial. No deben interpretarse como diagnóstico individual, tratamiento médico ni indicación para retrasar atención veterinaria urgente.',
+          'Los contenidos de la web son informativos. No son un diagnóstico ni un tratamiento para un animal concreto y no deben usarse para retrasar una atención veterinaria urgente.',
         title: 'Uso de la información',
       },
       {
@@ -50,20 +54,25 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Si tu perro o gato presenta síntomas graves, empeoramiento rápido, dolor intenso, vómitos repetidos, diarrea intensa, dificultad respiratoria, sangrado, convulsiones o decaimiento marcado, contacta con tu veterinario habitual o con un servicio de urgencias.',
+          'Si tu perro o gato tiene síntomas graves, empeora rápido, tiene dolor intenso, vómitos repetidos, diarrea intensa, dificultad para respirar, sangrado, convulsiones o está muy decaído, contacta con tu veterinario o con un servicio de urgencias.',
         title: 'No urgencias veterinarias',
       },
       {
         content:
-          'No se publican en esta versión datos no confirmados como colegio profesional, fiscalidad, NIF, domicilio fiscal o datos empresariales. Deben añadirse solo tras revisión profesional y confirmación documental.',
-        title: 'Datos pendientes de confirmación',
+          'Los textos, imágenes, logotipo y diseño de la web son de VetKathia o se usan con permiso. No pueden copiarse ni reutilizarse con fines comerciales sin autorización. Los planes y menús entregados son para uso personal del cliente con su animal.',
+        title: 'Propiedad intelectual',
+      },
+      {
+        content:
+          'La web se rige por la legislación española. Si eres consumidor, conservas los derechos que te reconozca la ley de tu país de residencia.',
+        title: 'Legislación aplicable',
       },
     ],
     title: 'Aviso legal',
   },
   privacy: {
     intro:
-      'Política de privacidad editable para formularios, contratación online y agenda. Completa los marcadores antes de tratar solicitudes reales en producción.',
+      'Cómo trata VetKathia tus datos personales, conforme al Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).',
     sections: [
       {
         content: responsible,
@@ -71,42 +80,51 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Los datos se tratan para gestionar la contratación online, preparar el servicio contratado, responder comunicaciones, recibir el cuestionario nutricional, coordinar la cita online y cumplir obligaciones administrativas o legales si aplican.',
-        title: 'Finalidad del tratamiento',
+          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
+        title: 'Qué datos tratamos',
       },
       {
         content:
-          'La base jurídica puede incluir la ejecución del servicio contratado, la aplicación de medidas precontractuales, el consentimiento de la persona usuaria y el cumplimiento de obligaciones legales. Revisa esta base con asesoramiento profesional antes de publicar.',
+          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
+        title: 'Para qué los usamos',
+      },
+      {
+        content:
+          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para conservar datos ante posibles reclamaciones, la base es el interés legítimo (art. 6.1.f).',
         title: 'Base jurídica',
       },
       {
         content:
-          'El cuestionario puede incluir información de salud del animal. Esa información se usa para preparar la valoración y no debe enviarse a PayPal ni a Cal.com. No incluyas información clínica de personas.',
+          'La información de salud del animal solo se usa para preparar su plan. No la enviamos a Cal.com, a la pasarela de pago ni a herramientas de analítica, y no se publica ningún caso sin tu consentimiento expreso.',
         title: 'Datos del animal y salud',
       },
       {
         content:
-          `Pueden intervenir proveedores tecnológicos necesarios para prestar el servicio, como PayPal para pagos dentro de Cal.com, Cal.com para agenda, proveedor de formularios o backend propio, hosting, email y analítica si se activa. Lista concreta de proveedores: ${missing('proveedores reales y enlaces a sus condiciones')}.`,
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y tipografías de la web) y WhatsApp, solo si decides escribirnos por ahí.',
         title: 'Destinatarios y proveedores',
       },
       {
         content:
-          `Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo, según su configuración y contratos. Revisar transferencias internacionales y garantías aplicables: ${missing('detalle de transferencias internacionales si aplican')}.`,
+          'Algunos de estos proveedores están en Estados Unidos. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU., cuando el proveedor está adherido, o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.',
         title: 'Transferencias internacionales',
       },
       {
         content:
-          `Los datos se conservarán durante el tiempo necesario para gestionar el servicio, posibles responsabilidades y obligaciones legales. Plazos concretos: ${missing('plazos de conservación definidos con asesoría')}.`,
+          'Si contratas un servicio, guardamos tus datos y los del caso durante 5 años desde el último servicio, el plazo para posibles reclamaciones. Si solo nos escribes o rellenas el formulario sin contratar, los borramos en un máximo de 12 meses. Puedes pedir que los borremos antes, salvo lo que debamos conservar por ley.',
         title: 'Plazo de conservación',
       },
       {
-        content:
-          `Puedes solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad cuando proceda escribiendo a ${missing('email de privacidad')}. También puedes reclamar ante la autoridad de control competente si corresponde.`,
-        title: 'Derechos',
+        content: `Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a ${contactEmail}. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país.`,
+        title: 'Tus derechos',
       },
       {
         content:
-          'Si se activa analítica, píxeles publicitarios o herramientas de medición, deben documentarse en la política de cookies y configurarse conforme a la normativa aplicable.',
+          'Debes ser mayor de 18 años para contratar. Si nos das datos de otra persona, debes contar con su permiso.',
+        title: 'Edad y datos de terceros',
+      },
+      {
+        content:
+          'La web no usa cookies de analítica ni de publicidad. Tienes el detalle en la política de cookies.',
         title: 'Cookies y analítica',
       },
     ],
@@ -114,7 +132,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
   },
   cookies: {
     intro:
-      'Política de cookies editable. Completa herramientas reales antes de activar analítica, píxeles o cookies no técnicas.',
+      'Qué cookies y almacenamiento usa la web de VetKathia.',
     sections: [
       {
         content: responsible,
@@ -122,68 +140,72 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La web puede usar cookies técnicas necesarias para su funcionamiento. Si se activan cookies de analítica, publicidad, vídeo, redes sociales o medición, deberán describirse con nombre, proveedor, finalidad y duración.',
+          'La web no instala cookies de analítica, de publicidad ni de redes sociales. Por eso no te pedimos consentimiento al entrar.',
         title: 'Cookies utilizadas',
       },
       {
         content:
-          `Herramientas previstas o activas: ${missing('Google Analytics, Meta Pixel, TikTok Pixel, Cal.com, PayPal u otras si aplican')}. No declares herramientas que no estén realmente instaladas.`,
+          'La web guarda en tu navegador (almacenamiento local, no cookies) de qué enlace o campaña llegaste, por ejemplo un anuncio o una publicación. Solo se usa en la propia web y se envía junto al cuestionario si lo rellenas, para saber por dónde nos conociste. No te identifica ni se comparte con terceros. Puedes borrarlo desde la configuración de tu navegador.',
+        title: 'Almacenamiento en el navegador',
+      },
+      {
+        content:
+          'Las tipografías de la web se cargan desde Google Fonts, que recibe tu dirección IP para enviarlas pero no instala cookies. Al reservar vas a la web de Cal.com y, si nos escribes por WhatsApp, a WhatsApp: cada uno aplica su propia política de cookies.',
         title: 'Herramientas y proveedores',
       },
       {
         content:
-          'Las cookies pueden usarse para funcionamiento técnico, seguridad, medición agregada, atribución de campañas o mejora de la experiencia, siempre según la configuración real y el consentimiento requerido.',
-        title: 'Finalidad',
-      },
-      {
-        content:
-          `Indica cómo puede la persona usuaria aceptar, rechazar o configurar cookies cuando se implemente el banner o gestor correspondiente: ${missing('mecanismo de gestión de consentimiento')}.`,
-        title: 'Gestión del consentimiento',
-      },
-      {
-        content:
-          'Si se usan proveedores con tratamiento internacional de datos, deben revisarse sus garantías y documentarse en privacidad y cookies.',
-        title: 'Transferencias internacionales',
+          'Si en el futuro activamos cookies de analítica o publicidad, actualizaremos esta política y te pediremos permiso antes de instalarlas.',
+        title: 'Cambios',
       },
     ],
     title: 'Cookies',
   },
   terms: {
     intro:
-      'Condiciones de contratación editables para servicios online de nutrición veterinaria. Completa los marcadores antes de aceptar pagos reales en producción.',
+      'Condiciones para contratar los servicios online de VetKathia. Al reservar y pagar, las aceptas.',
     sections: [
       {
         content: responsible,
         title: 'Responsable',
       },
       {
-        content:
-          'VetKathia ofrece servicios online de nutrición natural veterinaria para perros y gatos: Valoración Nutricional, Plan Personalizado y Plan con Acompañamiento. Cada plan incluye lo indicado en la página de planes vigente en el momento de contratar.',
-        title: 'Condiciones de contratación',
+        content: `VetKathia ofrece servicios online de nutrición veterinaria para perros y gatos: ${services} Todos los servicios se prestan por videollamada y por escrito; no hay consulta presencial.`,
+        title: 'Servicios',
       },
       {
         content:
-          'El flujo inicial es: reservar una valoración nutricional de 60 minutos, pagar mediante PayPal dentro de Cal.com, completar el cuestionario nutricional y asistir a la videocita. Tras la valoración puede proponerse un plan completo.',
+          'Eliges el servicio en la web, reservas día y hora en Cal.com y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces después de la valoración, solo pagas la diferencia.',
         title: 'Proceso de contratación',
       },
       {
         content:
-          'El pago de la valoración se gestiona mediante PayPal dentro de Cal.com. VetKathia no almacena datos de pago. La reserva no debe activarse en producción si estas condiciones, privacidad y cookies no están revisadas y completadas.',
-        title: 'Pago seguro',
+          'Los precios están en euros y son los que aparecen en la web al contratar. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com. VetKathia no recibe ni guarda los datos de tu tarjeta.',
+        title: 'Precio y pago',
       },
       {
         content:
-          `Puedes cancelar o cambiar la cita siguiendo las opciones disponibles en Cal.com. Política de cambios, plazos mínimos y condiciones: ${missing('política real de cancelación y cambios')}.`,
+          'Los menús en PDF se entregan por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El seguimiento de 1 mes se hace por email o WhatsApp y empieza al entregar el plan.',
+        title: 'Plazos de entrega',
+      },
+      {
+        content:
+          'Puedes cambiar o cancelar la cita desde el enlace del email de confirmación de Cal.com hasta 2 días laborables antes. Después de ese plazo no se pueden hacer cambios. Si Kathia tuviera que cancelar, te propondrá otra fecha o te devolverá el importe completo, como prefieras.',
         title: 'Política de cancelación y cambios',
       },
       {
         content:
-          `Política de reembolso: ${missing('definir si procede reembolso, supuestos, plazos y exclusiones antes de activar pagos reales')}.`,
+          'Si cancelas con al menos 2 días laborables de antelación, te devolvemos el importe completo a la misma tarjeta. Si cancelas más tarde o no te conectas a la cita, no hay reembolso. Una vez entregado el plan en PDF no se devuelve su importe, porque es un trabajo hecho a medida para tu animal.',
         title: 'Política de reembolso',
       },
       {
         content:
-          'La información de salud del animal facilitada en el cuestionario se usará para preparar el servicio contratado. Si el caso requiere atención clínica previa, pruebas o seguimiento presencial, VetKathia podrá indicarlo antes de ajustar la alimentación.',
+          'Como consumidor tienes 14 días para desistir de la contratación. Al reservar una cita dentro de ese plazo, pides expresamente que el servicio empiece antes de que termine, y aceptas que, una vez prestado del todo, pierdes el derecho de desistimiento. Si desistes antes, se aplica la política de cancelación y reembolso de arriba.',
+        title: 'Derecho de desistimiento',
+      },
+      {
+        content:
+          'La información de tu animal que nos das en el cuestionario se usa solo para preparar el servicio. Si el caso necesita antes una revisión clínica, pruebas o atención presencial, Kathia te lo dirá antes de cambiar su alimentación.',
         title: 'Cuestionario nutricional',
       },
       {
@@ -192,28 +214,27 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Este servicio no atiende urgencias. Ante síntomas graves o empeoramiento, contacta con un servicio veterinario de urgencias o con tu veterinario habitual.',
+          'Este servicio no atiende urgencias. Si tu animal tiene síntomas graves o empeora, contacta con un servicio veterinario de urgencias o con tu veterinario habitual.',
         title: 'No urgencias veterinarias',
       },
       {
-        content:
-          'En animales con patologías, medicación, síntomas activos o casos complejos, el seguimiento con el veterinario habitual puede ser imprescindible. VetKathia no sustituye ese seguimiento.',
-        title: 'No sustitución del veterinario habitual',
+        content: `Si tienes una queja, escríbenos a ${contactEmail} y te responderemos en un máximo de 10 días. Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que te reconozca la ley de tu país de residencia como consumidor.`,
+        title: 'Reclamaciones y ley aplicable',
       },
     ],
     title: 'Condiciones',
   },
 }
 
+function legalPagesIntro(page: LegalPageKey) {
+  return legalPages[page].intro
+}
+
 const publishedLegalIntros: Record<LegalPageKey, string> = {
-  cookies:
-    'Información sobre cookies y herramientas técnicas utilizadas por VetKathia.',
-  legalNotice:
-    'Información legal de VetKathia y límites de uso de la web.',
-  privacy:
-    'Información sobre el tratamiento de datos en formularios, contratación online y agenda.',
-  terms:
-    'Condiciones aplicables a la contratación online de servicios VetKathia.',
+  cookies: legalPagesIntro('cookies'),
+  legalNotice: legalPagesIntro('legalNotice'),
+  privacy: legalPagesIntro('privacy'),
+  terms: legalPagesIntro('terms'),
 }
 
 function hasPlaceholder(value: string) {
