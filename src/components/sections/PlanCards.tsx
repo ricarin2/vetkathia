@@ -144,6 +144,8 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
+      {/* Empuja el botón al final para que las tarjetas alineen en escritorio. */}
+      <div aria-hidden="true" className="flex-1" />
       <PlanButton name={plan.name} planKey={plan.key} price={plan.price} />
 
     </article>
@@ -223,7 +225,7 @@ export function PlanCards({
       <div className={className}>
         <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-start">
           <ValuationCard location={location} plan={valuation} />
-          <PlanComparison />
+          <PlanComparison showTitle={false} />
         </div>
         <div className="mt-3 text-center">
           <Link
@@ -239,7 +241,7 @@ export function PlanCards({
 
   return (
     <div className={className}>
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
+      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr]">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
           <LaterPlanCard key={plan.key} plan={plan} />

@@ -34,6 +34,30 @@ const socialIcons: Partial<Record<SiteSocialLink['label'], SocialIconComponent>>
   YouTube: YouTubeIcon,
 }
 
+const trustLogos = [
+  {
+    alt: 'Universidad Alfonso X el Sabio',
+    displayHeight: 40,
+    height: 188,
+    src: '/images/logos/uax.png',
+    width: 600,
+  },
+  {
+    alt: 'Colegio Oficial de Veterinarios de Madrid',
+    displayHeight: 44,
+    height: 75,
+    src: '/images/logos/colegio-veterinarios-madrid.png',
+    width: 268,
+  },
+  {
+    alt: 'Naturcanin',
+    displayHeight: 30,
+    height: 39,
+    src: '/images/logos/naturcanin.svg',
+    width: 203,
+  },
+]
+
 export function Footer() {
   const showCasesLink = hasPublicTestimonialCases || hasDemoTestimonialCases
   const footerNavigation = [
@@ -165,6 +189,30 @@ export function Footer() {
           </FooterColumn>
         </div>
       </Container>
+
+      {/* Formación y colaboraciones: logos facilitados y aprobados por el titular. */}
+      <div className="border-t border-vetkathia-border/45">
+        <Container className="flex flex-col items-center gap-5 py-7 lg:flex-row lg:justify-between lg:gap-10">
+          <p className="text-center text-sm font-semibold text-vetkathia-muted lg:text-left">
+            Formación, colegiación y colaboraciones
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-12">
+            {trustLogos.map((logo) => (
+              <li key={logo.src}>
+                <img
+                  alt={logo.alt}
+                  className="w-auto object-contain"
+                  style={{ height: logo.displayHeight }}
+                  height={logo.height}
+                  loading="lazy"
+                  src={logo.src}
+                  width={logo.width}
+                />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
 
       <div className="border-t border-vetkathia-border/45">
         <Container className="py-4 sm:py-5">
