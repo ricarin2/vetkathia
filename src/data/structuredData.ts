@@ -121,7 +121,7 @@ const websiteNode = {
   '@id': ids.website,
   '@type': 'WebSite',
   description:
-    'Nutrición veterinaria online para perros y gatos con Kathia, veterinaria.',
+    'Nutrición veterinaria online para perros y gatos con Kathia, veterinaria nutricionista.',
   inLanguage: 'es',
   name: 'VetKathia',
   publisher: {
@@ -151,7 +151,7 @@ const vetKathiaNode = {
 const kathiaPersonNode = {
   '@id': ids.kathia,
   '@type': 'Person',
-  jobTitle: 'Veterinaria',
+  jobTitle: 'Veterinaria nutricionista',
   name: 'Kathia',
   url: absoluteUrl('/sobre-mi'),
   worksFor: {
@@ -289,7 +289,7 @@ export function createHomeStructuredData(
   return createPageGraph({
     breadcrumb: [{ name: 'Inicio', path: '/' }],
     description:
-      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria.',
+      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria nutricionista.',
     faqItems,
     name: 'Nutrición veterinaria online para perros y gatos | VetKathia',
     path: '/',

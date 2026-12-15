@@ -14,10 +14,5 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/spa"
-    }
-  ]
+  "trailingSlash": false
 }

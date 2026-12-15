@@ -19,6 +19,8 @@ export const prerenderRoutes = [
   '/privacidad',
   '/cookies',
   '/condiciones',
+  // Ruta inventada: genera dist/404.html, que Vercel sirve con estado 404.
+  '/404',
 ]
 
 export async function render(url: string) {
@@ -30,6 +32,11 @@ export async function render(url: string) {
         </StaticRouter>
       </HelmetProvider>
     </StrictMode>,
+    // React 19.2 saca a un <div hidden> (que luego coloca con JavaScript) el
+    // contenido de los Suspense grandes. Aquí no hay streaming: con un tamaño
+    // infinito el contenido queda en su sitio, visible para rastreadores que
+    // no ejecutan JavaScript.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY },
   )
 
   return new Response(prelude).text()

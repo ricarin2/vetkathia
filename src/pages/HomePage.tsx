@@ -465,11 +465,11 @@ function Guide() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-20 lg:gap-y-8">
         <div className="reveal text-center lg:col-start-2 lg:row-start-1 lg:self-end lg:text-left">
           <h2 className={h2Class}>
-            Soy Kathia, <Accent>veterinaria</Accent>
+            Soy Kathia, <Accent>veterinaria nutricionista</Accent>
           </h2>
           <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
             Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
-            mayor o tiene la digestión delicada. Cada caso lo reviso yo.
+            senior o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
 
         </div>
@@ -612,7 +612,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description="Nutrición veterinaria online: dietas naturales personalizadas para tu perro o gato, según su edad, salud y digestión. Valoración de 60 min: 59 €."
+        description="Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: 59 €."
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData

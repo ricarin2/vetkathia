@@ -65,6 +65,7 @@ export function PlansPage() {
         data-hide-mobile-sticky
         id="planes"
       >
+        <h2 className="sr-only">Planes y precios</h2>
         <PlanCards className="mx-auto max-w-6xl" location="planes" />
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-vetkathia-muted">
           Servicio online y no urgente: no promete curas ni sustituye a tu veterinario

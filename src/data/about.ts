@@ -3,7 +3,7 @@ export const aboutCredentials = {
   focus: 'Nutrición natural para perros y gatos',
   licenseNumber: '6552476',
   publicExperience: '',
-  role: 'Veterinaria',
+  role: 'Veterinaria nutricionista',
 }
 
 
