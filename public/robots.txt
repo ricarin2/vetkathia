@@ -16,4 +16,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://vetkathia.vercel.app/sitemap.xml
+Sitemap: https://www.vetkathia.com/sitemap.xml

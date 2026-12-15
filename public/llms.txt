@@ -38,18 +38,18 @@ Si un perro o gato presenta síntomas graves, empeoramiento rápido, dolor inten
 
 ## URLs principales indexables
 
-- https://vetkathia.vercel.app/
-- https://vetkathia.vercel.app/planes
-- https://vetkathia.vercel.app/sobre-mi
-- https://vetkathia.vercel.app/casos
-- https://vetkathia.vercel.app/faq
-- https://vetkathia.vercel.app/test-alimentacion
+- https://www.vetkathia.com/
+- https://www.vetkathia.com/planes
+- https://www.vetkathia.com/sobre-mi
+- https://www.vetkathia.com/casos
+- https://www.vetkathia.com/faq
+- https://www.vetkathia.com/test-alimentacion
 
 ## URLs no pensadas para posicionamiento
 
-- https://vetkathia.vercel.app/contratar
-- https://vetkathia.vercel.app/gracias
-- https://vetkathia.vercel.app/solicitar-valoracion
+- https://www.vetkathia.com/contratar
+- https://www.vetkathia.com/gracias
+- https://www.vetkathia.com/solicitar-valoracion
 
 ## Qué puede decir correctamente una IA
 

@@ -1,6 +1,19 @@
 {
   "buildCommand": "pnpm build",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "vetkathia.vercel.app"
+        }
+      ],
+      "destination": "https://www.vetkathia.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

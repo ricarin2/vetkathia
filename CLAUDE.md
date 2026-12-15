@@ -1,7 +1,7 @@
 # CLAUDE.md — VetKathia
 
 Web de VetKathia: nutrición natural veterinaria 100 % online para perros y gatos (España).
-Live: https://vetkathia.vercel.app/ · Repo: `ricarin2/vetkathia`, rama `main`.
+Live: https://www.vetkathia.com/ (también responde en https://vetkathia.vercel.app) · Repo: `ricarin2/vetkathia`, rama `main`.
 
 Lee también `README.md` (setup, variables, estructura) y `DESIGN.md` (sistema visual).
 `AGENTS.md` está desactualizado (pagos, reserva, tono y colores): no lo uses como fuente. El flujo
@@ -13,9 +13,9 @@ dilo explícitamente, no lo asumas.
 - Especialista: Kathia, veterinaria colegiada (dato en `src/data/about.ts`). Público prioritario: perros y gatos senior.
 - **Fase de validación, sin alta de autónomo.** Objetivo: probar si vende con coste mínimo.
   No emitas facturas, no prometas IVA, no actives cobros recurrentes.
-- El dominio `vetkathia.com` **no está comprado ni conectado**. Canonical, og:url, `public/sitemap.xml`,
-  `robots.txt`, `llms.txt` y JSON-LD usan `https://vetkathia.vercel.app` (fallback en `SEOHead.tsx` y
-  `structuredData.ts`, sobrescribible con `VITE_SITE_URL`). Al conectar el dominio, cámbialos todos.
+- Dominio oficial: `https://www.vetkathia.com` (con www, conectado el 15/12/2026). Canonical, og:url, `public/sitemap.xml`,
+  `robots.txt`, `llms.txt` y JSON-LD lo usan (fallback en `SEOHead.tsx` y `structuredData.ts`, sobrescribible con
+  `VITE_SITE_URL`).
 
 ## Oferta (fuente: `src/data/plans.ts`)
 
