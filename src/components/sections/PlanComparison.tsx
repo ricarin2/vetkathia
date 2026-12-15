@@ -54,7 +54,7 @@ function CellMark({ value }: { value: Cell }) {
 export function PlanComparison({ className }: { className?: string }) {
   return (
     <div className={cn('rounded-[1.75rem] bg-white p-4 shadow-card sm:p-8', className)}>
-      <h3 className="text-center text-xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-2xl">
+      <h3 className="text-balance text-center text-xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-2xl">
         Compara qué incluye cada opción
       </h3>
       <table className="mt-5 w-full table-fixed border-collapse text-left">
