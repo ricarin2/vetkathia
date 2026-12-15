@@ -1,9 +1,12 @@
 import {
   ArrowRight,
+  BadgeCheck,
+  Briefcase,
   CalendarCheck,
   Cat,
   Dog,
   FileText,
+  GraduationCap,
   HeartPulse,
   Mic,
   Quote,
@@ -456,11 +459,23 @@ function Guide() {
           <h2 className={cn(h2Class, 'mt-5')}>
             Soy Kathia, <Accent>veterinaria</Accent>
           </h2>
-          {kathiaProfile.collegiateNumber ? (
-            <p className="mt-3 text-sm font-semibold text-vetkathia-muted">
-              Veterinaria colegiada · N.º {kathiaProfile.collegiateNumber}
-            </p>
-          ) : null}
+          {/* Formación y colegiación: datos verificables, sin logos de terceros. */}
+          <ul className="mt-4 flex max-w-3xl flex-col items-center gap-1.5 text-[0.8125rem] text-vetkathia-text sm:flex-row sm:flex-wrap sm:justify-center sm:text-sm">
+            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+              <GraduationCap className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+              Veterinaria por la Universidad Alfonso X el Sabio
+            </li>
+            {kathiaProfile.collegiateNumber ? (
+              <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+                <BadgeCheck className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+                Colegio de Veterinarios de Madrid · n.º {kathiaProfile.collegiateNumber}
+              </li>
+            ) : null}
+            <li className="block text-center sm:inline-flex sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-vetkathia-border sm:bg-vetkathia-cream sm:px-3.5 sm:py-1.5">
+              <Briefcase className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-vetkathia-primary-dark sm:mr-0" aria-hidden="true" />
+              Asesora de nutrición en Naturcanin
+            </li>
+          </ul>
           <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-base sm:leading-7">
             Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
             mayor o tiene la digestión delicada. Cada caso lo reviso yo.
