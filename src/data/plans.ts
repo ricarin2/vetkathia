@@ -51,7 +51,7 @@ export const plans: Plan[] = [
       'Si en la valoración vemos que necesita una dieta completa hecha para su caso.',
     includes: [
       'La videollamada de valoración de 60\u00a0min',
-      'Plan de menú hecho para su caso, en PDF',
+      'Plan de menú hecho para su caso, en PDF (máx. 7 días)',
       'Cantidades exactas',
       'Guía de transición paso a paso',
       'Recomendaciones prácticas para casa',
@@ -60,7 +60,7 @@ export const plans: Plan[] = [
     notIncludes: ['Revisión posterior ni ajustes del plan'],
     name: 'Plan Personalizado',
     price: '89 €',
-    when: 'Después, si lo necesita',
+    when: 'Plan completo',
   },
   {
     bestFor:
@@ -78,7 +78,7 @@ export const plans: Plan[] = [
     key: 'accompaniment',
     name: 'Plan con Acompañamiento',
     price: '129 €',
-    when: 'Después, si lo necesita',
+    when: 'Plan completo con seguimiento',
   },
 ]
 
@@ -115,7 +115,7 @@ export const pathologyPlans: PathologyPlan[] = [
 export const pathologyIncludes = [
   'La videollamada de valoración de 60\u00a0min',
   'Revisión de sus analíticas e informes',
-  'Plan de menú adaptado a su patología, en PDF',
+  'Plan de menú adaptado a su patología, en PDF (máx. 10 días)',
   '1 mes de seguimiento por email o WhatsApp',
 ]
 

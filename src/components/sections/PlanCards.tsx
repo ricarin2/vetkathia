@@ -94,6 +94,32 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
   )
 }
 
+function PlanButton({
+  className = 'mt-6',
+  name,
+  planKey,
+  price,
+}: {
+  className?: string
+  name: string
+  planKey: string
+  price: string
+}) {
+  return (
+    <Button
+      className={className}
+      fullWidth
+      onClick={() => trackPlanClick(name)}
+      rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+      size="lg"
+      to={`/contratar?plan=${planKey}`}
+      variant="outline"
+    >
+      Contratar · {price.replace(' ', '\u00a0')}
+    </Button>
+  )
+}
+
 function LaterPlanCard({ plan }: { plan: Plan }) {
   return (
     <article
@@ -118,7 +144,7 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
-      <ForWho className="bg-white" text={plan.forWho} />
+      <PlanButton name={plan.name} planKey={plan.key} price={plan.price} />
 
     </article>
   )
@@ -161,6 +187,12 @@ function PathologyBlock() {
                 Valoración incluida: si ya la hiciste, pagas{' '}
                 <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
               </p>
+              <PlanButton
+                className="mt-4"
+                name={plan.name}
+                planKey={plan.key}
+                price={plan.price}
+              />
             </li>
           ))}
         </ul>

@@ -1,21 +1,58 @@
 import { AlertTriangle, ExternalLink, Mail } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 
 import { SEOHead } from '../components/common/SEOHead'
 import { Button } from '../components/ui'
 import { trackCTAClick } from '../lib/analytics'
-import { getIntegrationStatus, integrations } from '../lib/integrations'
+import { pathologyPlans, plans } from '../data/plans'
+import {
+  getCalComPlanUrl,
+  getIntegrationStatus,
+  integrations,
+  type BookablePlanKey,
+} from '../lib/integrations'
 
-const nextSteps = [
-  'Eliges día y hora de la videollamada de 60 minutos en Cal.com.',
-  'Pagas allí mismo con PayPal. VetKathia no recibe tus datos de pago.',
-  'Te llega el acceso al cuestionario para que prepare la cita.',
+type Product = { deliveryDays?: number; key: BookablePlanKey; name: string; price: string }
+
+// Lo que se puede contratar. Precios de src/data/plans.ts.
+const products: Product[] = [
+  ...plans.map((plan) => ({
+    deliveryDays: plan.key === 'valuation' ? undefined : 7,
+    key: plan.key,
+    name: plan.name,
+    price: plan.price,
+  })),
+  ...pathologyPlans.map((plan) => ({
+    deliveryDays: 10,
+    key: plan.key,
+    name: `Plan con ${plan.name.toLowerCase()}`,
+    price: plan.price,
+  })),
 ]
 
+function getSteps(product: Product) {
+  const steps = [
+    'Eliges día y hora de la videollamada de 60 minutos en Cal.com.',
+    'Pagas allí mismo con PayPal. VetKathia no recibe tus datos de pago.',
+    'Te llega el acceso al cuestionario para que prepare la cita.',
+  ]
+  if (product.deliveryDays) {
+    steps.push(
+      `Tras la videollamada recibes el menú en PDF en un máximo de ${product.deliveryDays} días.`,
+    )
+  }
+  return steps
+}
+
 export function CheckoutPage() {
+  const [searchParams] = useSearchParams()
+  const product =
+    products.find((item) => item.key === searchParams.get('plan')) ?? products[0]
+  const isValuation = product.key === 'valuation'
   const integrationStatus = getIntegrationStatus()
-  // La reserva solo se habilita con Cal.com configurado y las legales listas.
-  const canBook = integrationStatus.calComConfigured && integrationStatus.legalReady
+  const bookingUrl = getCalComPlanUrl(product.key)
+  // La reserva solo se habilita con el evento de Cal.com del plan y las legales listas.
+  const canBook = Boolean(bookingUrl) && integrationStatus.legalReady
   const contactEmail = integrations.contactEmail
 
   return (
@@ -31,26 +68,27 @@ export function CheckoutPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
           <div>
             <h1 className="font-sans text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.25rem]">
-              Reserva tu valoración nutricional
+              {isValuation ? 'Reserva tu valoración nutricional' : 'Contrata tu plan'}
             </h1>
             <p className="mt-4 max-w-xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-              Una videocita de 60&nbsp;minutos para revisar la alimentación de tu
-              perro o gato con criterio veterinario.
+              {isValuation
+                ? 'Una videocita de 60 minutos para revisar la alimentación de tu perro o gato con criterio veterinario.'
+                : 'Incluye la videollamada de valoración de 60 minutos. Después recibes su plan.'}
             </p>
 
             {/* Ficha de reserva: precio, pasos y botón, lo primero en móvil */}
             <article className="mt-7 rounded-[1.75rem] bg-white p-6 shadow-card sm:p-8">
               <div className="flex items-end justify-between gap-4">
                 <h2 className="text-xl font-bold text-vetkathia-text sm:text-2xl">
-                  Valoración Nutricional
+                  {product.name}
                 </h2>
-                <p className="font-sans text-[2.5rem] font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text">
-                  59&nbsp;€
+                <p className="shrink-0 whitespace-nowrap font-sans text-[2.5rem] font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text">
+                  {product.price}
                 </p>
               </div>
 
               <ol className="mt-5 border-t border-vetkathia-text/80">
-                {nextSteps.map((step, index) => (
+                {getSteps(product).map((step, index) => (
                   <li
                     className="flex gap-3 border-b border-vetkathia-border py-3"
                     key={step}
@@ -85,16 +123,14 @@ export function CheckoutPage() {
                 <Button
                   className="mt-6"
                   fullWidth
-                  href={integrations.calComBookingUrl}
-                  onClick={() =>
-                    trackCTAClick('Reservar valoración inicial', 'contratar cal.com')
-                  }
+                  href={bookingUrl}
+                  onClick={() => trackCTAClick(`Contratar ${product.name}`, 'contratar cal.com')}
                   rel="noreferrer"
                   rightIcon={<ExternalLink className="h-5 w-5" aria-hidden="true" />}
                   size="lg"
                   target="_blank"
                 >
-                  Elegir hora y pagar · 59&nbsp;€
+                  Elegir hora y pagar · {product.price.replace(' ', '\u00a0')}
                 </Button>
               ) : contactEmail ? (
                 <Button
@@ -136,6 +172,7 @@ export function CheckoutPage() {
           </div>
 
           <div className="grid gap-8 lg:pt-4">
+            {isValuation ? (
             <div>
               <h2 className="text-xl font-bold text-vetkathia-text">
                 Si después necesitas un plan completo
@@ -153,6 +190,14 @@ export function CheckoutPage() {
                 Ver qué incluye cada plan
               </Link>
             </div>
+            ) : (
+              <Link
+                className="inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
+                to="/planes"
+              >
+                Ver todos los planes
+              </Link>
+            )}
 
             <p className="flex gap-3 border-l-2 border-vetkathia-primary pl-4 text-sm leading-6 text-vetkathia-text">
               <AlertTriangle

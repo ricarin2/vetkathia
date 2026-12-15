@@ -54,6 +54,31 @@ const checkoutApiUrl =
 const checkoutMode = readCheckoutMode(import.meta.env.VITE_CHECKOUT_MODE)
 const calComBookingUrl = import.meta.env.VITE_CAL_COM_BOOKING_URL ?? ''
 
+/** Productos que se pueden contratar en Cal.com (cada uno, su evento con PayPal). */
+export type BookablePlanKey =
+  | 'valuation'
+  | 'personalized'
+  | 'accompaniment'
+  | 'pathology-mild'
+  | 'pathology-complex'
+
+const calComPlanUrls: Record<BookablePlanKey, string> = {
+  accompaniment: import.meta.env.VITE_CAL_COM_URL_ACCOMPANIMENT ?? '',
+  'pathology-complex': import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_COMPLEX ?? '',
+  'pathology-mild': import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ?? '',
+  personalized: import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ?? '',
+  valuation: calComBookingUrl,
+}
+
+/**
+ * Enlace de Cal.com del plan, o cadena vacía si no está configurado. Sin enlace,
+ * /contratar no muestra el botón de pago para ese plan.
+ */
+export function getCalComPlanUrl(plan: BookablePlanKey) {
+  if (!integrations.calComEnabled) return ''
+  return calComPlanUrls[plan].trim()
+}
+
 export const integrations = {
   analyticsEnabled: import.meta.env.VITE_ANALYTICS_ENABLED === 'true',
   calendlyEnabled: readBooleanFlag(
