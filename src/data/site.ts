@@ -37,6 +37,11 @@ export const siteConfig: {
     email: string
   }
   socialLinks?: SiteSocialLink[]
+  /**
+   * Perfiles de opiniones que solo se declaran en el JSON-LD (sameAs).
+   * No se muestran en el footer ni en la home: sin reseñas reales el perfil sale vacío.
+   */
+  reviewProfileUrls?: string[]
   newsletter?: SiteNewsletter
   checkoutEnabled: boolean
   checkoutMode: CheckoutMode
@@ -98,6 +103,7 @@ export const siteConfig: {
         ]
       : []),
   ],
+  reviewProfileUrls: ['https://es.trustpilot.com/review/vetkathia.com'],
   newsletter: {
     description:
       'Contenido práctico sobre transición segura, gatos, seniors y digestión sensible.',

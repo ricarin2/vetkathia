@@ -52,12 +52,14 @@ type PlanStructuredDataDefinition = {
 
 const areaServed = 'Servicio online en español para países hispanohablantes'
 
-const socialProfileUrls = (siteConfig.socialLinks ?? [])
-  .filter((link) =>
-    ['Instagram', 'TikTok', 'Facebook', 'YouTube'].includes(link.label),
-  )
-  .map((link) => link.href)
-  .filter((href) => href.startsWith('https://'))
+const socialProfileUrls = [
+  ...(siteConfig.socialLinks ?? [])
+    .filter((link) =>
+      ['Instagram', 'TikTok', 'Facebook', 'YouTube'].includes(link.label),
+    )
+    .map((link) => link.href),
+  ...(siteConfig.reviewProfileUrls ?? []),
+].filter((href) => href.startsWith('https://'))
 
 function toPriceValue(price: string) {
   return price.replace(/[^\d,.]/g, '').replace(',', '.')

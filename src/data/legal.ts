@@ -84,12 +84,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
+          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
         title: 'Para qué los usamos',
       },
       {
         content:
-          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para conservar datos ante posibles reclamaciones, la base es el interés legítimo (art. 6.1.f).',
+          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para conservar datos ante posibles reclamaciones y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f).',
         title: 'Base jurídica',
       },
       {
@@ -99,12 +99,17 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y WhatsApp, solo si decides escribirnos por ahí.',
+          `Cuando terminamos el servicio, Kathia puede enviarte un email con copia oculta a Trustpilot (Trustpilot A/S, Dinamarca) para que te mande una invitación a dejar tu opinión. Ese email no incluye datos de tu perro o gato ni de su salud, y Trustpilot, que actúa como encargado del tratamiento, solo usa tu nombre y tu email para enviarte la invitación. Tú decides si escribes y publicas la opinión: si lo haces, Trustpilot la trata según sus propias condiciones y su política de privacidad. Puedes oponerte a recibir estas invitaciones en cualquier momento escribiendo a ${contactEmail} o con el enlace de baja del propio email de Trustpilot.`,
+        title: 'Invitaciones a dejar tu opinión',
+      },
+      {
+        content:
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí.',
         title: 'Destinatarios y proveedores',
       },
       {
         content:
-          'Algunos de estos proveedores están en Estados Unidos. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU., cuando el proveedor está adherido, o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.',
+          'Algunos de estos proveedores están en Estados Unidos. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU., cuando el proveedor está adherido, o en las cláusulas contractuales tipo aprobadas por la Comisión Europea. Trustpilot tiene su sede en la UE, pero puede tratar datos fuera del Espacio Económico Europeo con las garantías que declara en su política de privacidad (decisiones de adecuación o cláusulas contractuales tipo).',
         title: 'Transferencias internacionales',
       },
       {
