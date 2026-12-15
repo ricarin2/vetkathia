@@ -14,7 +14,8 @@ La web y el servicio se comunican en español y están pensados para personas de
 
 - Valoración Nutricional: 59 EUR. Videocita online de 60 minutos para revisar la alimentación actual, resolver dudas iniciales y orientar por dónde empezar. Es el primer paso para todos los casos.
 - Plan Personalizado: 89 EUR. Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. Se propone después de la valoración inicial.
-- Plan con Acompañamiento: 129 EUR. Incluye lo anterior más revisión posterior y ajustes del plan. Se propone después de la valoración inicial.
+- Plan con Acompañamiento: 129 EUR. Incluye lo anterior más 1 mes de seguimiento por email o WhatsApp y ajustes del plan.
+- Plan con patología: 139 EUR (patología leve) o 199 EUR (patología compleja). Incluye valoración, revisión de analíticas, menú adaptado en PDF y 1 mes de seguimiento.
 
 ## Flujo de contratación
 

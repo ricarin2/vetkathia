@@ -82,6 +82,43 @@ export const plans: Plan[] = [
   },
 ]
 
+export type PathologyPlan = {
+  examples: string
+  extra: string
+  key: 'pathology-mild' | 'pathology-complex'
+  name: string
+  price: string
+}
+
+/**
+ * Planes con patología (decisión de Ricardo, 15/12/2026). El cliente indica si
+ * tiene alguna enfermedad y Kathia lo confirma en la valoración. Incluyen
+ * valoración, revisión de analíticas, menú en PDF y 1 mes de seguimiento.
+ */
+export const pathologyPlans: PathologyPlan[] = [
+  {
+    examples: 'Digestiones crónicas, alergias o intolerancias, sobrepeso, problemas articulares…',
+    extra: '80\u00a0€',
+    key: 'pathology-mild',
+    name: 'Patología leve',
+    price: '139 €',
+  },
+  {
+    examples: 'Renal, hepática, pancreática, cardíaca, urinaria o cálculos, cáncer, autoinmunes, leishmania…',
+    extra: '140\u00a0€',
+    key: 'pathology-complex',
+    name: 'Patología compleja',
+    price: '199 €',
+  },
+]
+
+export const pathologyIncludes = [
+  'La videollamada de valoración de 60\u00a0min',
+  'Revisión de sus analíticas e informes',
+  'Plan de menú adaptado a su patología, en PDF',
+  '1 mes de seguimiento por email o WhatsApp',
+]
+
 /** Lo que se repite en todas las páginas: los 59 € cuentan para el plan. */
 export const valuationCreditNote =
   'Tu valoración cuenta: si después sigues con un plan, los 59\u00a0€ se descuentan y solo pagas la diferencia.'

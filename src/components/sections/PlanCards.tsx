@@ -1,7 +1,13 @@
 import { ArrowRight, Check, Clock, X } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { plans, valuationCreditNote, type Plan } from '../../data/plans'
+import {
+  pathologyIncludes,
+  pathologyPlans,
+  plans,
+  valuationCreditNote,
+  type Plan,
+} from '../../data/plans'
 import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui'
@@ -118,6 +124,51 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
   )
 }
 
+/** Planes para animales con patología: dos niveles, mismo contenido. */
+function PathologyBlock() {
+  return (
+    <section
+      aria-labelledby="planes-patologia"
+      className="mt-5 rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8"
+    >
+      <div className="lg:grid lg:grid-cols-[1fr_1.4fr] lg:gap-10">
+        <div>
+          <p className="text-sm font-semibold text-vetkathia-muted">Si tiene una enfermedad</p>
+          <h3
+            className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+            id="planes-patologia"
+          >
+            Plan con patología
+          </h3>
+          <p className="mt-2 leading-6 text-vetkathia-text/85">
+            Al reservar me indicas si tiene alguna enfermedad y lo confirmamos en la
+            valoración.
+          </p>
+          <Includes items={pathologyIncludes} />
+        </div>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:self-start">
+          {pathologyPlans.map((plan) => (
+            <li className="rounded-2xl bg-vetkathia-surface p-5" key={plan.key}>
+              <div className="flex items-start justify-between gap-3">
+                <h4 className="min-w-0 text-lg font-bold leading-snug text-vetkathia-text">
+                  {plan.name}
+                </h4>
+                <p className={cn(priceClass, 'text-[2rem]')}>{plan.price}</p>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-vetkathia-text/85">{plan.examples}</p>
+              <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
+                Valoración incluida: si ya la hiciste, pagas{' '}
+                <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 /**
  * Tarjetas de precio: la valoración primero y destacada; los planes después,
  * como siguiente paso opcional. Datos de src/data/plans.ts.
@@ -142,6 +193,8 @@ export function PlanCards({
           <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
+      <PathologyBlock />
+
       <p className="mx-auto mt-6 max-w-2xl text-center leading-7 text-vetkathia-text">
         {valuationCreditNote}
       </p>

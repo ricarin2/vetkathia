@@ -21,7 +21,9 @@ dilo explícitamente, no lo asumas.
 
 - Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio.
 - Plan Personalizado: 89 € total (quien ya pagó la valoración abona 30 € más).
-- Plan con Acompañamiento: 129 € total (abona 70 € más).
+- Plan con Acompañamiento: 129 € total (abona 70 € más). Incluye 1 mes de seguimiento por email o WhatsApp.
+- Plan con patología (lo indica el cliente; Kathia lo confirma): leve 139 €, compleja 199 €. Incluye valoración,
+  revisión de analíticas, menú en PDF y 1 mes de seguimiento.
 - Precios temporales. El plan posterior **nunca es automático**: Kathia lo recomienda tras la
   videocita y el cliente acepta. No hay revisión previa gratuita. Nunca prometas curas.
 
