@@ -21,9 +21,10 @@ export const plans = [
   },
   {
     bestFor:
-      'Quieres un plan de alimentación completo con cantidades, transición y recomendaciones que puedas aplicar.',
+      'Se recomienda tras la videollamada si su caso necesita un plan completo. Precio total con la valoración incluida.',
     cta: 'Empezar por valoración inicial',
-    description: 'Para plan de alimentación completo con cantidades y transición.',
+    description:
+      'Plan de alimentación completo con cantidades, guía de transición y recomendaciones prácticas, tras la valoración.',
     includes: [
       'Plan de alimentación individual',
       'Cantidades',
@@ -37,9 +38,10 @@ export const plans = [
   },
   {
     bestFor:
-      'Quieres aplicar el cambio con más seguridad y tener un marco claro para ajustes.',
+      'Se recomienda tras la videollamada si además conviene revisar cómo lo lleva. Precio total con la valoración incluida.',
     cta: 'Empezar por valoración inicial',
-    description: 'Para quien quiere aplicar el cambio con más seguridad.',
+    description:
+      'Plan personalizado completo más una revisión posterior y ajustes del plan, tras la valoración.',
     includes: [
       'Plan de alimentación individual',
       'Cantidades',

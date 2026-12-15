@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { MobileStickyCTA } from './MobileStickyCTA'
+import { WhatsAppButton } from './WhatsAppButton'
 import { scrollToHashTarget } from '../../lib/scrollToHashTarget'
 
 export function MainLayout() {
@@ -49,6 +50,7 @@ export function MainLayout() {
       </main>
       <Footer />
       <MobileStickyCTA />
+      <WhatsAppButton />
     </div>
   )
 }

@@ -12,8 +12,8 @@ export function FaqPage() {
     <>
       <SEOHead
         canonicalPath="/faq"
-        description="Respuestas sobre dieta cocinada, BARF, alimentación mixta, gatos, seniors, transición segura, pago online y límites del servicio veterinario."
-        title="FAQ sobre nutrición natural para perros y gatos | VetKathia"
+        description="Dudas frecuentes sobre nutrición veterinaria online para perros y gatos: dieta cocinada, BARF, mixta, seniors, transición, pago y límites del servicio."
+        title="Preguntas frecuentes sobre nutrición veterinaria online | VetKathia"
       />
       <StructuredData
         data={createFaqPageStructuredData(
@@ -25,13 +25,13 @@ export function FaqPage() {
       />
 
       <section className="px-5 pb-8 pt-8 sm:px-8 sm:pt-14 lg:px-10 lg:pb-12 lg:pt-16">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-3xl text-center">
           <h1 className="font-sans text-[2.35rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem]">
-            Preguntas frecuentes
+            Preguntas <em className="not-italic text-vetkathia-primary-dark">frecuentes</em>
           </h1>
-          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Sobre nutrición natural para perros y gatos, la valoración, el pago y
-            los límites del servicio.
+          <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Sobre la nutrición veterinaria online para perros y gatos, la valoración,
+            el pago y los límites del servicio.
           </p>
         </div>
       </section>
@@ -62,11 +62,11 @@ export function FaqPage() {
       </section>
 
       <section className="bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-[2.75rem]">
-            ¿Sigues con dudas sobre su caso?
+            ¿Sigues con dudas sobre <em className="not-italic text-vetkathia-primary-dark">su caso</em>?
           </h2>
-          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Lo vemos en la valoración de 60&nbsp;minutos. Reservas y pagas en Cal.com
             y después rellenas el cuestionario para que prepare la cita.
           </p>
