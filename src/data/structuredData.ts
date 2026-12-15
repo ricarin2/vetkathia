@@ -1,7 +1,7 @@
 import { plans } from './plans'
 import { siteConfig } from './site'
 
-const fallbackSiteUrl = 'https://vetkathia.vercel.app'
+const fallbackSiteUrl = 'https://www.vetkathia.com'
 const siteUrl = (
   (import.meta.env.VITE_SITE_URL as string | undefined) ?? fallbackSiteUrl
 ).replace(/\/$/, '')

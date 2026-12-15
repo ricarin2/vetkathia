@@ -18,7 +18,7 @@ const defaultOgImageAlt =
   'Kathia, veterinaria de VetKathia: nutrición veterinaria online para perros y gatos'
 const defaultOgImageHeight = 630
 const defaultOgImageWidth = 1200
-const fallbackSiteUrl = 'https://vetkathia.vercel.app'
+const fallbackSiteUrl = 'https://www.vetkathia.com'
 
 function getSiteUrl() {
   const envSiteUrl = import.meta.env.VITE_SITE_URL as string | undefined
