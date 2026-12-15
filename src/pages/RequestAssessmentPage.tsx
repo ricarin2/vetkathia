@@ -39,6 +39,7 @@ import {
   trackFormStart,
   trackQuestionnaireStepCompleted,
   trackQuestionnaireSubmitError,
+  trackLead,
   trackQuestionnaireSubmitSuccess,
   trackQuestionnaireView,
 } from '../lib/analytics'
@@ -300,6 +301,7 @@ export function RequestAssessmentPage() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await submitAssessment(values)
+      trackLead({ selectedPlan: values.selectedPlan })
       trackQuestionnaireSubmitSuccess({
         calendlyScheduled: values.calendlyScheduled,
         current_path: values.current_path,

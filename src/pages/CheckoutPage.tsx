@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 
 import { SEOHead } from '../components/common/SEOHead'
 import { Button } from '../components/ui'
-import { trackCTAClick } from '../lib/analytics'
+import { trackBookingClick, trackCTAClick } from '../lib/analytics'
 import { pathologyPlans, plans } from '../data/plans'
 import {
   getCalComPlanUrl,
@@ -124,7 +124,10 @@ export function CheckoutPage() {
                   className="mt-6"
                   fullWidth
                   href={bookingUrl}
-                  onClick={() => trackCTAClick(`Contratar ${product.name}`, 'contratar cal.com')}
+                  onClick={() => {
+                    trackCTAClick(`Contratar ${product.name}`, 'contratar cal.com')
+                    trackBookingClick(product.name)
+                  }}
                   rel="noreferrer"
                   rightIcon={<ExternalLink className="h-5 w-5" aria-hidden="true" />}
                   size="lg"

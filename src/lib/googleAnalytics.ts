@@ -18,12 +18,12 @@ declare global {
   }
 }
 
-const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID ?? '').trim()
+// ID de la propiedad GA4 «Web VetKathia». VITE_GA_MEASUREMENT_ID lo sobrescribe si hace falta.
+const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-L3E19SG91M').trim()
 const validMeasurementId = /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : ''
 
 let loaded = false
 let listening = false
-let lastPagePath = ''
 
 
 function hasStatisticsConsent() {
@@ -44,17 +44,14 @@ function loadGoogleAnalytics() {
 
   window.gtag = window.gtag ?? gtag
   window.gtag('js', new Date())
-  window.gtag('config', validMeasurementId, {
-    // Las páginas vistas se envían a mano en cada cambio de ruta.
-    send_page_view: false,
-  })
+  // Página vista inicial; los cambios de ruta los mide GA4 con la medición mejorada
+  // (eventos del historial del navegador), activada en la propiedad.
+  window.gtag('config', validMeasurementId)
 
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${validMeasurementId}`
   document.head.appendChild(script)
-
-  trackGooglePageView()
 }
 
 export function initGoogleAnalytics() {
@@ -72,20 +69,11 @@ export function isGoogleAnalyticsReady() {
 
 export function sendGoogleEvent(eventName: string, params: Record<string, unknown> = {}) {
   if (!isGoogleAnalyticsReady()) return
-  window.gtag?.('event', eventName, params)
-}
-
-export function trackGooglePageView() {
-  if (!isGoogleAnalyticsReady()) return
-  // Sin query string: las URLs de la web no llevan datos personales, pero así nos aseguramos.
-  const { origin, pathname } = window.location
-  if (pathname === lastPagePath) return
-  lastPagePath = pathname
-  window.gtag?.('event', 'page_view', {
-    page_location: `${origin}${pathname}`,
-    page_path: pathname,
-    page_title: document.title,
-  })
+  // Sin parámetros vacíos: GA4 tiene un límite de 25 por evento.
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, value]) => value !== '' && value !== undefined),
+  )
+  window.gtag?.('event', eventName, cleanParams)
 }
 
 /** Abre de nuevo el banner de Cookiebot para cambiar la elección. */

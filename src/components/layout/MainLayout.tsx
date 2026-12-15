@@ -5,7 +5,7 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 import { MobileStickyCTA } from './MobileStickyCTA'
 import { WhatsAppButton } from './WhatsAppButton'
-import { initGoogleAnalytics, trackGooglePageView } from '../../lib/googleAnalytics'
+import { initGoogleAnalytics } from '../../lib/googleAnalytics'
 import { scrollToHashTarget } from '../../lib/scrollToHashTarget'
 
 export function MainLayout() {
@@ -14,12 +14,6 @@ export function MainLayout() {
   useEffect(() => {
     initGoogleAnalytics()
   }, [])
-
-  // Página vista en cada cambio de ruta (tras dejar que el título se actualice).
-  useEffect(() => {
-    const timeout = window.setTimeout(trackGooglePageView, 150)
-    return () => window.clearTimeout(timeout)
-  }, [pathname])
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {

@@ -14,7 +14,7 @@ import {
   hasDemoTestimonialCases,
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
-import { trackCTAClick } from '../../lib/analytics'
+import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { openCookiePreferences } from '../../lib/googleAnalytics'
 import { getWhatsAppHref } from '../../lib/integrations'
@@ -101,7 +101,10 @@ export function Footer() {
                 <a
                   className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-7 text-lg font-semibold text-vetkathia-text shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
                   href={whatsappHref}
-                  onClick={() => trackCTAClick('WhatsApp', 'footer ayuda')}
+                  onClick={() => {
+                    trackCTAClick('WhatsApp', 'footer ayuda')
+                    trackWhatsAppClick('footer ayuda')
+                  }}
                   rel="noreferrer"
                   target="_blank"
                 >
