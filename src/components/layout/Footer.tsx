@@ -39,15 +39,15 @@ const trustLogos = [
   {
     alt: 'Universidad Alfonso X el Sabio',
     displayHeight: 40,
-    height: 188,
-    src: '/images/logos/uax.png',
-    width: 600,
+    height: 94,
+    src: '/images/logos/uax.webp',
+    width: 300,
   },
   {
     alt: 'Colegio Oficial de Veterinarios de Madrid',
     displayHeight: 44,
     height: 75,
-    src: '/images/logos/colegio-veterinarios-madrid.png',
+    src: '/images/logos/colegio-veterinarios-madrid.webp',
     width: 268,
   },
   {
@@ -130,7 +130,9 @@ export function Footer() {
             className="mx-auto w-full max-w-sm rounded-[1.75rem] lg:max-w-md"
             height="629"
             loading="lazy"
-            src="/images/ayuda-perro-gato.jpg"
+            sizes="(min-width: 1024px) 28rem, 24rem"
+            src="/images/ayuda-perro-gato-800.webp"
+            srcSet="/images/ayuda-perro-gato-400.webp 400w, /images/ayuda-perro-gato-800.webp 800w"
             width="800"
           />
         </Container>

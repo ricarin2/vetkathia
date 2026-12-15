@@ -30,7 +30,10 @@ import { cn } from '../lib/cn'
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59 €'
 const testHref = '/test-alimentacion'
-const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-web.jpg'
+const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
+const kathiaSrcSet =
+  '/images/kathia-vet-480.webp 480w, /images/kathia-vet-640.webp 640w, /images/kathia-vet-720.webp 720w, /images/kathia-vet-900.webp 900w'
+const kathiaAvatar = '/images/kathia-vet-192.webp'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
 // Las dudas que más frenan la reserva, en el orden en que surgen.
@@ -142,7 +145,9 @@ function VideoCallVisual() {
           decoding="async"
           fetchPriority="high"
           height="1200"
+          sizes="(min-width: 1024px) 34rem, min(calc(100vw - 2.5rem), 26rem)"
           src={kathiaPhoto}
+          srcSet={kathiaSrcSet}
           width="900"
         />
         <div className="flex items-center justify-center gap-3 py-3" aria-hidden="true">
@@ -164,7 +169,9 @@ function VideoCallVisual() {
           decoding="async"
           height="560"
           loading="lazy"
-          src="/images/comida-natural-bol.jpg"
+          sizes="13rem"
+          src="/images/comida-natural-bol-680.webp"
+          srcSet="/images/comida-natural-bol-360.webp 360w, /images/comida-natural-bol-440.webp 440w, /images/comida-natural-bol-680.webp 680w"
           width="680"
         />
       </figure>
@@ -420,7 +427,7 @@ function Problem() {
               className="h-12 w-12 rounded-full object-cover object-[50%_20%]"
               height="48"
               loading="lazy"
-              src={kathiaPhoto}
+              src={kathiaAvatar}
               width="48"
             />
             <div>
@@ -487,7 +494,7 @@ function Guide() {
                 className="h-20 w-20 shrink-0 rounded-[1.5rem] object-cover object-[50%_20%] sm:h-24 sm:w-24"
                 height="96"
                 loading="lazy"
-                src={kathiaPhoto}
+                src={kathiaAvatar}
                 width="96"
               />
               <div className="min-w-0">

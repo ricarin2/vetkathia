@@ -11,7 +11,9 @@ import { Button, Ficha } from '../components/ui'
 
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
-const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-web.jpg'
+const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
+const kathiaSrcSet =
+  '/images/kathia-vet-480.webp 480w, /images/kathia-vet-640.webp 640w, /images/kathia-vet-720.webp 720w, /images/kathia-vet-900.webp 900w'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
 const h2Class =
@@ -74,7 +76,10 @@ export function AboutPage() {
               className="aspect-[4/3] w-full object-cover object-[50%_22%] sm:aspect-[16/10] lg:aspect-[4/5] lg:object-[50%_30%]"
               decoding="async"
               height="1200"
+              loading="lazy"
+              sizes="(min-width: 1024px) 28rem, (min-width: 640px) 36rem, 100vw"
               src={kathiaPhoto}
+              srcSet={kathiaSrcSet}
               width="900"
             />
           </figure>

@@ -1,3 +1,4 @@
+import { aboutCredentials } from './about'
 import { plans } from './plans'
 import { siteConfig } from './site'
 
@@ -151,8 +152,32 @@ const vetKathiaNode = {
 const kathiaPersonNode = {
   '@id': ids.kathia,
   '@type': 'Person',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad Alfonso X el Sabio',
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Colegiación profesional',
+    name: `Veterinaria colegiada n.º ${aboutCredentials.licenseNumber}`,
+    recognizedBy: {
+      '@type': 'Organization',
+      name: 'Colegio Oficial de Veterinarios de Madrid',
+    },
+  },
+  image: absoluteUrl('/images/kathia-vet-900.webp'),
   jobTitle: 'Veterinaria nutricionista',
-  name: 'Kathia',
+  knowsAbout: [
+    'Nutrición veterinaria',
+    'Alimentación de perros y gatos',
+    'Dieta casera para perros y gatos',
+    'Alimentación de perros y gatos senior',
+  ],
+  memberOf: {
+    '@type': 'Organization',
+    name: 'Colegio Oficial de Veterinarios de Madrid',
+  },
+  name: 'Kathia Sovero',
   url: absoluteUrl('/sobre-mi'),
   worksFor: {
     '@id': ids.vetkathia,
