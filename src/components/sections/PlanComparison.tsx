@@ -1,24 +1,24 @@
 import { Check, Minus } from 'lucide-react'
-import { Fragment } from 'react'
 
 import { cn } from '../../lib/cn'
 
 /*
  * Comparador de planes: qué incluye cada opción. Precios y contenidos de
  * src/data/plans.ts; si cambian allí, revisa esta tabla.
+ * `short` es el nombre en móvil, donde cada columna mide unos 60 px.
  */
 const columns = [
-  { name: ['Valoración'], price: ['59 €'] },
-  { name: ['Plan'], price: ['89 €'] },
-  { name: ['Con', 'seguimiento'], price: ['129 €'] },
-  { name: ['Patología'], price: ['139–', '199 €'] },
+  { name: 'Valoración', price: '59 €', short: 'Valoración' },
+  { name: 'Plan', price: '89 €', short: 'Plan' },
+  { name: 'Con seguimiento', price: '129 €', short: 'Plan +\u00a01\u00a0mes' },
+  { name: 'Patología', price: '139–199 €', short: 'Patología' },
 ]
 
 type Cell = boolean | string
 
 const rows: Array<{ cells: Cell[]; label: string }> = [
   { cells: [true, true, true, true], label: 'Videollamada de 60 min' },
-  { cells: [true, true, true, true], label: 'Revisión de analíticas' },
+  { cells: [true, true, true, true], label: 'Revisión de análisis' },
   { cells: [true, true, true, true], label: 'Qué cambiar primero' },
   { cells: [false, '7 días', '7 días', '10 días'], label: 'Menú en PDF' },
   { cells: [false, true, true, true], label: 'Cantidades exactas' },
@@ -53,7 +53,7 @@ function CellMark({ value }: { value: Cell }) {
 
 export function PlanComparison({ className }: { className?: string }) {
   return (
-    <div className={cn('rounded-[1.75rem] bg-white p-4 shadow-card sm:p-8', className)}>
+    <div className={cn('rounded-[1.75rem] bg-white px-3 py-5 shadow-card sm:p-8', className)}>
       <h3 className="text-balance text-center text-xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-2xl">
         Compara qué incluye cada opción
       </h3>
@@ -61,31 +61,25 @@ export function PlanComparison({ className }: { className?: string }) {
         <caption className="sr-only">Comparativa de planes de VetKathia</caption>
         <thead>
           <tr className="border-b-2 border-vetkathia-text">
-            <th className="hidden pb-3 sm:table-cell sm:w-[32%]" scope="col">
+            <th className="w-[27%] pb-3 sm:w-[32%]" scope="col">
               <span className="sr-only">Qué incluye</span>
             </th>
             {columns.map((column, index) => (
               <th
                 className={cn(
                   'px-0.5 pb-3 text-center align-bottom',
-                  index === 0 && 'rounded-t-xl bg-vetkathia-surface pt-2',
+                  // La primera columna es algo más ancha para que «Valoración» quepa entera en móvil.
+                  index === 0 && 'w-[20%] rounded-t-xl bg-vetkathia-surface pt-2 sm:w-auto',
                 )}
-                key={column.name.join(' ')}
+                key={column.name}
                 scope="col"
               >
-                <span className="block text-[0.8125rem] font-semibold leading-tight text-vetkathia-text sm:text-sm">
-                  {column.name.map((part) => (
-                    <span className="inline-block whitespace-nowrap" key={part}>
-                      {part}&nbsp;
-                    </span>
-                  ))}
+                <span className="block text-[0.6875rem] font-semibold leading-tight text-vetkathia-text sm:text-sm">
+                  <span className="sm:hidden">{column.short}</span>
+                  <span className="hidden sm:inline">{column.name}</span>
                 </span>
-                <span className="mt-1 block text-[0.875rem] font-extrabold tabular-nums leading-tight text-vetkathia-text sm:text-base">
-                  {column.price.map((part) => (
-                    <span className="inline-block whitespace-nowrap" key={part}>
-                      {part}
-                    </span>
-                  ))}
+                <span className="mt-1 block text-[0.75rem] font-extrabold tabular-nums leading-tight text-vetkathia-text sm:text-base">
+                  {column.price}
                 </span>
               </th>
             ))}
@@ -93,33 +87,22 @@ export function PlanComparison({ className }: { className?: string }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <Fragment key={row.label}>
-              {/* Móvil: el nombre ocupa su propia fila para dar todo el ancho a las columnas. */}
-              <tr className="sm:hidden">
+            <tr className="border-b border-vetkathia-border last:border-b-0" key={row.label}>
+              <th
+                className="py-3 pr-1.5 text-[0.78125rem] font-medium leading-snug text-vetkathia-text sm:text-base"
+                scope="row"
+              >
+                {row.label}
+              </th>
+              {row.cells.map((cell, index) => (
                 <td
-                  className="pt-3 text-center text-[0.9375rem] font-semibold text-vetkathia-text"
-                  colSpan={columns.length}
+                  className={cn('py-3 text-center', index === 0 && 'bg-vetkathia-surface')}
+                  key={index}
                 >
-                  {row.label}
+                  <CellMark value={cell} />
                 </td>
-              </tr>
-              <tr className="border-b border-vetkathia-border last:border-b-0">
-                <th
-                  className="hidden py-3 pr-2 font-medium leading-snug text-vetkathia-text sm:table-cell sm:text-base"
-                  scope="row"
-                >
-                  {row.label}
-                </th>
-                {row.cells.map((cell, index) => (
-                  <td
-                    className={cn('pt-1.5 pb-3 text-center sm:py-3', index === 0 && 'bg-vetkathia-surface')}
-                    key={index}
-                  >
-                    <CellMark value={cell} />
-                  </td>
-                ))}
-              </tr>
-            </Fragment>
+              ))}
+            </tr>
           ))}
         </tbody>
       </table>

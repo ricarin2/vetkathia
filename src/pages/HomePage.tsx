@@ -98,10 +98,12 @@ function BookButton({
   )
 }
 
-function TestLink({ location }: { location: string }) {
+function TestLink({ location, question = false }: { location: string; question?: boolean }) {
   return (
     <p className="flex flex-col items-center gap-0.5 text-center">
-      <span className="text-sm text-vetkathia-muted">¿No sabes si su comida es adecuada?</span>
+      {question ? (
+        <span className="text-sm text-vetkathia-muted">¿No sabes si su comida es adecuada?</span>
+      ) : null}
       <Link
         className={linkClass}
         onClick={() => trackCTAClick('Hacer el test', location)}
@@ -354,7 +356,7 @@ function Problem() {
           valoración revisamos justo esto y te digo qué cambiar primero.
         </p>
         <div className="mt-3 text-center">
-          <TestLink location="home te suena" />
+          <TestLink location="home te suena" question />
         </div>
       </div>
     </section>
@@ -386,11 +388,9 @@ function Guide() {
               Veterinaria colegiada · N.º {kathiaProfile.collegiateNumber}
             </p>
           ) : null}
-          <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Me dedico a la nutrición de perros y gatos: dietas naturales, comida
-            casera y cambios de alimentación hechos con criterio veterinario, con
-            especial cuidado en animales senior y digestiones delicadas. Cada caso
-            lo reviso yo, del cuestionario al plan.
+          <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-base sm:leading-7">
+            Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
+            mayor o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
         </div>
 

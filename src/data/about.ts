@@ -55,16 +55,16 @@ export const visibleAboutCredentials = [
 
 export const aboutTrustPillars = [
   {
-    text: 'Antes de cambiar nada reviso su especie, edad, peso, salud, analíticas y lo que come hoy.',
+    text: 'Antes de cambiar nada, reviso su edad, peso, salud, análisis y lo que come hoy.',
     title: 'Criterio veterinario',
   },
   {
-    text: 'No hay una dieta única para todos. Natural no significa improvisado: cada cambio tiene un porqué.',
-    title: 'Equilibrio, sin extremos',
+    text: 'Sabrás qué cambiar, por qué y en qué orden. Sin dietas de moda.',
+    title: 'Te explico cada cambio',
   },
   {
-    text: 'Menú con cantidades exactas y una transición paso a paso, pensado para tu rutina.',
-    title: 'Un plan que puedes seguir',
+    text: 'Menú con cantidades exactas y cambios poco a poco, adaptado a tu rutina.',
+    title: 'Fácil de seguir en casa',
   },
   {
     text: 'No sustituye urgencias ni el seguimiento clínico habitual cuando hay patologías complejas.',
