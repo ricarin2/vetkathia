@@ -58,8 +58,17 @@ h1 {
   color: #3b2724;
 }
 
-h1 {
+h1,
+h2,
+h3 {
   text-wrap: balance;
+}
+
+/* La barra fija de reserva (móvil) no debe tapar el elemento con el foco */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 5.5rem;
+  }
 }
 
 .hero-display-font {
@@ -177,5 +186,45 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Pasos de "Cómo funciona": aparecen y el raíl se rellena con el scroll.
+   Solo CSS (scroll-driven animations); sin soporte o con movimiento reducido,
+   todo se ve estático y completo. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .step-reveal {
+      animation: step-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    .steps-rail-fill {
+      transform-origin: top;
+      animation: steps-rail-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 65%;
+    }
+  }
+}
+
+@keyframes step-reveal {
+  from {
+    opacity: 0.15;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes steps-rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
   }
 }

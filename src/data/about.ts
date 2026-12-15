@@ -69,7 +69,7 @@ export const aboutBlocks = [
   {
     items: [
       'Valoro especie, etapa de vida, salud, alimentación actual y rutina familiar.',
-      'Busco planes realistas, seguros y aplicables en el día a día.',
+      'Busco planes realistas y aplicables en el día a día.',
       'Trabajo sin radicalismos: natural no significa improvisado.',
     ],
     title: 'Mi enfoque',

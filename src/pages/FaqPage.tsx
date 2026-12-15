@@ -1,19 +1,11 @@
-import { ArrowRight, HelpCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { faqCategories, faqItems } from '../data/faq'
 import { createFaqPageStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import {
-  Accordion,
-  Badge,
-  Button,
-  Card,
-  Container,
-  Section,
-  SectionHeading,
-} from '../components/ui'
+import { Accordion, Button } from '../components/ui'
 
 export function FaqPage() {
   return (
@@ -32,78 +24,63 @@ export function FaqPage() {
         )}
       />
 
-      <Section className="pb-8 pt-10 sm:pt-14 lg:pt-18">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge tone="soft">Dudas frecuentes</Badge>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-5xl lg:text-6xl">
-              Preguntas frecuentes sobre nutrición natural veterinaria para
-              perros y gatos
-            </h1>
-            <p className="mt-6 text-lg leading-8 text-vetkathia-muted">
-              Respuestas claras antes de elegir un plan, pagar de forma segura
-              y completar el cuestionario nutricional.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <section className="px-5 pb-8 pt-8 sm:px-8 sm:pt-14 lg:px-10 lg:pb-12 lg:pt-16">
+        <div className="mx-auto max-w-4xl">
+          <h1 className="font-sans text-[2.35rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem]">
+            Preguntas frecuentes
+          </h1>
+          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Sobre nutrición natural para perros y gatos, la valoración, el pago y
+            los límites del servicio.
+          </p>
+        </div>
+      </section>
 
-      <Section className="pt-0">
-        <Container>
-          <div className="mx-auto grid max-w-4xl gap-8">
-            {faqCategories.map((category, index) => (
-              <section key={category.id}>
-                <div className="mb-4">
-                  <p className="text-sm font-semibold text-vetkathia-primary-dark">
-                    {category.title}
-                  </p>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">
-                    {category.description}
-                  </p>
-                </div>
-                <Accordion
-                  defaultOpenFirst={index === 0}
-                  items={category.items}
-                  onItemOpen={(item) => trackFAQOpen(item.title)}
-                />
-              </section>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <section className="px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10">
+        <div className="mx-auto grid max-w-4xl gap-12">
+          {faqCategories.map((category, index) => (
+            <section aria-labelledby={`faq-${category.id}`} key={category.id}>
+              <div className="mb-4 border-t border-vetkathia-text/80 pt-5">
+                <h2
+                  className="text-xl font-bold text-vetkathia-text sm:text-2xl"
+                  id={`faq-${category.id}`}
+                >
+                  {category.title}
+                </h2>
+                <p className="mt-1.5 max-w-2xl leading-7 text-vetkathia-muted">
+                  {category.description}
+                </p>
+              </div>
+              <Accordion
+                defaultOpenFirst={index === 0}
+                items={category.items}
+                onItemOpen={(item) => trackFAQOpen(item.title)}
+              />
+            </section>
+          ))}
+        </div>
+      </section>
 
-      <Section tone="surface">
-        <Container size="md">
-          <Card className="text-center" tone="highlight">
-            <HelpCircle
-              className="mx-auto h-8 w-8 text-vetkathia-primary"
-              aria-hidden="true"
-            />
-            <SectionHeading
-              align="center"
-              className="mt-5"
-              title="¿Sigues con dudas sobre su caso?"
-            >
-              <p>
-                Si buscas orientación inicial, empieza por la Valoración
-                Nutricional de 60 minutos. Reservas y pagas en Cal.com con
-                PayPal; después completas el cuestionario antes de la cita.
-              </p>
-            </SectionHeading>
-            <Button
-              className="mt-8"
-              onClick={() =>
-                trackCTAClick('Reservar valoración inicial', 'faq final')
-              }
-              rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              size="lg"
-              to="/contratar?plan=valuation"
-            >
-              Reservar valoración inicial
-            </Button>
-          </Card>
-        </Container>
-      </Section>
+      <section className="bg-vetkathia-surface px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-[2.75rem]">
+            ¿Sigues con dudas sobre su caso?
+          </h2>
+          <p className="mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
+            Lo vemos en la valoración de 60&nbsp;minutos. Reservas y pagas en Cal.com
+            y después rellenas el cuestionario para que prepare la cita.
+          </p>
+          <Button
+            className="mt-7 w-full sm:w-auto"
+            onClick={() => trackCTAClick('Reservar valoración inicial', 'faq final')}
+            rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+            size="lg"
+            to="/contratar?plan=valuation"
+          >
+            Reservar valoración · 59&nbsp;€
+          </Button>
+        </div>
+      </section>
     </>
   )
 }
