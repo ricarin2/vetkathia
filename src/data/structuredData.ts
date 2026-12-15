@@ -1,3 +1,4 @@
+import { aboutCredentials } from './about'
 import { plans } from './plans'
 import { siteConfig } from './site'
 
@@ -121,7 +122,7 @@ const websiteNode = {
   '@id': ids.website,
   '@type': 'WebSite',
   description:
-    'Nutrición veterinaria online para perros y gatos con Kathia, veterinaria.',
+    'Nutrición veterinaria online para perros y gatos con Kathia, veterinaria nutricionista.',
   inLanguage: 'es',
   name: 'VetKathia',
   publisher: {
@@ -151,8 +152,32 @@ const vetKathiaNode = {
 const kathiaPersonNode = {
   '@id': ids.kathia,
   '@type': 'Person',
-  jobTitle: 'Veterinaria',
-  name: 'Kathia',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad Alfonso X el Sabio',
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Colegiación profesional',
+    name: `Veterinaria colegiada n.º ${aboutCredentials.licenseNumber}`,
+    recognizedBy: {
+      '@type': 'Organization',
+      name: 'Colegio Oficial de Veterinarios de Madrid',
+    },
+  },
+  image: absoluteUrl('/images/kathia-vet-900.webp'),
+  jobTitle: 'Veterinaria nutricionista',
+  knowsAbout: [
+    'Nutrición veterinaria',
+    'Alimentación de perros y gatos',
+    'Dieta casera para perros y gatos',
+    'Alimentación de perros y gatos senior',
+  ],
+  memberOf: {
+    '@type': 'Organization',
+    name: 'Colegio Oficial de Veterinarios de Madrid',
+  },
+  name: 'Kathia Sovero',
   url: absoluteUrl('/sobre-mi'),
   worksFor: {
     '@id': ids.vetkathia,
@@ -289,7 +314,7 @@ export function createHomeStructuredData(
   return createPageGraph({
     breadcrumb: [{ name: 'Inicio', path: '/' }],
     description:
-      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria.',
+      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria nutricionista.',
     faqItems,
     name: 'Nutrición veterinaria online para perros y gatos | VetKathia',
     path: '/',

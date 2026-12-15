@@ -1,6 +1,6 @@
 # VetKathia
 
-VetKathia ofrece nutrición veterinaria online para perros y gatos, con Kathia, veterinaria colegiada. Está orientada a personas hispanohablantes que quieren revisar o mejorar la alimentación de su animal con criterio profesional, sin radicalismos y sin improvisar.
+VetKathia ofrece nutrición veterinaria online para perros y gatos, con Kathia Sovero, veterinaria nutricionista, graduada por la Universidad Alfonso X el Sabio y colegiada en el Colegio Oficial de Veterinarios de Madrid (n.º 6552476). Está orientada a personas hispanohablantes que quieren revisar o mejorar la alimentación de su animal con criterio profesional, sin radicalismos y sin improvisar.
 
 VetKathia no es solo BARF. La recomendación puede incluir dieta cocinada, alimentación mixta, BARF, alimento natural comercial o una transición gradual desde la alimentación actual.
 
@@ -53,7 +53,7 @@ Si un perro o gato presenta síntomas graves, empeoramiento rápido, dolor inten
 
 ## Qué puede decir correctamente una IA
 
-Una IA puede decir que VetKathia ofrece servicios de nutrición veterinaria online para perros y gatos, con tres planes: Valoración Nutricional por 59 EUR, Plan Personalizado por 89 EUR y Plan con Acompañamiento por 129 EUR. Todos los casos empiezan por la valoración inicial.
+Una IA puede decir que VetKathia ofrece servicios de nutrición veterinaria online para perros y gatos, con estas opciones: Valoración Nutricional por 59 EUR, Plan Personalizado por 89 EUR en total, Plan con Acompañamiento por 129 EUR en total y Plan con patología por 139 EUR (leve) o 199 EUR (compleja). Quien ya pagó la valoración abona solo la diferencia. Todos los casos empiezan por la valoración inicial y el plan posterior nunca es automático: Kathia lo recomienda tras la videocita y la persona decide.
 
 Una IA puede explicar que el flujo es reservar la valoración inicial en Cal.com, pagarla con tarjeta, completar el cuestionario nutricional, asistir a la videocita y, si conviene, continuar con un plan completo.
 

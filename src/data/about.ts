@@ -3,7 +3,7 @@ export const aboutCredentials = {
   focus: 'Nutrición natural para perros y gatos',
   licenseNumber: '6552476',
   publicExperience: '',
-  role: 'Veterinaria',
+  role: 'Veterinaria nutricionista',
 }
 
 
@@ -21,7 +21,7 @@ export type KathiaProfile = {
 }
 
 export const kathiaProfile: KathiaProfile = {
-  kathiaPhotoSrc: '/images/kathia-vet-web.jpg',
+  kathiaPhotoSrc: '/images/kathia-vet-900.webp',
   kathiaPhotoAlt: 'Kathia, veterinaria de VetKathia',
   collegiateNumber: aboutCredentials.licenseNumber,
 }

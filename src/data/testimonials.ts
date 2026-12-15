@@ -35,7 +35,7 @@ export const testimonialCases: TestimonialCase[] = [
     observedChange:
       'Su familia indicó más actividad, mejores heces y mayor bienestar percibido.',
     photoAlt: 'Tirma, perra pastor alemán compartida por su familia',
-    photoSrc: '/images/cases/tirma.png',
+    photoSrc: '/images/cases/tirma.webp',
     petName: 'Tirma',
     quoteMode: 'literal',
     shortQuote:
@@ -59,7 +59,7 @@ export const testimonialCases: TestimonialCase[] = [
     observedChange:
       'Su familia notó una mejora clara de las diarreas tras empezar la dieta cocinada.',
     photoAlt: 'Thunder, perro compartido por su familia',
-    photoSrc: '/images/cases/thunder.png',
+    photoSrc: '/images/cases/thunder.webp',
     petName: 'Thunder',
     quoteMode: 'summary',
     shortQuote:
@@ -82,7 +82,7 @@ export const testimonialCases: TestimonialCase[] = [
     observedChange:
       'Su familia expresó satisfacción con la orientación nutricional recibida.',
     photoAlt: 'Kenzo, perro compartido por su familia',
-    photoSrc: '/images/cases/kenzo.png',
+    photoSrc: '/images/cases/kenzo.webp',
     petName: 'Kenzo',
     quoteMode: 'summary',
     shortQuote:
@@ -105,7 +105,7 @@ export const testimonialCases: TestimonialCase[] = [
     observedChange:
       'Su familia indicó mejoría de las heces y mejor aspecto general durante la aplicación.',
     photoAlt: 'Roma, perrita compartida por su familia',
-    photoSrc: '/images/cases/roma.png',
+    photoSrc: '/images/cases/roma.webp',
     petName: 'Roma',
     quoteMode: 'literal',
     shortQuote:

@@ -11,7 +11,9 @@ import { Button, Ficha } from '../components/ui'
 
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
-const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-web.jpg'
+const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
+const kathiaSrcSet =
+  '/images/kathia-vet-480.webp 480w, /images/kathia-vet-640.webp 640w, /images/kathia-vet-720.webp 720w, /images/kathia-vet-900.webp 900w'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
 const h2Class =
@@ -19,7 +21,7 @@ const h2Class =
 
 export function AboutPage() {
   const profileRows = [
-    { label: 'Profesión', value: 'Veterinaria' },
+    { label: 'Profesión', value: 'Veterinaria nutricionista' },
     ...(kathiaProfile.collegiateNumber
       ? [{ label: 'Colegiada', value: `nº\u00a0${kathiaProfile.collegiateNumber}` }]
       : []),
@@ -31,8 +33,8 @@ export function AboutPage() {
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description="Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, con criterio veterinario y adaptada a cada caso."
-        title="Kathia, veterinaria de nutrición online | VetKathia"
+        description="Kathia, veterinaria colegiada y nutricionista de perros y gatos, también senior. Consulta online por videollamada, adaptada a cada caso."
+        title="Kathia, veterinaria nutricionista online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />
 
@@ -41,7 +43,7 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
           <div>
             <h1 className="font-sans text-[2.35rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-vetkathia-text min-[380px]:text-[2.6rem] sm:text-[3.5rem] lg:text-[3.9rem]">
-              Soy Kathia, <em className="not-italic text-vetkathia-primary-dark">veterinaria</em>
+              Soy Kathia, <em className="not-italic text-vetkathia-primary-dark">veterinaria nutricionista</em>
             </h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
               Me dedico a la alimentación natural de perros y gatos. Te ayudo a
@@ -74,7 +76,10 @@ export function AboutPage() {
               className="aspect-[4/3] w-full object-cover object-[50%_22%] sm:aspect-[16/10] lg:aspect-[4/5] lg:object-[50%_30%]"
               decoding="async"
               height="1200"
+              loading="lazy"
+              sizes="(min-width: 1024px) 28rem, (min-width: 640px) 36rem, 100vw"
               src={kathiaPhoto}
+              srcSet={kathiaSrcSet}
               width="900"
             />
           </figure>

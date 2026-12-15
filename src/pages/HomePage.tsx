@@ -30,7 +30,10 @@ import { cn } from '../lib/cn'
 const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59 €'
 const testHref = '/test-alimentacion'
-const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-web.jpg'
+const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
+const kathiaSrcSet =
+  '/images/kathia-vet-480.webp 480w, /images/kathia-vet-640.webp 640w, /images/kathia-vet-720.webp 720w, /images/kathia-vet-900.webp 900w'
+const kathiaAvatar = '/images/kathia-vet-192.webp'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
 // Las dudas que más frenan la reserva, en el orden en que surgen.
@@ -142,7 +145,9 @@ function VideoCallVisual() {
           decoding="async"
           fetchPriority="high"
           height="1200"
+          sizes="(min-width: 1024px) 34rem, min(calc(100vw - 2.5rem), 26rem)"
           src={kathiaPhoto}
+          srcSet={kathiaSrcSet}
           width="900"
         />
         <div className="flex items-center justify-center gap-3 py-3" aria-hidden="true">
@@ -164,7 +169,9 @@ function VideoCallVisual() {
           decoding="async"
           height="560"
           loading="lazy"
-          src="/images/comida-natural-bol.jpg"
+          sizes="13rem"
+          src="/images/comida-natural-bol-680.webp"
+          srcSet="/images/comida-natural-bol-360.webp 360w, /images/comida-natural-bol-440.webp 440w, /images/comida-natural-bol-680.webp 680w"
           width="680"
         />
       </figure>
@@ -420,7 +427,7 @@ function Problem() {
               className="h-12 w-12 rounded-full object-cover object-[50%_20%]"
               height="48"
               loading="lazy"
-              src={kathiaPhoto}
+              src={kathiaAvatar}
               width="48"
             />
             <div>
@@ -465,11 +472,11 @@ function Guide() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-20 lg:gap-y-8">
         <div className="reveal text-center lg:col-start-2 lg:row-start-1 lg:self-end lg:text-left">
           <h2 className={h2Class}>
-            Soy Kathia, <Accent>veterinaria</Accent>
+            Soy Kathia, <Accent>veterinaria nutricionista</Accent>
           </h2>
           <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
             Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
-            mayor o tiene la digestión delicada. Cada caso lo reviso yo.
+            senior o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
 
         </div>
@@ -487,7 +494,7 @@ function Guide() {
                 className="h-20 w-20 shrink-0 rounded-[1.5rem] object-cover object-[50%_20%] sm:h-24 sm:w-24"
                 height="96"
                 loading="lazy"
-                src={kathiaPhoto}
+                src={kathiaAvatar}
                 width="96"
               />
               <div className="min-w-0">
@@ -612,7 +619,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description="Nutrición veterinaria online: dietas naturales personalizadas para tu perro o gato, según su edad, salud y digestión. Valoración de 60 min: 59 €."
+        description="Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: 59 €."
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData

@@ -47,9 +47,12 @@ function splitHoistedTags(html) {
     /^(?:<(?:title|meta|link)\b[^>]*>(?:[^<]*<\/title>)?)+/,
   )
   const hoisted = match ? match[0] : ''
-  // React añade preloads de imágenes sin `loading="lazy"`; en la home son
-  // fotos bajo el pliegue que competirían con el hero, así que se quitan.
-  const head = hoisted.replace(/<link rel="preload" as="image"[^>]*>/g, '')
+  // React añade preloads de las imágenes sin `loading="lazy"`. Se conserva
+  // solo el de la imagen principal (fetchPriority="high", la del LCP); el
+  // resto son fotos bajo el pliegue que competirían con ella.
+  const head = hoisted.replace(/<link rel="preload" as="image"[^>]*>/g, (tag) =>
+    /fetchPriority="high"/i.test(tag) ? tag : '',
+  )
   return { body: html.slice(hoisted.length), head }
 }
 

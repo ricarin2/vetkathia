@@ -1,4 +1,4 @@
-import { ArrowLeft, ClipboardList } from 'lucide-react'
+import { ArrowLeft, CalendarCheck, ClipboardList } from 'lucide-react'
 
 import { SEOHead } from '../components/common/SEOHead'
 import { Badge, Button, Card, Container, Section } from '../components/ui'
@@ -24,7 +24,7 @@ export function NotFoundPage() {
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-vetkathia-muted">
               La página que buscas no existe o se ha movido.
             </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
               <Button
                 leftIcon={<ArrowLeft className="h-5 w-5" aria-hidden="true" />}
                 onClick={() => trackCTAClick('Volver al inicio', '404')}
@@ -38,9 +38,19 @@ export function NotFoundPage() {
                   <ClipboardList className="h-5 w-5" aria-hidden="true" />
                 }
                 onClick={() => trackCTAClick('Ver planes', '404')}
-                to="/#planes"
+                to="/planes"
+                variant="outline"
               >
                 Ver planes
+              </Button>
+              <Button
+                leftIcon={
+                  <CalendarCheck className="h-5 w-5" aria-hidden="true" />
+                }
+                onClick={() => trackCTAClick('Reservar valoración', '404')}
+                to="/contratar?plan=valuation"
+              >
+                Reservar valoración
               </Button>
             </div>
           </Card>
