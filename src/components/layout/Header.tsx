@@ -21,9 +21,6 @@ export function Header() {
             <span className="block font-serif text-xl font-semibold leading-none text-vetkathia-text sm:text-2xl">
               {siteConfig.name}
             </span>
-            <span className="mt-1 hidden text-xs font-medium text-vetkathia-muted sm:block">
-              Nutrición veterinaria online
-            </span>
           </span>
         </Link>
 
@@ -51,7 +48,7 @@ export function Header() {
             size="sm"
             to="/contratar?plan=valuation"
           >
-            Reservar valoración · 59&nbsp;€
+            Reservar valoración
           </Button>
         </div>
 

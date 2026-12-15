@@ -1,4 +1,4 @@
-import { getLegalReadinessStatus } from '../data/legal'
+import { getLegalReadinessStatus, hasLegalPlaceholders } from '../data/legal'
 
 export type CheckoutMode = 'payment_links' | 'checkout_sessions'
 export type CalendlyEmbedMode = 'inline' | 'link' | 'popup'
@@ -107,7 +107,12 @@ export const integrations = {
   // WhatsApp público de VetKathia, con prefijo de país. VITE_WHATSAPP_NUMBER lo sobrescribe.
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '34680548718').replace(/\D/g, ''),
   formEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
-  legalContentReady: readBooleanFlag(import.meta.env.VITE_LEGAL_CONTENT_READY),
+  // Las legales están revisadas (Ricardo, 15/12/2026): se dan por listas si no queda ningún
+  // [COMPLETAR: …]. VITE_LEGAL_CONTENT_READY=false las vuelve a bloquear.
+  legalContentReady: readBooleanFlag(
+    import.meta.env.VITE_LEGAL_CONTENT_READY,
+    !hasLegalPlaceholders(),
+  ),
   requirePaymentBeforeForm: readBooleanFlag(
     import.meta.env.VITE_REQUIRE_PAYMENT_BEFORE_FORM,
   ),
