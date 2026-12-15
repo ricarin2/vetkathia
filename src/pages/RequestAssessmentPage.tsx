@@ -669,6 +669,10 @@ export function RequestAssessmentPage() {
                         <option value="no">No</option>
                       </Select>
                     </div>
+                    <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
+                      Si tienes análisis o informes, envíamelos después por email a
+                      vetkathia@gmail.com o por WhatsApp. Aquí no hace falta adjuntarlos.
+                    </p>
 
                     <fieldset className="mt-6">
                       <legend className="text-sm font-semibold text-vetkathia-text">
