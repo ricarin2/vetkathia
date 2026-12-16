@@ -14,7 +14,7 @@ export type LegalPageContent = {
 const placeholderMarker = '[COMPLETAR:'
 const internalOnlySectionTitles = new Set(['Datos pendientes de confirmación'])
 
-const contactEmail = 'vetkathia@gmail.com'
+const contactEmail = 'hola@vetkathia.com'
 
 const responsible = [
   `Titular de la web y de los servicios: Kathia Sovero Silva Santisteban, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
@@ -84,7 +84,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Si haces el test gratuito, guardamos tu email, tu WhatsApp si lo das, tus respuestas y el resultado para que Kathia pueda escribirte sobre ese resultado. Solo si marcas la casilla del test te enviamos por email consejos de alimentación y novedades de VetKathia; cada email incluye un enlace para darte de baja. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
+          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Si haces el test gratuito, guardamos tu email, tu WhatsApp si lo das, tus respuestas y el resultado para enviarte el resultado por email y para que Kathia pueda escribirte sobre él. Solo si marcas la casilla del test te enviamos por email consejos de alimentación y novedades de VetKathia; cada email incluye un enlace para darte de baja. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
         title: 'Para qué los usamos',
       },
       {
@@ -104,7 +104,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test y envía los consejos por email a quien los ha aceptado), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí o nos das tu número.',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test, envía el resultado del test por email y los consejos a quien los ha aceptado), Vercel (alojamiento de la web), Cloudflare (reenvía a nuestro buzón el correo que llega a hola@vetkathia.com), Google (buzón de Gmail donde leemos ese correo y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí o nos das tu número.',
         title: 'Destinatarios y proveedores',
       },
       {

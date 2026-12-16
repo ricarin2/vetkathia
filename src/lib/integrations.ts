@@ -113,7 +113,7 @@ export const integrations = {
   checkoutApiUrl,
   checkoutEnabled: readBooleanFlag(import.meta.env.VITE_CHECKOUT_ENABLED),
   checkoutMode,
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL ?? 'vetkathia@gmail.com',
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL ?? 'hola@vetkathia.com',
   // WhatsApp público de VetKathia, con prefijo de país. VITE_WHATSAPP_NUMBER lo sobrescribe.
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '34680548718').replace(/\D/g, ''),
   // Formulario de Formspree del cuestionario. VITE_FORMSPREE_ENDPOINT lo sobrescribe.

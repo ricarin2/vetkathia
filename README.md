@@ -158,7 +158,7 @@ Carpetas principales:
 
 ```bash
 VITE_SITE_URL=
-VITE_CONTACT_EMAIL=vetkathia@gmail.com
+VITE_CONTACT_EMAIL=hola@vetkathia.com
 VITE_FORMSPREE_ENDPOINT=
 
 # Current launch: paid initial assessment booked through Cal.com + PayPal.
@@ -201,7 +201,7 @@ STRIPE_PRICE_ACCOMPANIMENT=
 - `VITE_SITE_URL`: URL pública del sitio para SEO, atribución y retornos de
   integración.
 - `VITE_CONTACT_EMAIL`: email público de contacto legal/operativo visible en
-  el footer. El contacto actual es `vetkathia@gmail.com`.
+  el footer. El contacto actual es `hola@vetkathia.com`.
 - `VITE_FORMSPREE_ENDPOINT`: endpoint futuro para enviar solicitudes a
   Formspree o a un backend propio.
 - `VITE_CAL_COM_ENABLED` y `VITE_CAL_COM_BOOKING_URL`: activan el único

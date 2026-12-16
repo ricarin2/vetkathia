@@ -50,7 +50,8 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - **Formspree**: cuestionario, endpoint `https://formspree.io/f/mgayyqyl` (fallback en `integrations.ts`). Plan gratuito: 50 envíos/mes y sin adjuntos (los análisis se piden por email o WhatsApp).
 - **Test gratuito** (`/test-alimentacion`, `src/data/dietTest.ts`): pide email (obligatorio) y WhatsApp (opcional) antes del
   resultado, con casilla aparte y sin marcar para consejos por email. `api/test-lead.ts` lo guarda en Brevo
-  (`BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_MARKETING_LIST_ID`) y, si no está configurado o falla, en Formspree. Las preguntas
+  (`BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_MARKETING_LIST_ID`) y, si no está configurado o falla, en Formspree. Con `BREVO_SENDER_EMAIL` envía además el resultado
+  por email (transaccional, sin promoción; la web solo dice «te lo hemos enviado» si Brevo lo acepta). Las preguntas
   siguen los factores de riesgo de la WSAVA (2011) y la AAHA (2021, 2023); fuentes citadas en la propia página.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.

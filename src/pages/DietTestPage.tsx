@@ -55,6 +55,7 @@ export function DietTestPage() {
   const [gotcha, setGotcha] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
+  const [emailSent, setEmailSent] = useState(false)
 
   const step = answers.length
   const isDone = step >= questions.length
@@ -80,7 +81,7 @@ export function DietTestPage() {
 
     setStatus('sending')
     try {
-      await submitTestLead({
+      const { emailSent: sent } = await submitTestLead({
         _gotcha: gotcha,
         answers: questions
           .map((question, index) => `${dietTestAnswerLabels[question.key]}: ${answers[index] ? 'sí' : 'no'}`)
@@ -89,7 +90,9 @@ export function DietTestPage() {
         marketingConsent,
         result: result.title,
         whatsapp: whatsapp.trim(),
+        yesKeys: questions.filter((_, index) => answers[index]).map((question) => question.key),
       })
+      setEmailSent(sent)
       trackDietTestLead(marketingConsent)
       setStatus('idle')
       setUnlocked(true)
@@ -197,8 +200,8 @@ export function DietTestPage() {
                   Tu resultado está listo
                 </h2>
                 <p className="mt-2 leading-7 text-vetkathia-text/85">
-                  Déjanos tu email para verlo. Así Kathia puede escribirte si tiene algo que
-                  comentarte sobre tus respuestas.
+                  Déjanos tu email para verlo. Te lo enviamos también por email, con el porqué
+                  de cada respuesta, y Kathia puede escribirte si tiene algo que comentarte.
                 </p>
 
                 <div className="mt-5 space-y-4">
@@ -274,7 +277,7 @@ export function DietTestPage() {
                 <p className="mt-4 text-xs leading-5 text-vetkathia-muted">
                   Al pulsar «Ver mi resultado» aceptas que VetKathia (Kathia Sovero Silva
                   Santisteban) guarde tu email, tu WhatsApp si lo das y tus respuestas para
-                  escribirte sobre este resultado. Los consejos por email solo si marcas la
+                  enviarte este resultado y escribirte sobre él. Los consejos por email solo si marcas la
                   casilla. Se guardan en Brevo, nuestro proveedor de email, o en Formspree. Puedes pedir que los
                   borremos en {integrations.contactEmail}. Más información en la{' '}
                   <Link
@@ -293,6 +296,12 @@ export function DietTestPage() {
                   {result.title}
                 </h2>
                 <p className="mt-3 leading-7 text-vetkathia-text/85">{result.text}</p>
+                {emailSent ? (
+                  <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-vetkathia-muted">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-vetkathia-primary-dark" aria-hidden="true" />
+                    Te hemos enviado este resultado a tu email. Si no lo ves, mira en spam o promociones.
+                  </p>
+                ) : null}
 
                 {reasons.length > 0 ? (
                   <div className="mt-5">
