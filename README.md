@@ -35,8 +35,9 @@ corresponda.
 6. Recibe la valoración y, si procede, una recomendación manual de Plan
    Personalizado o Acompañamiento.
 7. Si avanza en los 30 días siguientes a la videollamada, Kathia le envía por
-   email el enlace para pagar solo la diferencia (ver «Planes y precios»). Los
-   planes no se compran directamente desde la web.
+   email el enlace para pagar solo la diferencia (ver «Planes y precios»). Quien
+   aún no la ha hecho puede reservar un plan directamente en Cal.com por su
+   precio total, que incluye la videollamada de valoración.
 
 Cal.com se activa mediante variables de entorno. Si faltan su URL o los textos
 legales, la web debe mostrar un estado claro de configuración y no simular una

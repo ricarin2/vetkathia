@@ -47,8 +47,9 @@ function laterPlan(plan: Omit<Plan, 'extra' | 'price'>): Plan {
   }
 }
 
-// El plan posterior nunca es automático: Kathia lo recomienda tras la
-// videollamada y el cliente decide. Los planes no se compran desde la web.
+// Cada plan incluye la videollamada de valoración y se puede reservar directo en
+// Cal.com (precio total). Quien ya hizo la valoración paga solo la diferencia, con
+// el enlace que Kathia le envía tras la videollamada.
 export const plans: Plan[] = [
   {
     amount: valuationAmount,
@@ -56,8 +57,7 @@ export const plans: Plan[] = [
       'Es el primer paso para todos: revisamos su caso antes de cambiar nada.',
     description:
       'Videocita online de 60 minutos para revisar el punto de partida, con un informe de qué cambiar primero y la ruta recomendada.',
-    forWho:
-      'Para empezar. Si tienes dudas con su comida, su peso o su digestión, o quieres cambiar de alimentación con criterio.',
+    forWho: 'si tienes dudas con su comida, su peso o su digestión.',
     includes: [
       'Videollamada de 60\u00a0min con Kathia, veterinaria',
       'Cuestionario previo para preparar la cita',
@@ -77,8 +77,7 @@ export const plans: Plan[] = [
       'Se recomienda tras la videollamada si su caso necesita una dieta completa. Precio total con la valoración incluida.',
     description:
       'Menú en PDF con cantidades exactas, calendario de transición, lista de compra y diario, tras la valoración.',
-    forWho:
-      'Si está sano y necesita una dieta completa hecha para su caso, y te ves capaz de hacer el cambio por tu cuenta.',
+    forWho: 'animales sanos, si te ves capaz de hacer el cambio por tu cuenta.',
     includes: [
       'La valoración de 60\u00a0min y su informe',
       'Menú en PDF con cantidades exactas, en máx. 7 días',
@@ -98,8 +97,7 @@ export const plans: Plan[] = [
       'Se recomienda tras la videollamada si conviene revisar cómo lo lleva y ajustar. Precio total con la valoración incluida.',
     description:
       'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento y hasta 2 ajustes del menú, tras la valoración.',
-    forWho:
-      'Si está sano, es senior o tiene la digestión sensible, sin un diagnóstico que condicione la dieta, y quieres revisar cómo lo lleva.',
+    forWho: 'seniors o digestión sensible, si quieres que revise cómo lo lleva.',
     includes: [
       'Todo lo del Plan Personalizado',
       'Reviso su diario los días 3, 7 y 14',
@@ -110,7 +108,7 @@ export const plans: Plan[] = [
     key: 'accompaniment',
     notIncludes: ['Menú adaptado a una enfermedad diagnosticada'],
     name: 'Plan con Acompañamiento',
-    when: 'Plan completo con seguimiento',
+    when: 'Plan con seguimiento',
   }),
 ]
 
