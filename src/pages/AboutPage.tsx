@@ -33,14 +33,14 @@ export function AboutPage() {
       : []),
     { label: 'Colabora con', value: 'Naturcanin' },
     { label: 'Me dedico a', value: 'Alimentación de perros y gatos' },
-    { label: 'Consulta', value: 'Online, por videollamada' },
+    { label: 'Consulta', value: 'Por videollamada en toda España o a domicilio en la Comunidad de Madrid' },
   ]
 
   return (
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description="Kathia, veterinaria colegiada y nutricionista de perros y gatos, también senior. Consulta online por videollamada, adaptada a cada caso."
+        description="Kathia, veterinaria colegiada y nutricionista de perros y gatos, también senior. Consulta por videollamada en toda España o a domicilio en la Comunidad de Madrid."
         title="Kathia, veterinaria nutricionista online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />

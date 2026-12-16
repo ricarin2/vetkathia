@@ -205,8 +205,8 @@ export function getValuationBookingHref() {
 }
 
 /** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */
-export function getWhatsAppHref() {
+export function getWhatsAppHref(message = 'Hola, tengo una duda sobre la valoración') {
   if (!integrations.whatsappNumber) return null
-  const text = encodeURIComponent('Hola, tengo una duda sobre la valoración')
+  const text = encodeURIComponent(message)
   return `https://wa.me/${integrations.whatsappNumber}?text=${text}`
 }

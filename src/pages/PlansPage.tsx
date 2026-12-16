@@ -30,7 +30,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description="Valoración nutricional online de 60 min por 59 €. Si tu perro o gato necesita un plan, pagas solo la diferencia: 89 €, 129 € o, con patología, 139–199 € en total."
+        description="Valoración nutricional de 60 min: online por 59 € o a domicilio en la Comunidad de Madrid por 99 €. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología."
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData
@@ -49,8 +49,9 @@ export function PlansPage() {
             Precios de nutrición veterinaria online
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Todo empieza con una valoración de 59&nbsp;€. El plan, solo si su caso
-            lo necesita: te lo recomiendo y tú decides.
+            Todo empieza con una valoración: 59&nbsp;€ por videollamada o 99&nbsp;€ a
+            domicilio en la Comunidad de Madrid. El plan, solo si su caso lo necesita:
+            te lo recomiendo y tú decides.
           </p>
         </div>
       </section>
@@ -63,7 +64,7 @@ export function PlansPage() {
         <h2 className="sr-only">Planes y precios</h2>
         <PlanCards className="mx-auto max-w-6xl" location="planes" />
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-vetkathia-muted">
-          Servicio online y no urgente: no promete curas ni sustituye a tu veterinario
+          Servicio no urgente: no promete curas ni sustituye a tu veterinario
           habitual.
         </p>
       </section>

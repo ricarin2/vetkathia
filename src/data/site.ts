@@ -54,7 +54,7 @@ export const siteConfig: {
   name: 'VetKathia',
   tagline: 'Nutrición veterinaria online para perros y gatos',
   description:
-    'Nutrición veterinaria online para perros y gatos, con valoración nutricional, planes personalizados y acompañamiento opcional.',
+    'Nutrición veterinaria para perros y gatos, online en toda España y a domicilio en la Comunidad de Madrid: valoración nutricional, planes personalizados y acompañamiento opcional.',
   contact: {
     email: integrations.contactEmail,
   },

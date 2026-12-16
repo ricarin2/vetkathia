@@ -82,6 +82,22 @@ export const plans: Plan[] = [
   },
 ]
 
+/**
+ * Valoración a domicilio en la Comunidad de Madrid (confirmada por Ricardo,
+ * 16/12/2026). Es la misma valoración de 60 min, en casa del cliente. No tiene
+ * evento de Cal.com: de momento se pide por WhatsApp.
+ */
+export const homeVisit = {
+  area: 'Comunidad de Madrid',
+  duration: '60\u00a0min',
+  hours: 'De lunes a viernes, de 10:00 a 19:00',
+  name: 'Valoración Nutricional a domicilio',
+  price: '99\u00a0€',
+  summary:
+    'La misma valoración de 60\u00a0minutos, en tu casa: conozco a tu perro o gato en su entorno y revisamos juntos lo que come.',
+  whatsappMessage: 'Hola, quiero pedir la valoración a domicilio en la Comunidad de Madrid',
+}
+
 export type PathologyPlan = {
   examples: string
   extra: string
@@ -144,9 +160,9 @@ export const plansFaq = [
   },
   {
     content:
-      'Sí. La consulta es online para revisar la información, resolver dudas y orientar el plan de alimentación de forma práctica.',
+      'Sí, por videollamada para toda España (59 €). Si vives en la Comunidad de Madrid, también puedo hacer la misma valoración de 60 minutos en tu casa (99 €), de lunes a viernes de 10:00 a 19:00.',
     id: 'online',
-    title: '¿La consulta es online?',
+    title: '¿La consulta es online o a domicilio?',
   },
   {
     content:

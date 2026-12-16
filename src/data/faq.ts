@@ -24,6 +24,12 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         content:
+          'Sí, si vives en la Comunidad de Madrid. Es la misma Valoración Nutricional de 60 minutos, en tu casa, por 99 €, de lunes a viernes de 10:00 a 19:00. Me escribes por WhatsApp y cerramos día y hora. Para el resto de España, la valoración es por videollamada (59 €). No es una consulta de urgencias ni sustituye a tu veterinario habitual.',
+        id: 'domicilio',
+        title: '¿Haces la consulta a domicilio?',
+      },
+      {
+        content:
           'El servicio es online y está pensado para personas hispanohablantes. Los precios se muestran en euros; según tu país, tu banco o método de pago puede aplicar conversión de divisa.',
         id: 'pais-hispanohablante',
         title: '¿Puedo contratar desde cualquier país?',
@@ -144,7 +150,7 @@ export const faqCategories: FaqCategory[] = [
         content:
           'No es adecuado como primera vía si hay urgencias, empeoramiento rápido, dolor intenso, vómitos repetidos, dificultad respiratoria, sangrado, convulsiones, anorexia marcada o cualquier síntoma que requiera exploración presencial.',
         id: 'casos-no-adecuados',
-        title: '¿Qué casos no son adecuados para este servicio online?',
+        title: '¿Qué casos no son adecuados para este servicio?',
       },
       {
         content:

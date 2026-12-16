@@ -184,7 +184,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
         title: 'Responsable',
       },
       {
-        content: `VetKathia ofrece servicios online de nutrición veterinaria para perros y gatos: ${services} Todos los servicios se prestan por videollamada y por escrito; no hay consulta presencial.`,
+        content: `VetKathia ofrece servicios online de nutrición veterinaria para perros y gatos: ${services} Los servicios se prestan por videollamada y por escrito. En la Comunidad de Madrid, la Valoración Nutricional también puede hacerse a domicilio (99 €), de lunes a viernes de 10:00 a 19:00, con cita previa por WhatsApp. No hay consulta abierta al público.`,
         title: 'Servicios',
       },
       {

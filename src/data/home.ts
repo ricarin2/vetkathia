@@ -7,6 +7,12 @@ export const homeFaq = [
   },
   {
     content:
+      'Sí, si vives en la Comunidad de Madrid. Es la misma valoración de 60 minutos, en tu casa, por 99 €, de lunes a viernes de 10:00 a 19:00. Escríbeme por WhatsApp para elegir día y hora. Desde el resto de España, la valoración es por videollamada (59 €).',
+    id: 'domicilio',
+    title: '¿Puedes venir a casa?',
+  },
+  {
+    content:
       'La valoración (59 €) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades y transición, hecha para tu animal. Solo te lo propongo si lo necesita, y los 59 € de la valoración se descuentan.',
     id: 'valoracion-o-plan',
     title: '¿Qué diferencia hay entre la valoración y el plan?',

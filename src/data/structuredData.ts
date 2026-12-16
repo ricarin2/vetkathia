@@ -1,5 +1,5 @@
 import { aboutCredentials } from './about'
-import { pathologyIncludes, pathologyPlans, plans } from './plans'
+import { homeVisit, pathologyIncludes, pathologyPlans, plans } from './plans'
 import { siteConfig } from './site'
 
 const fallbackSiteUrl = 'https://www.vetkathia.com'
@@ -12,6 +12,7 @@ const schemaContext = 'https://schema.org'
 const ids = {
   kathia: `${siteUrl}/#kathia`,
   serviceAcompanamiento: `${siteUrl}/#service-acompanamiento`,
+  serviceDomicilio: `${siteUrl}/#service-valoracion-domicilio`,
   servicePatologiaCompleja: `${siteUrl}/#service-patologia-compleja`,
   servicePatologiaLeve: `${siteUrl}/#service-patologia-leve`,
   servicePlanPersonalizado: `${siteUrl}/#service-plan-personalizado`,
@@ -48,9 +49,26 @@ type PlanStructuredDataDefinition = {
   price: string
   serviceId: string
   serviceType: string
+  /** Solo la consulta a domicilio: zona y horario propios. */
+  areaServed?: unknown
+  hoursAvailable?: unknown
 }
 
-const areaServed = 'Servicio online en español para países hispanohablantes'
+const spain = { '@type': 'Country', name: 'España' }
+const madridRegion = { '@type': 'AdministrativeArea', name: homeVisit.area }
+
+// Online: toda España (y quien hable español desde otro país, como dice la FAQ).
+const areaServed = [spain, 'Servicio online en español para países hispanohablantes']
+
+// Horario de la ficha de Google: lunes a viernes, 10:00-19:00. Sin dirección pública.
+const openingHours = {
+  '@type': 'OpeningHoursSpecification',
+  closes: '19:00',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(
+    (day) => `https://schema.org/${day}`,
+  ),
+  opens: '10:00',
+}
 
 const socialProfileUrls = [
   ...(siteConfig.socialLinks ?? [])
@@ -82,6 +100,16 @@ const planDefinitions: PlanStructuredDataDefinition[] = [
     serviceId: id,
     serviceType,
   })),
+  {
+    areaServed: madridRegion,
+    description: `${homeVisit.summary} ${homeVisit.hours}. Solo en la ${homeVisit.area}.`,
+    hoursAvailable: openingHours,
+    name: homeVisit.name,
+    offerId: `${ids.serviceDomicilio}-offer`,
+    price: toPriceValue(homeVisit.price),
+    serviceId: ids.serviceDomicilio,
+    serviceType: 'Valoración nutricional veterinaria a domicilio',
+  },
   ...pathologyPlans.map((plan) => {
     const id =
       plan.key === 'pathology-mild' ? ids.servicePatologiaLeve : ids.servicePatologiaCompleja
@@ -141,9 +169,9 @@ const websiteNode = {
 const vetKathiaNode = {
   '@id': ids.vetkathia,
   '@type': 'ProfessionalService',
-  areaServed,
+  areaServed: [spain, madridRegion],
   description:
-    'Nutrición veterinaria online para perros y gatos: valoración de 60 minutos por videollamada y, si el caso lo necesita, plan de alimentación personalizado, con acompañamiento o adaptado a una patología.',
+    'Nutrición veterinaria para perros y gatos: valoración de 60 minutos por videollamada en toda España o a domicilio en la Comunidad de Madrid y, si el caso lo necesita, plan de alimentación personalizado, con acompañamiento o adaptado a una patología. No sustituye urgencias ni el seguimiento clínico habitual.',
   founder: {
     '@id': ids.kathia,
   },
@@ -151,8 +179,9 @@ const vetKathiaNode = {
     '@id': plan.offerId,
   })),
   name: 'VetKathia',
+  openingHoursSpecification: openingHours,
   ...(socialProfileUrls.length > 0 ? { sameAs: socialProfileUrls } : {}),
-  serviceType: 'Nutrición veterinaria online',
+  serviceType: 'Nutrición veterinaria online y a domicilio',
   url: absoluteUrl('/'),
 }
 
@@ -197,7 +226,8 @@ function createPlanNodes() {
       {
         '@id': definition.serviceId,
         '@type': 'Service',
-        areaServed,
+        areaServed: definition.areaServed ?? areaServed,
+        ...(definition.hoursAvailable ? { hoursAvailable: definition.hoursAvailable } : {}),
         availableChannel: {
           '@type': 'ServiceChannel',
           availableLanguage: 'es',
@@ -319,7 +349,7 @@ export function createHomeStructuredData(
   return createPageGraph({
     breadcrumb: [{ name: 'Inicio', path: '/' }],
     description:
-      'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria nutricionista.',
+      'Nutrición veterinaria para perros y gatos, también senior. Valoración de 60 minutos con Kathia, veterinaria nutricionista: por videollamada en toda España o a domicilio en la Comunidad de Madrid.',
     faqItems,
     name: 'Nutrición veterinaria online para perros y gatos | VetKathia',
     path: '/',
@@ -335,7 +365,7 @@ export function createPlansStructuredData(
       { name: 'Planes', path: '/planes' },
     ],
     description:
-      'Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.',
+      'Planes de nutrición veterinaria para perros y gatos: valoración de 60 minutos por 59 € (videollamada) o 99 € (a domicilio en la Comunidad de Madrid). Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.',
     faqItems,
     name: 'Planes y precios de nutrición veterinaria online | VetKathia',
     path: '/planes',
@@ -367,7 +397,7 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, con criterio veterinario y adaptada a cada caso.',
+      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta por videollamada en toda España o a domicilio en la Comunidad de Madrid, con criterio veterinario y adaptada a cada caso.',
     name: 'Kathia, veterinaria de nutrición online | VetKathia',
     path: '/sobre-mi',
     primaryEntityId: ids.kathia,

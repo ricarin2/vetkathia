@@ -1,15 +1,21 @@
-import { ArrowRight, Check, Clock, X } from 'lucide-react'
+import { ArrowRight, Check, Clock, House, X } from 'lucide-react'
 import { Link } from 'react-router'
 
 import {
+  homeVisit,
   pathologyIncludes,
   pathologyPlans,
   plans,
   type Plan,
 } from '../../data/plans'
-import { trackBookingClick, trackPlanClick } from '../../lib/analytics'
+import { trackBookingClick, trackPlanClick, trackWhatsAppClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
-import { getPlanBookingHref, type BookablePlanKey } from '../../lib/integrations'
+import {
+  getPlanBookingHref,
+  getWhatsAppHref,
+  type BookablePlanKey,
+} from '../../lib/integrations'
+import { WhatsAppIcon } from '../common/WhatsAppIcon'
 import { Button } from '../ui'
 import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
@@ -90,6 +96,73 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       >
         Reservar valoración
       </BookingButton>
+    </article>
+  )
+}
+
+/**
+ * Valoración a domicilio en la Comunidad de Madrid. Sin evento de Cal.com: se
+ * pide por WhatsApp con un mensaje genérico (sin datos personales en la URL).
+ */
+export function HomeVisitCard({
+  className,
+  location,
+}: {
+  className?: string
+  location: string
+}) {
+  const whatsappHref = getWhatsAppHref(homeVisit.whatsappMessage)
+
+  return (
+    <article
+      aria-labelledby={`domicilio-${location}`}
+      className={cn(
+        'rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8',
+        className,
+      )}
+      id="domicilio"
+    >
+      <div className="flex items-start gap-4">
+        <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-vetkathia-accent/20 text-vetkathia-primary-dark sm:flex">
+          <House className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-vetkathia-primary-dark">
+            Solo en la {homeVisit.area}
+          </p>
+          <div className="mt-1 flex items-start justify-between gap-4">
+            <h3
+              className="min-w-0 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+              id={`domicilio-${location}`}
+            >
+              También a domicilio
+            </h3>
+            <p className={cn(priceClass, 'text-[2rem] sm:text-[2.25rem]')}>{homeVisit.price}</p>
+          </div>
+          <p className="mt-2 leading-6 text-vetkathia-text/85">{homeVisit.summary}</p>
+          <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
+            {homeVisit.hours}. El resto del proceso es igual: cuestionario antes de la cita y
+            plan solo si lo necesita.
+          </p>
+          {whatsappHref ? (
+            <Button
+              className="mt-5 w-full sm:w-auto"
+              href={whatsappHref}
+              leftIcon={<WhatsAppIcon aria-hidden="true" className="h-5 w-5 text-[#1f9d55]" />}
+              onClick={() => {
+                trackPlanClick(homeVisit.name, { location })
+                trackWhatsAppClick(`domicilio ${location}`)
+              }}
+              rel="noreferrer"
+              size="lg"
+              target="_blank"
+              variant="outline"
+            >
+              Pedir cita a domicilio
+            </Button>
+          ) : null}
+        </div>
+      </div>
     </article>
   )
 }
@@ -235,7 +308,10 @@ export function PlanCards({
     return (
       <div className={className}>
         <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-start">
-          <ValuationCard location={location} plan={valuation} />
+          <div className="grid gap-5">
+            <ValuationCard location={location} plan={valuation} />
+            <HomeVisitCard location={location} />
+          </div>
           <PlanComparison showTitle={false} />
         </div>
         <div className="mt-3 text-center">
@@ -258,6 +334,7 @@ export function PlanCards({
           <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
+      <HomeVisitCard className="mt-5" location={location} />
       <PathologyBlock />
       <PlanComparison className="mt-5" />
     </div>

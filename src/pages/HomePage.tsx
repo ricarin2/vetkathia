@@ -5,6 +5,7 @@ import {
   Dog,
   FileText,
   HeartPulse,
+  MapPin,
   Quote,
   Video,
   type LucideIcon,
@@ -35,6 +36,7 @@ const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKat
 // Las dudas que más frenan la reserva, en el orden en que surgen.
 const visibleHomeFaqIds = [
   'como-funciona',
+  'domicilio',
   'valoracion-o-plan',
   'sigue-con-pienso',
   'gatos',
@@ -137,7 +139,7 @@ function HeroPhoto() {
       <figcaption className="absolute bottom-3 left-3 rounded-xl bg-white/95 px-3.5 py-2 text-left shadow-card sm:bottom-4 sm:left-4">
         <span className="block text-sm font-bold text-vetkathia-text">Kathia Sovero</span>
         <span className="block text-xs text-vetkathia-muted">
-          Veterinaria · Videoconsulta de 60&nbsp;min
+          Veterinaria · 60&nbsp;min online o a domicilio
         </span>
       </figcaption>
     </figure>
@@ -157,6 +159,13 @@ function Hero() {
             Te ayudo a mejorar la alimentación de tu perro o gato con criterio
             veterinario y un plan realista, adaptado a su especie, edad, salud,
             digestión y rutina.
+          </p>
+          <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text lg:mx-0">
+            <MapPin className="relative top-[-1px] mr-1.5 inline h-4 w-4 text-vetkathia-primary-dark" aria-hidden="true" />
+            Por videollamada en toda España o{' '}
+            <a className="font-semibold underline decoration-1 underline-offset-4" href="#domicilio">
+              a domicilio en la Comunidad de Madrid
+            </a>
           </p>
           <BookButton
             className="mt-7 w-full sm:w-auto"
@@ -184,8 +193,8 @@ const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
   },
   {
     icon: Video,
-    text: 'Revisamos qué come, cómo le sienta y qué cambiar primero.',
-    title: 'Videollamada de 60 min',
+    text: 'Por videollamada o, en la Comunidad de Madrid, en tu casa. Revisamos qué come, cómo le sienta y qué cambiar primero.',
+    title: 'Valoración de 60 min',
   },
   {
     icon: FileText,
@@ -532,8 +541,8 @@ function FaqAndClosing() {
             ¿Empezamos por su alimentación?
           </h2>
           <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85">
-            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€. El plan, solo si
-            lo necesita.
+            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€, o a domicilio en la
+            Comunidad de Madrid, 99&nbsp;€. El plan, solo si lo necesita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
         </div>
@@ -551,7 +560,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description="Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: 59 €."
+        description="Nutricionista veterinaria para perros y gatos, también senior: dieta casera, natural o mixta. Valoración online en toda España (59 €) o a domicilio en Madrid (99 €)."
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData
