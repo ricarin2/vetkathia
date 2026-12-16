@@ -7,8 +7,9 @@ import {
   plans,
   type Plan,
 } from '../../data/plans'
-import { trackPlanClick } from '../../lib/analytics'
+import { trackBookingClick, trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
+import { getPlanBookingHref, type BookablePlanKey } from '../../lib/integrations'
 import { Button } from '../ui'
 import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
@@ -95,6 +96,11 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
   )
 }
 
+/**
+ * «Contratar» de cada plan: va directo a su evento de Cal.com, donde se elige hora
+ * y se paga con tarjeta. Sin Cal.com o sin legales listas, cae en /contratar
+ * (estado bloqueado). El clic no prueba el pago.
+ */
 function PlanButton({
   className = 'mt-6',
   name,
@@ -103,21 +109,30 @@ function PlanButton({
 }: {
   className?: string
   name: string
-  planKey: string
+  planKey: BookablePlanKey
   price: string
 }) {
+  const href = getPlanBookingHref(planKey)
+  const isExternal = href.startsWith('http')
+
   return (
-    <Button
-      className={className}
-      fullWidth
-      onClick={() => trackPlanClick(name)}
-      rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-      size="lg"
-      to={`/contratar?plan=${planKey}`}
-      variant="outline"
-    >
-      Contratar · {price.replace(' ', '\u00a0')}
-    </Button>
+    <>
+      <Button
+        className={className}
+        fullWidth
+        onClick={() => {
+          trackPlanClick(name)
+          if (isExternal) trackBookingClick(name, Number.parseInt(price, 10) || undefined)
+        }}
+        rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+        size="lg"
+        {...(isExternal ? { href } : { to: href })}
+        variant="outline"
+      >
+        Contratar · {price.replace(' ', '\u00a0')}
+      </Button>
+      {isExternal ? <BookingLegalNote className="mt-3 text-center" /> : null}
+    </>
   )
 }
 

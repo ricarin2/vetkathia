@@ -64,11 +64,21 @@ export type BookablePlanKey =
   | 'pathology-mild'
   | 'pathology-complex'
 
+// Eventos públicos de cada plan en Cal.com (creados por Ricardo el 16/12/2026, cada uno cobra
+// su precio con tarjeta). Las variables VITE_CAL_COM_URL_* los sobrescriben.
 const calComPlanUrls: Record<BookablePlanKey, string> = {
-  accompaniment: import.meta.env.VITE_CAL_COM_URL_ACCOMPANIMENT ?? '',
-  'pathology-complex': import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_COMPLEX ?? '',
-  'pathology-mild': import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ?? '',
-  personalized: import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ?? '',
+  accompaniment:
+    import.meta.env.VITE_CAL_COM_URL_ACCOMPANIMENT ||
+    'https://cal.com/vetkathia/plan-con-acompanamiento-129',
+  'pathology-complex':
+    import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_COMPLEX ||
+    'https://cal.com/vetkathia/plan-patologia-compleja-199',
+  'pathology-mild':
+    import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ||
+    'https://cal.com/vetkathia/plan-patologia-leve-139',
+  personalized:
+    import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ||
+    'https://cal.com/vetkathia/plan-nutricional-89',
   valuation: calComBookingUrl,
 }
 
@@ -178,15 +188,20 @@ export function getIntegrationStatus() {
 }
 
 /**
- * Destino de los botones «Reservar valoración»: el evento de Cal.com si está
+ * Destino de los botones de reserva de un plan: su evento de Cal.com si está
  * configurado y las legales están listas; si no, /contratar (estado bloqueado).
  */
-export function getValuationBookingHref() {
+export function getPlanBookingHref(plan: BookablePlanKey) {
   const status = getIntegrationStatus()
-  const calUrl = getCalComPlanUrl('valuation')
+  const calUrl = getCalComPlanUrl(plan)
   return status.calComConfigured && status.legalReady && calUrl
     ? calUrl
-    : '/contratar?plan=valuation'
+    : `/contratar?plan=${plan}`
+}
+
+/** Destino de los botones «Reservar valoración». */
+export function getValuationBookingHref() {
+  return getPlanBookingHref('valuation')
 }
 
 /** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */
