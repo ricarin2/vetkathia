@@ -192,6 +192,8 @@ export function RequestAssessmentPage() {
   const [currentStep, setCurrentStep] = useState(0)
   const currentFormStep = formSteps[currentStep]
   const hasTrackedFormStart = useRef(false)
+  // Antispam: momento de la primera interacción con el formulario.
+  const [formStartedAt, setFormStartedAt] = useState(0)
   const attributionValues = useMemo(() => getTrafficAttribution(), [])
   const caseSelectorDefaults = useMemo(
     () => getCaseSelectorDefaults(searchParams),
@@ -248,6 +250,7 @@ export function RequestAssessmentPage() {
     if (hasTrackedFormStart.current) return
 
     hasTrackedFormStart.current = true
+    setFormStartedAt(Date.now())
     trackFormStart(attributionValues)
   }
 
@@ -303,9 +306,13 @@ export function RequestAssessmentPage() {
     scrollAndFocusField(firstInvalidField)
   }
 
-  const onSubmit = handleSubmit(async (values) => {
+  const onSubmit = handleSubmit(async (values, event) => {
+    const honeypot = event?.target instanceof HTMLFormElement
+      ? String(new FormData(event.target).get('_gotcha') ?? '')
+      : ''
+
     try {
-      await submitAssessment(values)
+      await submitAssessment(values, { honeypot, startedAt: formStartedAt })
       trackLead({ selectedPlan: values.selectedPlan })
       trackQuestionnaireSubmitSuccess({
         calendlyScheduled: values.calendlyScheduled,
@@ -449,6 +456,21 @@ export function RequestAssessmentPage() {
                 onFocusCapture={handleFormStart}
                 onSubmit={onSubmit}
               >
+                {/* Campo trampa para bots (Formspree descarta el envío si
+                    llega relleno). Oculto a personas, lectores de pantalla y
+                    autocompletado; va fuera de react-hook-form. */}
+                <div aria-hidden="true" style={{ display: 'none' }}>
+                  <label>
+                    No rellenes este campo
+                    <input
+                      autoComplete="off"
+                      defaultValue=""
+                      name="_gotcha"
+                      tabIndex={-1}
+                      type="text"
+                    />
+                  </label>
+                </div>
                 <input type="hidden" {...register('utm_source')} />
                 <input type="hidden" {...register('utm_medium')} />
                 <input type="hidden" {...register('utm_campaign')} />
