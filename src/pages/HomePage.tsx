@@ -29,7 +29,6 @@ const testHref = '/test-alimentacion'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
 const kathiaSrcSet =
   '/images/kathia-vet-480.webp 480w, /images/kathia-vet-640.webp 640w, /images/kathia-vet-720.webp 720w, /images/kathia-vet-900.webp 900w'
-const kathiaAvatar = '/images/kathia-vet-192.webp'
 const kathiaAlt = kathiaProfile.kathiaPhotoAlt ?? 'Kathia, veterinaria de VetKathia'
 
 // Las dudas que más frenan la reserva, en el orden en que surgen.
@@ -376,28 +375,33 @@ function Problem() {
           </div>
         </div>
 
-        {/* Nota de Kathia: solo en escritorio, donde la columna derecha quedaba vacía. */}
-        <aside className="reveal relative hidden rounded-[2rem] bg-white p-9 shadow-card lg:block lg:self-center">
-          <Quote aria-hidden="true" className="h-8 w-8 text-vetkathia-primary" />
-          <p
-            className="panel-in mt-4 text-xl font-medium leading-8 text-vetkathia-text"
-            key={active}
-          >
-            {option.note}
-          </p>
-          <div className="mt-7 flex items-center gap-3 border-t border-vetkathia-border pt-5">
+        {/* Nota de Kathia: solo en escritorio, donde la columna derecha quedaba vacía.
+            Imagen distinta a la del hero y «Soy Kathia» para no repetir la misma foto. */}
+        <aside className="reveal relative hidden overflow-hidden rounded-[2rem] bg-white shadow-card lg:block lg:self-center">
+          <figure>
             <img
-              alt=""
-              className="h-12 w-12 rounded-full object-cover object-[50%_20%]"
-              height="48"
+              alt="Kathia con un cuenco de comida casera y un perro"
+              className="aspect-square w-full object-cover"
+              height="900"
               loading="lazy"
-              src={kathiaAvatar}
-              width="48"
+              sizes="(min-width: 1024px) 28rem, 1px"
+              src="/images/kathia-perro-480.webp"
+              srcSet="/images/kathia-perro-480.webp 480w, /images/kathia-perro-900.webp 900w"
+              width="900"
             />
-            <div>
-              <p className="font-bold text-vetkathia-text">Kathia</p>
-              <p className="text-sm text-vetkathia-muted">Veterinaria · nutrición de perros y gatos</p>
-            </div>
+          </figure>
+          <div className="p-9 pt-7">
+            <Quote aria-hidden="true" className="h-7 w-7 text-vetkathia-primary" />
+            <p
+              className="panel-in mt-3 text-xl font-medium leading-8 text-vetkathia-text"
+              key={active}
+            >
+              {option.note}
+            </p>
+            <p className="mt-6 border-t border-vetkathia-border pt-4 text-sm text-vetkathia-muted">
+              <span className="font-bold text-vetkathia-text">Kathia</span> · Veterinaria, nutrición de
+              perros y gatos
+            </p>
           </div>
         </aside>
       </div>
