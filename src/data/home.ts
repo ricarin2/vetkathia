@@ -1,3 +1,5 @@
+import { valuationCreditDays, valuationPrice } from './plans'
+
 export const homeFaq = [
   {
     content:
@@ -7,7 +9,7 @@ export const homeFaq = [
   },
   {
     content:
-      'La valoración (59 €) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades y transición, hecha para tu animal. Solo te lo propongo si lo necesita, y los 59 € de la valoración se descuentan.',
+      `La valoración (${valuationPrice}) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades y transición, hecha para tu animal. Solo te lo propongo si lo necesita, y los ${valuationPrice} de la valoración se descuentan si lo contratas en los ${valuationCreditDays} días siguientes.`,
     id: 'valoracion-o-plan',
     title: '¿Qué diferencia hay entre la valoración y el plan?',
   },

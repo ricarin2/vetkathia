@@ -8,6 +8,7 @@ import { hasPublicTestimonialCases } from '../../data/testimonials'
 import { trackCTAClick } from '../../lib/analytics'
 import { integrations } from '../../lib/integrations'
 import { BookingButton } from '../common/BookingButton'
+import { valuationPrice } from '../../data/plans'
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -119,7 +120,7 @@ export function MobileNav() {
               }}
               size="lg"
             >
-              Reservar valoración · 59&nbsp;€
+              Reservar valoración · {valuationPrice}
             </BookingButton>
             {integrations.contactEmail ? (
               <p className="mt-4 text-center text-sm text-vetkathia-muted">

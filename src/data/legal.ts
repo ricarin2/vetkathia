@@ -27,7 +27,7 @@ const healthLimits =
   'VetKathia ofrece orientación nutricional veterinaria online. No atiende urgencias y no sustituye el diagnóstico, las pruebas, el tratamiento ni el seguimiento presencial de tu veterinario habitual, sobre todo si hay síntomas activos, medicación o una enfermedad compleja.'
 
 const services =
-  'Valoración Nutricional (videollamada de 60 minutos), Plan Personalizado, Plan con Acompañamiento (1 mes de seguimiento) y planes para animales con patología. El contenido y el precio de cada uno son los que aparecen en la página de planes en el momento de contratar.'
+  'Valoración Nutricional (videollamada de 60 minutos), Plan Personalizado, Plan con Acompañamiento (1 mes de seguimiento), planes para animales con patología y revisión puntual. El contenido y el precio de cada uno son los que aparecen en la página de planes en el momento de contratar.'
 
 export const legalPages: Record<LegalPageKey, LegalPageContent> = {
   legalNotice: {
@@ -189,17 +189,17 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Eliges el servicio en la web, reservas día y hora en Cal.com y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces después de la valoración, solo pagas la diferencia.',
+          'Reservas en Cal.com la Valoración Nutricional o un plan, que la incluye: eliges día y hora y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces en los 30 días siguientes a la videollamada, el precio de la valoración se descuenta y solo pagas la diferencia, con el enlace de pago que Kathia te envía por email. En la patología compleja el precio se cierra tras la valoración; si Kathia no acepta el caso, solo pagas la valoración.',
         title: 'Proceso de contratación',
       },
       {
         content:
-          'Los precios están en euros y son los que aparecen en la web al contratar. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com. VetKathia no recibe ni guarda los datos de tu tarjeta.',
+          'Los precios están en euros, son los que aparecen en la web al contratar y son el precio final por animal: no hay cargos adicionales. Cada animal necesita su propia valoración y su plan. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com o con el enlace de pago que Kathia te envía por email. VetKathia no recibe ni guarda los datos de tu tarjeta.',
         title: 'Precio y pago',
       },
       {
         content:
-          'Los menús en PDF se entregan por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El seguimiento de 1 mes se hace por email o WhatsApp y empieza al entregar el plan.',
+          'Los menús en PDF se entregan por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El seguimiento de 1 mes se hace por email o WhatsApp, empieza el día que recibes el PDF y dura 30 días naturales. Kathia responde en 1 día laborable, de lunes a viernes de 10:00 a 19:00, e incluye hasta 2 ajustes del menú. No es un canal de urgencias.',
         title: 'Plazos de entrega',
       },
       {

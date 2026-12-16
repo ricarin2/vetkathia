@@ -5,7 +5,7 @@ import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
 import { PlanCards } from '../components/sections/PlanCards'
 import { Accordion } from '../components/ui'
-import { plansFaq } from '../data/plans'
+import { pathologyPlans, plans, plansFaq, valuationPrice } from '../data/plans'
 import { createPlansStructuredData } from '../data/structuredData'
 import {
   trackFAQOpen,
@@ -15,7 +15,9 @@ import {
 import { cn } from '../lib/cn'
 import { BookingButton } from '../components/common/BookingButton'
 
-const bookingLabel = 'Reservar valoración · 59\u00a0€'
+const bookingLabel = `Reservar valoración · ${valuationPrice}`
+const [, personalized, accompaniment] = plans
+const [pathologyMild, pathologyComplex] = pathologyPlans
 
 const h2Class =
   'font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-[2.75rem]'
@@ -30,7 +32,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description="Valoración nutricional online de 60 min por 59 €. Si tu perro o gato necesita un plan, pagas solo la diferencia: 89 €, 129 € o, con patología, 139–199 € en total."
+        description={`Valoración nutricional online de 60 min por ${valuationPrice}. Si tu perro o gato necesita un plan, pagas solo la diferencia: ${personalized.price}, ${accompaniment.price} o, con patología, ${pathologyMild.price} o ${pathologyComplex.price} en total.`}
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData
@@ -49,7 +51,7 @@ export function PlansPage() {
             Precios de nutrición veterinaria online
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Todo empieza con una valoración de 59&nbsp;€. El plan, solo si su caso
+            Todo empieza con una valoración de {valuationPrice}. El plan, solo si su caso
             lo necesita: te lo recomiendo y tú decides.
           </p>
         </div>

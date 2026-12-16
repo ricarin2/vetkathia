@@ -23,7 +23,7 @@ import {
   aboutTrustPillars,
   kathiaProfile,
 } from '../data/about'
-import { pathologyPlans, plans } from '../data/plans'
+import { pathologyPlans, plans, valuationPrice } from '../data/plans'
 import { createAboutPageStructuredData } from '../data/structuredData'
 import { trackCTAClick } from '../lib/analytics'
 import { cn } from '../lib/cn'
@@ -37,8 +37,7 @@ const kathiaSrcSet =
 const kathiaAlt =
   'Kathia Sovero, veterinaria nutricionista de VetKathia, con uniforme y fonendoscopio'
 
-const valuationPrice = plans.find((plan) => plan.key === 'valuation')?.price ?? '59 €'
-const bookingLabel = `Reservar valoración · ${valuationPrice.replace(' ', '\u00a0')}`
+const bookingLabel = `Reservar valoración · ${valuationPrice}`
 
 // Misma escala que la home.
 const sectionClass = 'px-5 py-16 sm:px-8 lg:px-10 lg:py-24'
@@ -312,14 +311,13 @@ function Closing() {
         <h2 className={h2Class}>¿Revisamos lo que come?</h2>
         <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85">
           Empezamos por la valoración: 60&nbsp;min por videollamada,{' '}
-          {valuationPrice.replace(' ', '\u00a0')}. Si después necesita un plan, te lo recomiendo y
+          {valuationPrice}. Si después necesita un plan, te lo recomiendo y
           tú decides.
         </p>
         {personalized && accompaniment ? (
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-vetkathia-muted">
-            Planes: {personalized.price.replace(' ', '\u00a0')} o{' '}
-            {accompaniment.price.replace(' ', '\u00a0')} en total (la valoración se descuenta)
-            {pathologyFrom ? `; con patología, desde ${pathologyFrom.replace(' ', '\u00a0')}` : ''}.
+            Planes: {personalized.price} o {accompaniment.price} en total (la valoración se descuenta)
+            {pathologyFrom ? `; con patología, desde ${pathologyFrom}` : ''}.
           </p>
         ) : null}
         <BookButton className="mt-7 w-full sm:w-auto" location="sobre mi final" />
@@ -341,7 +339,7 @@ export function AboutPage() {
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description="Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: 59 €."
+        description={`Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: ${valuationPrice}.`}
         title="Kathia Sovero, veterinaria nutricionista online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />

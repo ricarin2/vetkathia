@@ -1,3 +1,15 @@
+import {
+  followUpRules,
+  pathologyPlans,
+  plans,
+  priceNote,
+  reviewOffer,
+  valuationCreditNote,
+} from './plans'
+
+const [valuation, personalized, accompaniment] = plans
+const [pathologyMild, pathologyComplex] = pathologyPlans
+
 export type FaqItem = {
   content: string
   id: string
@@ -18,7 +30,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Empieza por la Valoración Nutricional de 60 minutos: es el primer paso en todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. Los 59 € de la valoración se descuentan.',
+          `Empieza por la Valoración Nutricional de 60 minutos: es el primer paso en todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. ${valuationCreditNote}`,
         id: 'no-se-plan',
         title: '¿Qué plan elijo si tengo dudas?',
       },
@@ -62,7 +74,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'La Valoración Nutricional (59 €) es la videollamada de 60 minutos: revisamos su alimentación y te digo qué cambiar primero. El Plan Personalizado (89 € en total) añade un menú en PDF con cantidades y guía de transición. El Plan con Acompañamiento (129 €) suma 1 mes de seguimiento por email o WhatsApp y ajustes. Si tiene una enfermedad, el plan con patología (139 € o 199 €) adapta el menú a su caso e incluye también 1 mes de seguimiento.',
+          `La Valoración Nutricional (${valuation.price}) es la videollamada de 60 minutos: revisamos su alimentación y te doy un informe con qué cambiar primero y la ruta recomendada. El Plan Personalizado (${personalized.price} en total) añade el menú en PDF con cantidades, el calendario de transición, la lista de compra, el diario y 7 días para dudas. El Plan con Acompañamiento (${accompaniment.price}) suma la revisión del diario los días 3, 7 y 14, 1 mes de seguimiento por email o WhatsApp, hasta 2 ajustes y un informe para su veterinario. Si su veterinario le ha diagnosticado una enfermedad que condiciona la dieta, el plan con patología (${pathologyMild.price}, o ${pathologyComplex.price} si es compleja, con precio cerrado tras la valoración) adapta el menú a su diagnóstico e incluye también 1 mes de seguimiento. ${priceNote}`,
         id: 'diferencia-planes',
         title: '¿Qué diferencia hay entre la valoración y los planes?',
       },
@@ -74,7 +86,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         content:
-          'El Plan Personalizado incluye el menú completo, sin revisión posterior. El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento por email o WhatsApp para resolver dudas y ajustar el plan según cómo responda.',
+          `El Plan Personalizado incluye 7 días para dudas sobre el PDF, sin revisión del diario ni ajustes. El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento por email o WhatsApp. ${followUpRules.join(' ')} Más adelante puedes pedir una ${reviewOffer.name.toLowerCase()} de ${reviewOffer.price}, pago único.`,
         id: 'seguimiento-personalizado',
         title: '¿Hay seguimiento después del plan?',
       },

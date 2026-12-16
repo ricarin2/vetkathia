@@ -7,6 +7,7 @@ import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Accordion } from '../components/ui'
 import { BookingButton } from '../components/common/BookingButton'
+import { valuationPrice } from '../data/plans'
 
 export function FaqPage() {
   return (
@@ -77,7 +78,7 @@ export function FaqPage() {
             rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
             size="lg"
           >
-            Reservar valoración · 59&nbsp;€
+            Reservar valoración · {valuationPrice}
           </BookingButton>
         </div>
       </section>

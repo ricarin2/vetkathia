@@ -23,8 +23,9 @@ import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { BookingButton } from '../components/common/BookingButton'
+import { valuationPrice } from '../data/plans'
 
-const bookingLabel = 'Reservar valoración · 59 €'
+const bookingLabel = `Reservar valoración · ${valuationPrice}`
 const testHref = '/test-alimentacion'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
 const kathiaSrcSet =
@@ -188,7 +189,7 @@ const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
   },
   {
     icon: FileText,
-    text: 'Si su caso lo pide, te propongo un plan. Los 59 € se descuentan.',
+    text: `Si su caso lo pide, te propongo un plan. Los ${valuationPrice} se descuentan.`,
     title: 'Plan, solo si lo necesita',
   },
 ]
@@ -536,7 +537,7 @@ function FaqAndClosing() {
             ¿Empezamos por su alimentación?
           </h2>
           <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85">
-            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€. El plan, solo si
+            Valoración de 60&nbsp;min por videollamada, {valuationPrice}. El plan, solo si
             lo necesita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
@@ -555,7 +556,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description="Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: 59 €."
+        description={`Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: ${valuationPrice}.`}
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData

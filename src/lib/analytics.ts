@@ -1,32 +1,32 @@
 import { sendGoogleEvent } from './googleAnalytics'
 import { getTrafficAttribution } from './trafficAttribution'
-import { type PlanKey } from './planCheckout'
+import { pathologyPlans, plans } from '../data/plans'
 
 export type AnalyticsPayload = Record<
   string,
   boolean | number | string | undefined
 >
 
-const planAnalytics: Record<PlanKey, { planName: string; price: number }> = {
-  accompaniment: {
-    planName: 'Plan con Acompañamiento',
-    price: 129,
-  },
-  personalized: {
-    planName: 'Plan Personalizado',
-    price: 89,
-  },
-  valuation: {
-    planName: 'Valoración Nutricional',
-    price: 59,
-  },
-}
+type AnalyticsPlan = { planKey: string; planName: string; price: number }
 
-const planKeysByName: Record<string, PlanKey> = {
-  'Plan con Acompañamiento': 'accompaniment',
-  'Plan Personalizado': 'personalized',
-  'Valoración Nutricional': 'valuation',
-}
+// Precios de src/data/plans.ts. La patología compleja usa su precio mínimo
+// («desde»): el importe real se cierra tras la valoración.
+const analyticsPlans: AnalyticsPlan[] = [
+  ...plans.map((plan) => ({ planKey: plan.key, planName: plan.name, price: plan.amount })),
+  ...pathologyPlans.map((plan) => ({
+    planKey: plan.key,
+    planName: `Plan con ${plan.name.toLowerCase()}`,
+    price: plan.amount,
+  })),
+]
+
+const planAnalytics: Record<string, AnalyticsPlan> = Object.fromEntries(
+  analyticsPlans.map((plan) => [plan.planKey, plan]),
+)
+
+const planKeysByName: Record<string, string> = Object.fromEntries(
+  analyticsPlans.map((plan) => [plan.planName, plan.planKey]),
+)
 
 const sensitivePayloadKeys = new Set([
   'additionalComments',
@@ -69,9 +69,7 @@ function resolvePlanPayload(payload: AnalyticsPayload) {
           ? payload.checkoutPlan
           : undefined
   const normalizedPlanKey =
-    planKey === 'valuation' ||
-    planKey === 'personalized' ||
-    planKey === 'accompaniment'
+    planKey && planAnalytics[planKey]
       ? planKey
       : typeof payload.planName === 'string'
         ? planKeysByName[payload.planName]
@@ -79,10 +77,7 @@ function resolvePlanPayload(payload: AnalyticsPayload) {
 
   if (!normalizedPlanKey) return {}
 
-  return {
-    planKey: normalizedPlanKey,
-    ...planAnalytics[normalizedPlanKey],
-  }
+  return { ...planAnalytics[normalizedPlanKey] }
 }
 
 function buildAnalyticsPayload(payload: AnalyticsPayload = {}) {

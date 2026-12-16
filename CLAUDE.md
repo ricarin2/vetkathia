@@ -17,26 +17,39 @@ dilo explícitamente, no lo asumas.
   `robots.txt`, `llms.txt` y JSON-LD lo usan (fallback en `SEOHead.tsx` y `structuredData.ts`, sobrescribible con
   `VITE_SITE_URL`).
 
-## Oferta (fuente: `src/data/plans.ts`)
+## Oferta (fuente única: `src/data/plans.ts`; ningún importe escrito a mano fuera de ahí)
 
-- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio.
-- Plan Personalizado: 89 € total (quien ya pagó la valoración abona 30 € más).
-- Plan con Acompañamiento: 129 € total (abona 70 € más). Incluye 1 mes de seguimiento por email o WhatsApp.
-- Plan con patología (lo indica el cliente; Kathia lo confirma): leve 139 €, compleja 199 €. Incluye valoración,
-  revisión de analíticas, menú en PDF y 1 mes de seguimiento.
-- Precios temporales. El plan posterior **nunca es automático**: Kathia lo recomienda tras la
-  videocita y el cliente acepta. No hay revisión previa gratuita. Nunca prometas curas.
+Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicionales (no pongas «IVA incluido»).
+- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio. Incluye informe de 1 página (qué cambiar
+  primero, ruta recomendada y coste mensual aproximado). Sube a 69 € tras 10 valoraciones pagadas o 5 reseñas
+  públicas; no se anuncia como «precio de lanzamiento».
+- Plan Personalizado: 109 € total (quien ya pagó la valoración abona 50 € más). Menú PDF en máx. 7 días, transición
+  14 días, lista de compra con 2–3 opciones por categoría, diario y 7 días de dudas.
+- Plan con Acompañamiento: 149 € total (90 € más). Diario revisado días 3/7/14, 1 mes de seguimiento con límites,
+  hasta 2 ajustes e informe para su veterinario. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
+- Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 159 € (100 € más); compleja **desde
+  229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;
+  si Kathia no acepta el caso, solo se paga la valoración.
+- Revisión puntual: 45 €, pago único (nunca suscripción).
+- El descuento de la valoración vale 30 días desde la videollamada. Cada animal, su valoración y su plan.
+- Límites del seguimiento en `followUpRules` (`plans.ts`) y en las condiciones (`legal.ts`).
+- Naturcanin: no publiques nota de independencia ni afirmes si hay comisión hasta que Ricardo lo confirme.
+- Cada plan (salvo la patología compleja) se reserva directo en su evento de Cal.com por el precio total, con la
+  valoración incluida (decisión de Ricardo, 16/12/2026). Quien ya pagó la valoración no reserva en la web: Kathia
+  le envía el enlace de la diferencia. No hay revisión previa gratuita. Nunca prometas curas.
 
 ## Flujo prioritario
 
-`Botón «Reservar valoración» (BookingButton) → Cal.com directo (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → cobro extra por PayPal manual`
+`Botón «Reservar valoración» (BookingButton) o «Reservar plan» → Cal.com directo (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → enlace de pago de la diferencia por email (Cal.com o PayPal manual)`
 
 Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO/AEO, 4) analítica,
 5) escalabilidad (CRM, área privada) solo tras validar.
 
 Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - Los botones de la valoración van directos a Cal.com (`BookingButton`, `getValuationBookingHref`, decisión de Ricardo
-  del 15/12/2026). `/contratar` queda como respaldo noindex y para los planes posteriores pendientes de su enlace de Cal.com.
+  del 15/12/2026). Los botones «Reservar plan» van a su evento de Cal.com (`getPlanBookingHref`:
+  `plan-personalizado-109`, `plan-acompanamiento-149`, `plan-patologia-leve-159`; llevan el precio en la URL, así que
+  si cambia un precio hay que cambiar también el evento y su enlace). La web no enlaza la patología compleja. La tarjeta dice cuánto paga de más quien ya hizo la valoración. `/contratar` queda como respaldo noindex.
 - El enlace a Cal.com solo se usa si `calComConfigured` **y** `legalReady` (si no, el botón lleva a `/contratar`, bloqueado). Con las legales
   incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.
 - Sin `VITE_FORMSPREE_ENDPOINT`, en producción el envío se bloquea; nunca redirigir a `/gracias` con falso éxito.
