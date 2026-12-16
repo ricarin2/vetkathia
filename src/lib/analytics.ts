@@ -109,12 +109,12 @@ function emitAnalyticsEvent(eventName: string, payload: AnalyticsPayload = {}) {
 }
 
 /** Clic en «Elegir hora y pagar»: sale a Cal.com. No prueba que haya pagado. */
-export function trackBookingClick(planName: string) {
+export function trackBookingClick(planName: string, value?: number) {
   const planKey = planKeysByName[planName]
   emitAnalyticsEvent('begin_checkout', {
     currency: 'EUR',
     planName,
-    value: planKey ? planAnalytics[planKey].price : undefined,
+    value: value ?? (planKey ? planAnalytics[planKey].price : undefined),
   })
 }
 
