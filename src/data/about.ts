@@ -72,38 +72,25 @@ export const aboutTrustPillars = [
   },
 ]
 
-export const aboutBlocks = [
-  {
-    items: [
-      'Valoro especie, etapa de vida, salud, alimentación actual y rutina familiar.',
-      'Busco planes realistas y aplicables en el día a día.',
-      'Trabajo sin extremos: natural no significa improvisado.',
-    ],
-    title: 'Mi enfoque',
-  },
-  {
-    items: [
-      'Perros y gatos que necesitan mejorar su alimentación.',
-      'Animales senior que requieren revisar necesidades y tolerancias.',
-      'Digestiones sensibles, sobrepeso, dudas con cantidades o transiciones a comida real.',
-      'Casos con patologías, siempre valorando si necesitan atención clínica previa.',
-    ],
-    title: 'Qué tipo de casos trabajo',
-  },
-  {
-    items: [
-      'No prometo curas ni resultados garantizados.',
-      'No sustituyo urgencias veterinarias ni el seguimiento de tu veterinario habitual.',
-      'No uso recetas universales ni planes copiados de internet.',
-    ],
-    title: 'Qué no hago',
-  },
-  {
-    items: [
-      'BARF puede encajar en algunos casos, pero no es el único camino.',
-      'A veces tiene más sentido una dieta cocinada, mixta, natural comercial o una transición gradual.',
-      'La recomendación depende del animal, no de una moda.',
-    ],
-    title: 'Por qué no sigo una única dieta para todos',
-  },
+// Página «Sobre mí»: listas cortas, cada idea una sola vez.
+export const aboutApproach = [
+  'BARF puede encajar en algunos casos, pero no es el único camino.',
+  'A veces tiene más sentido una dieta cocinada, mixta, natural comercial o una transición gradual.',
+  'Valoro especie, etapa de vida, salud, alimentación actual y rutina familiar.',
+  'La recomendación depende del animal, no de una moda.',
+]
+
+// En el mismo orden que los iconos de AboutPage (perro, gato, senior, patología).
+export const aboutCaseTypes = [
+  'Perros con digestiones sensibles, sobrepeso o dudas con las cantidades.',
+  'Gatos que comen poco, son selectivos o beben poca agua.',
+  'Perros y gatos senior cuyas necesidades han cambiado con los años.',
+  'Casos con patologías, valorando antes si necesitan atención clínica.',
+]
+
+export const aboutLimits = [
+  'No prometo curas ni resultados garantizados.',
+  'No sustituyo urgencias veterinarias ni el seguimiento de tu veterinario habitual.',
+  'No uso recetas universales ni planes copiados de internet.',
+  'No hago consultas a domicilio: todo es online, por videollamada.',
 ]

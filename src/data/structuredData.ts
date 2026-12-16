@@ -37,6 +37,7 @@ type PageStructuredDataConfig = {
   description: string
   faqItems?: FaqStructuredDataItem[]
   name: string
+  pageType?: 'WebPage' | 'ProfilePage'
   path: string
   primaryEntityId?: string
 }
@@ -172,8 +173,15 @@ const kathiaPersonNode = {
       name: 'Colegio Oficial de Veterinarios de Madrid',
     },
   },
+  description:
+    'Veterinaria colegiada dedicada a la nutrición de perros y gatos, también senior. Atiende online por videollamada.',
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Veterinaria nutricionista',
+  },
   image: absoluteUrl('/images/kathia-vet-900.webp'),
   jobTitle: 'Veterinaria nutricionista',
+  knowsLanguage: 'es',
   knowsAbout: [
     'Nutrición veterinaria',
     'Alimentación de perros y gatos',
@@ -236,12 +244,13 @@ function createPlanNodes() {
 function createWebPageNode({
   description,
   name,
+  pageType = 'WebPage',
   path,
   primaryEntityId = ids.vetkathia,
 }: PageStructuredDataConfig) {
   return {
     '@id': fragmentUrl(path, 'webpage'),
-    '@type': 'WebPage',
+    '@type': pageType,
     about: {
       '@id': primaryEntityId,
     },
@@ -367,8 +376,9 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      'Kathia, veterinaria colegiada dedicada a la nutrición de perros y gatos. Consulta online por videollamada, con criterio veterinario y adaptada a cada caso.',
-    name: 'Kathia, veterinaria de nutrición online | VetKathia',
+      'Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: 59 €.',
+    name: 'Kathia Sovero, veterinaria nutricionista online | VetKathia',
+    pageType: 'ProfilePage',
     path: '/sobre-mi',
     primaryEntityId: ids.kathia,
   })
