@@ -20,8 +20,8 @@ import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
 
 
-/** Plan destacado en /planes: el que conviene en la mayoría de casos con seguimiento. */
-const recommendedPlanKey = 'accompaniment'
+/** Plan destacado en /planes (decisión de Ricardo, 16/12/2026). «Recomendado», no «más popular»: aún no hay ventas que lo respalden. */
+const recommendedPlanKey = 'personalized'
 
 const priceClass =
   'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
