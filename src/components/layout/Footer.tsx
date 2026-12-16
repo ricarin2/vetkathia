@@ -99,7 +99,7 @@ export function Footer() {
             <div className="mt-6 flex flex-col items-center gap-2 lg:items-start">
               {whatsappHref ? (
                 <a
-                  className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-7 text-lg font-semibold text-vetkathia-text shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
+                  className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-vetkathia-border bg-white px-7 text-lg font-semibold text-vetkathia-text transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
                   href={whatsappHref}
                   onClick={() => {
                     trackCTAClick('WhatsApp', 'footer ayuda')

@@ -21,7 +21,7 @@ export function WhatsAppButton() {
   return (
     <a
       aria-label="Escribir por WhatsApp"
-      className="whatsapp-in floating-corner fixed right-[var(--floating-gap)] z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-vetkathia-border bg-white text-[#1f9d55] shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-soft focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-95"
+      className="whatsapp-in floating-corner fixed right-[var(--floating-gap)] z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-vetkathia-border bg-white text-[#1f9d55] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60 active:scale-95"
       href={href}
       onClick={() => trackWhatsAppClick('boton flotante')}
       rel="noreferrer"
