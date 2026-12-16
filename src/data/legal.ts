@@ -79,17 +79,17 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
+          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono o WhatsApp si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
         title: 'Qué datos tratamos',
       },
       {
         content:
-          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
+          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Si haces el test gratuito, guardamos tu email, tu WhatsApp si lo das, tus respuestas y el resultado para que Kathia pueda escribirte sobre ese resultado. Solo si marcas la casilla del test te enviamos por email consejos de alimentación y novedades de VetKathia; cada email incluye un enlace para darte de baja. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
         title: 'Para qué los usamos',
       },
       {
         content:
-          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para conservar datos ante posibles reclamaciones y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f).',
+          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar o haces el test gratuito, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para los consejos y novedades por email, la base es el consentimiento que das al marcar la casilla del test, separado del anterior y opcional (art. 6.1.a RGPD y art. 21 de la Ley 34/2002, LSSI). Para conservar datos ante posibles reclamaciones y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f).',
         title: 'Base jurídica',
       },
       {
@@ -104,7 +104,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí.',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test y envía los consejos por email a quien los ha aceptado), Vercel (alojamiento de la web), Google (correo de Gmail y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí o nos das tu número.',
         title: 'Destinatarios y proveedores',
       },
       {
@@ -114,7 +114,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Si contratas un servicio, guardamos tus datos y los del caso durante 5 años desde el último servicio, el plazo para posibles reclamaciones. Si solo nos escribes o rellenas el formulario sin contratar, los borramos en un máximo de 12 meses. Puedes pedir que los borremos antes, salvo lo que debamos conservar por ley.',
+          'Si contratas un servicio, guardamos tus datos y los del caso durante 5 años desde el último servicio, el plazo para posibles reclamaciones. Si solo nos escribes, rellenas el formulario o haces el test sin contratar, los borramos en un máximo de 12 meses. Si aceptaste recibir consejos por email, conservamos tu email para enviártelos hasta que te des de baja. Puedes pedir que los borremos antes, salvo lo que debamos conservar por ley.',
         title: 'Plazo de conservación',
       },
       {

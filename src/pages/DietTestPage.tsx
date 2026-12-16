@@ -1,62 +1,100 @@
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Check, LoaderCircle, RotateCcw } from 'lucide-react'
+import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
 
+import { BookingButton } from '../components/common/BookingButton'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
+import { Checkbox } from '../components/ui/Checkbox'
+import { Input } from '../components/ui/Input'
+import {
+  dietTestAnswerLabels,
+  dietTestQuestions,
+  dietTestSources,
+  getDietTestResult,
+} from '../data/dietTest'
 import { valuationCreditNote } from '../data/plans'
 import { createDietTestPageStructuredData } from '../data/structuredData'
-import { trackCTAClick, trackDietTestComplete } from '../lib/analytics'
+import {
+  trackCTAClick,
+  trackDietTestComplete,
+  trackDietTestLead,
+} from '../lib/analytics'
 import { cn } from '../lib/cn'
-import { BookingButton } from '../components/common/BookingButton'
+import { integrations } from '../lib/integrations'
+import { submitTestLead } from '../lib/submitTestLead'
 
 /*
- * Test orientativo y gratuito. Las respuestas no salen del navegador: no se
- * envían a analítica ni se guardan (son datos de salud del animal).
+ * Test orientativo y gratuito. Para ver el resultado se pide el email (y el
+ * WhatsApp, opcional); se guardan con las respuestas en Brevo, o en Formspree
+ * de respaldo (api/test-lead.ts). A la analítica solo va el resultado, nunca
+ * el contacto ni las respuestas.
  */
-const questions = [
-  '¿Tiene 7 años o más?',
-  '¿Ha ganado o perdido peso en el último año?',
-  '¿Tiene a menudo heces blandas, gases o vómitos?',
-  '¿Come con menos ganas que antes o es muy selectivo?',
-  '¿Has cambiado varias veces de comida sin dar con una que le siente bien?',
-  '¿Le preparas comida casera o BARF sin una pauta veterinaria?',
-]
+const questions = dietTestQuestions
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-type Result = { text: string; title: string }
+type FormErrors = { email?: string; whatsapp?: string }
 
-function getResult(yesCount: number): Result {
-  if (yesCount === 0) {
-    return {
-      text: 'Por lo que cuentas, su alimentación parece bien encaminada. Si quieres confirmarlo o vas a cambiarle la comida, una valoración te da una referencia profesional.',
-      title: 'Va por buen camino',
-    }
+function validate(email: string, whatsapp: string): FormErrors {
+  const errors: FormErrors = {}
+  if (!emailPattern.test(email.trim())) {
+    errors.email = 'Escribe un email válido, por ejemplo nombre@gmail.com.'
   }
-  if (yesCount <= 2) {
-    return {
-      text: 'Hay algún punto que merece la pena revisar. Muchas veces bastan ajustes pequeños en cantidades, tipo de comida o rutina, pero conviene saber cuáles antes de cambiar nada.',
-      title: 'Merece una revisión',
-    }
+  if (whatsapp.trim() && whatsapp.replace(/\D/g, '').length < 9) {
+    errors.whatsapp = 'Revisa el número (al menos 9 cifras) o déjalo en blanco.'
   }
-  return {
-    text: 'Varias respuestas apuntan a que su alimentación necesita una revisión con criterio veterinario. En la valoración vemos qué come, cómo le sienta y por dónde empezar.',
-    title: 'Conviene revisarla pronto',
-  }
+  return errors
 }
 
 export function DietTestPage() {
   const [answers, setAnswers] = useState<boolean[]>([])
+  const [unlocked, setUnlocked] = useState(false)
+  const [email, setEmail] = useState('')
+  const [whatsapp, setWhatsapp] = useState('')
+  const [marketingConsent, setMarketingConsent] = useState(false)
+  const [gotcha, setGotcha] = useState('')
+  const [errors, setErrors] = useState<FormErrors>({})
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
+
   const step = answers.length
   const isDone = step >= questions.length
   const yesCount = answers.filter(Boolean).length
-  const result = isDone ? getResult(yesCount) : null
+  const result = isDone ? getDietTestResult(yesCount) : null
+  const reasons = questions.filter((_, index) => answers[index])
 
   function answer(value: boolean) {
     const next = [...answers, value]
     setAnswers(next)
     if (next.length === questions.length) {
       trackCTAClick('Test completado', 'test alimentacion')
-      trackDietTestComplete(getResult(next.filter(Boolean).length).title)
+      trackDietTestComplete(getDietTestResult(next.filter(Boolean).length).title)
+    }
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!result) return
+    const nextErrors = validate(email, whatsapp)
+    setErrors(nextErrors)
+    if (nextErrors.email || nextErrors.whatsapp) return
+
+    setStatus('sending')
+    try {
+      await submitTestLead({
+        _gotcha: gotcha,
+        answers: questions
+          .map((question, index) => `${dietTestAnswerLabels[question.key]}: ${answers[index] ? 'sí' : 'no'}`)
+          .join(', '),
+        email: email.trim(),
+        marketingConsent,
+        result: result.title,
+        whatsapp: whatsapp.trim(),
+      })
+      trackDietTestLead(marketingConsent)
+      setStatus('idle')
+      setUnlocked(true)
+    } catch {
+      setStatus('error')
     }
   }
 
@@ -64,7 +102,7 @@ export function DietTestPage() {
     <>
       <SEOHead
         canonicalPath="/test-alimentacion"
-        description="Test gratuito de 1 minuto: seis preguntas para saber si la alimentación de tu perro o gato merece una revisión veterinaria."
+        description="Test gratuito de 1 minuto: siete preguntas basadas en guías veterinarias (WSAVA, AAHA) para saber si la alimentación de tu perro o gato merece una revisión."
         title="Test: ¿necesita tu perro o gato revisar su dieta? | VetKathia"
       />
       <StructuredData data={createDietTestPageStructuredData()} />
@@ -109,12 +147,16 @@ export function DietTestPage() {
                   />
                 </div>
 
-                <h2
-                  className="mt-6 min-h-[4.5rem] text-[1.375rem] font-bold leading-snug text-vetkathia-text"
-                  key={step}
-                >
-                  {questions[step]}
-                </h2>
+                <div className="mt-6 min-h-[7rem]" key={step}>
+                  <h2 className="text-[1.375rem] font-bold leading-snug text-vetkathia-text">
+                    {questions[step].text}
+                  </h2>
+                  {questions[step].hint ? (
+                    <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
+                      {questions[step].hint}
+                    </p>
+                  ) : null}
+                </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3">
                   {[
@@ -135,6 +177,115 @@ export function DietTestPage() {
                   ))}
                 </div>
               </>
+            ) : result && !unlocked ? (
+              <form noValidate onSubmit={handleSubmit}>
+                <div className="flex items-center justify-between text-sm text-vetkathia-muted">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-vetkathia-text">
+                    <Check className="h-4 w-4 text-vetkathia-primary-dark" aria-hidden="true" />
+                    Test completado
+                  </span>
+                  <button
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-1 font-semibold text-vetkathia-primary-dark hover:text-vetkathia-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
+                    onClick={() => setAnswers(answers.slice(0, -1))}
+                    type="button"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    Atrás
+                  </button>
+                </div>
+                <h2 className="mt-4 text-[1.5rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text">
+                  Tu resultado está listo
+                </h2>
+                <p className="mt-2 leading-7 text-vetkathia-text/85">
+                  Déjanos tu email para verlo. Así Kathia puede escribirte si tiene algo que
+                  comentarte sobre tus respuestas.
+                </p>
+
+                <div className="mt-5 space-y-4">
+                  <Input
+                    autoComplete="email"
+                    error={errors.email}
+                    inputMode="email"
+                    label="Email"
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="nombre@gmail.com"
+                    required
+                    type="email"
+                    value={email}
+                  />
+                  <Input
+                    autoComplete="tel"
+                    error={errors.whatsapp}
+                    helpText="Opcional. Solo para comentarte el resultado si lo prefieres por ahí."
+                    inputMode="tel"
+                    label="WhatsApp (opcional)"
+                    onChange={(event) => setWhatsapp(event.target.value)}
+                    placeholder="600 000 000"
+                    type="tel"
+                    value={whatsapp}
+                  />
+                  {/* Campo trampa para bots: oculto a personas y lectores de pantalla. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="test-website">No rellenes este campo</label>
+                    <input
+                      autoComplete="off"
+                      id="test-website"
+                      name="_gotcha"
+                      onChange={(event) => setGotcha(event.target.value)}
+                      tabIndex={-1}
+                      type="text"
+                      value={gotcha}
+                    />
+                  </div>
+                  <Checkbox
+                    checked={marketingConsent}
+                    label="Quiero recibir por email consejos de alimentación y novedades de VetKathia. Puedo darme de baja cuando quiera."
+                    onChange={(event) => setMarketingConsent(event.target.checked)}
+                  />
+                </div>
+
+                {status === 'error' ? (
+                  <p
+                    className="mt-4 rounded-2xl bg-vetkathia-cream px-4 py-3 text-sm font-medium leading-6 text-vetkathia-primary-dark"
+                    role="alert"
+                  >
+                    No se ha podido guardar tu email. Inténtalo de nuevo en un momento.
+                  </p>
+                ) : null}
+
+                <button
+                  className="mt-5 inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-vetkathia-primary-dark px-6 text-lg font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-vetkathia-text active:scale-[0.98] disabled:cursor-wait disabled:opacity-75 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
+                  disabled={status === 'sending'}
+                  type="submit"
+                >
+                  {status === 'sending' ? (
+                    <>
+                      <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />
+                      Guardando…
+                    </>
+                  ) : (
+                    <>
+                      Ver mi resultado
+                      <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+
+                <p className="mt-4 text-xs leading-5 text-vetkathia-muted">
+                  Al pulsar «Ver mi resultado» aceptas que VetKathia (Kathia Sovero Silva
+                  Santisteban) guarde tu email, tu WhatsApp si lo das y tus respuestas para
+                  escribirte sobre este resultado. Los consejos por email solo si marcas la
+                  casilla. Se guardan en Brevo, nuestro proveedor de email, o en Formspree. Puedes pedir que los
+                  borremos en {integrations.contactEmail}. Más información en la{' '}
+                  <Link
+                    className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
+                    to="/privacidad"
+                  >
+                    política de privacidad
+                  </Link>
+                  .
+                </p>
+              </form>
             ) : result ? (
               <>
                 <p className="text-sm font-semibold text-vetkathia-muted">Tu resultado</p>
@@ -142,12 +293,30 @@ export function DietTestPage() {
                   {result.title}
                 </h2>
                 <p className="mt-3 leading-7 text-vetkathia-text/85">{result.text}</p>
-                <p className="mt-4 font-semibold text-vetkathia-text">
+
+                {reasons.length > 0 ? (
+                  <div className="mt-5">
+                    <h3 className="font-bold text-vetkathia-text">Por qué lo decimos</h3>
+                    <ul className="mt-2 space-y-3">
+                      {reasons.map((reason) => (
+                        <li className="flex gap-2.5 text-[0.9375rem] leading-6 text-vetkathia-text/85" key={reason.key}>
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-vetkathia-primary-dark"
+                          />
+                          {reason.why}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <p className="mt-5 font-semibold text-vetkathia-text">
                   Valoración Nutricional: 60&nbsp;min por videollamada, 59&nbsp;€.
                 </p>
 
                 <BookingButton
-                  className="mt-6"
+                  className="mt-4"
                   fullWidth
                   onClick={() => trackCTAClick('Reservar valoración inicial', 'test resultado')}
                   rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
@@ -179,9 +348,35 @@ export function DietTestPage() {
           </div>
 
           <p className="mt-6 text-center text-sm leading-6 text-vetkathia-muted">
-            Es orientativo y tus respuestas no se guardan. Si los síntomas son
-            repentinos o intensos, acude a tu veterinario o a urgencias.
+            Es orientativo: no sustituye la exploración de tu veterinario. Si los síntomas
+            son repentinos o intensos, acude a tu veterinario o a urgencias.
           </p>
+
+          <details className="mt-8 rounded-2xl border border-vetkathia-border bg-white/60 px-5 py-4">
+            <summary className="cursor-pointer font-semibold text-vetkathia-text">
+              En qué se basa este test
+            </summary>
+            <p className="mt-3 text-sm leading-6 text-vetkathia-text/85">
+              Cada pregunta corresponde a un factor de riesgo nutricional que recogen las guías
+              veterinarias. La WSAVA recomienda revisar la alimentación más a fondo cuando
+              aparece cualquiera de ellos.
+            </p>
+            <ul className="mt-3 space-y-2 text-sm leading-6">
+              {dietTestSources.map((source) => (
+                <li key={source.href}>
+                  <a
+                    className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text"
+                    href={source.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {source.label}
+                  </a>
+                  <span className="block text-vetkathia-muted">{source.citation}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </section>
     </>

@@ -147,6 +147,11 @@ export function trackDietTestComplete(result: string) {
   emitAnalyticsEvent('diet_test_complete', { result })
 }
 
+/** Contacto dejado en el test (sin email, teléfono ni respuestas en el evento). */
+export function trackDietTestLead(marketingConsent: boolean) {
+  emitAnalyticsEvent('diet_test_lead', { marketing_consent: marketingConsent })
+}
+
 export function trackWhatsAppClick(location: string) {
   emitAnalyticsEvent('whatsapp_click', { location })
 }
