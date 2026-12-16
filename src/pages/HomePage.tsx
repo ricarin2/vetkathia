@@ -233,7 +233,6 @@ function HowItWorks() {
         {/* Los precios van en su propio bloque de color para separarlos de los pasos. */}
         <div
           className="-mx-3 mt-14 scroll-mt-24 rounded-[2rem] bg-vetkathia-accent/[0.12] px-4 pb-10 pt-12 sm:mx-0 sm:px-8 lg:mt-20 lg:rounded-[2.5rem] lg:px-12 lg:pb-12 lg:pt-14"
-          data-hide-mobile-sticky
           id="planes"
         >
           <div className="text-center lg:mx-auto lg:max-w-2xl">
@@ -563,7 +562,6 @@ function FaqAndClosing() {
 
         <div
           className="reveal mt-12 rounded-[1.75rem] bg-vetkathia-surface px-4 py-10 text-center sm:px-10"
-          data-hide-mobile-sticky
         >
           <h2 className={h2Class}>
             ¿Empezamos por <Accent>su alimentación</Accent>?
