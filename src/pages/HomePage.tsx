@@ -203,20 +203,26 @@ function HowItWorks() {
           Cómo funciona
         </SectionHeader>
 
-        <ol className="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-3 sm:gap-8 lg:mt-14 lg:gap-12">
-          {steps.map(({ text, title }, index) => (
-            <li className="step-reveal border-t-2 border-vetkathia-text pt-4" key={title}>
-              <p
-                aria-hidden="true"
-                className="font-sans text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-vetkathia-primary-dark tabular-nums"
-              >
-                {index + 1}
-              </p>
-              <h3 className="mt-3 text-lg font-bold text-vetkathia-text">
-                <span className="sr-only">{index + 1}. </span>
-                {title}
-              </h3>
-              <p className="mt-1 leading-7 text-vetkathia-text/85">{text}</p>
+        <ol className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-8 lg:mt-14 lg:gap-12">
+          {steps.map(({ icon: Icon, text, title }, index) => (
+            <li className="step-reveal relative flex gap-4 sm:flex-col sm:gap-3" key={title}>
+              {/* Escritorio: línea que une los pasos. */}
+              {index < steps.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-16 right-[-2rem] top-6 hidden h-px bg-vetkathia-border lg:block"
+                />
+              ) : null}
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-vetkathia-primary bg-vetkathia-cream text-vetkathia-primary-dark">
+                <Icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-vetkathia-text">
+                  <span className="tabular-nums text-vetkathia-primary-dark">{index + 1}.</span>{' '}
+                  {title}
+                </h3>
+                <p className="mt-1 leading-7 text-vetkathia-text/85">{text}</p>
+              </div>
             </li>
           ))}
         </ol>
