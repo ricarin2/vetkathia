@@ -1,6 +1,19 @@
 const firstTouchStorageKey = 'vetkathia_first_touch_attribution'
 const lastTouchStorageKey = 'vetkathia_last_touch_attribution'
 
+/*
+ * Consentimiento: la atribución solo se guarda en el navegador (localStorage y
+ * sessionStorage) si la persona acepta las cookies de estadística en Cookiebot.
+ * Mientras tanto se mantiene en memoria y se pierde al cerrar o recargar la página.
+ */
+let memoryFirstTouch: StoredFirstTouchAttribution | null = null
+let memoryLastTouch: StoredLastTouchAttribution | null = null
+let listeningConsent = false
+
+function hasStatisticsConsent() {
+  return Boolean(window.Cookiebot?.consent?.statistics)
+}
+
 export const utmParamKeys = [
   'utm_source',
   'utm_medium',
@@ -113,6 +126,7 @@ function readStorage<T>(storage: Storage | undefined, key: string) {
 }
 
 function writeStorage(storage: Storage | undefined, key: string, value: unknown) {
+  if (!hasStatisticsConsent()) return
   try {
     storage?.setItem(key, JSON.stringify(value))
   } catch {
@@ -126,12 +140,12 @@ function resolveFirstTouch(
   referrer: string,
   timestamp: string,
 ) {
-  const storedFirstTouch = readStorage<StoredFirstTouchAttribution>(
-    window.localStorage,
-    firstTouchStorageKey,
-  )
+  const storedFirstTouch =
+    readStorage<StoredFirstTouchAttribution>(window.localStorage, firstTouchStorageKey) ??
+    memoryFirstTouch
 
   if (storedFirstTouch?.first_touch_timestamp) {
+    memoryFirstTouch = storedFirstTouch
     return storedFirstTouch
   }
 
@@ -143,6 +157,7 @@ function resolveFirstTouch(
     first_touch_timestamp: timestamp,
   }
 
+  memoryFirstTouch = firstTouch
   writeStorage(window.localStorage, firstTouchStorageKey, firstTouch)
 
   return firstTouch
@@ -154,10 +169,9 @@ function resolveLastTouch(
   referrer: string,
   timestamp: string,
 ) {
-  const storedLastTouch = readStorage<StoredLastTouchAttribution>(
-    window.sessionStorage,
-    lastTouchStorageKey,
-  )
+  const storedLastTouch =
+    readStorage<StoredLastTouchAttribution>(window.sessionStorage, lastTouchStorageKey) ??
+    memoryLastTouch
   const shouldRefreshAttribution =
     !storedLastTouch || hasAnyAttributionParam(queryParams)
 
@@ -180,6 +194,7 @@ function resolveLastTouch(
   }
 
   if (shouldRefreshAttribution) {
+    memoryLastTouch = lastTouch
     writeStorage(window.sessionStorage, lastTouchStorageKey, lastTouch)
   }
 
@@ -215,4 +230,38 @@ export function getTrafficAttribution(): TrafficAttribution {
     last_touch_timestamp: lastTouch.last_touch_timestamp || timestamp,
     referrer: lastTouch.referrer || referrer,
   }
+}
+
+function persistAttribution() {
+  if (!hasStatisticsConsent()) return
+  if (memoryFirstTouch && !readStorage(window.localStorage, firstTouchStorageKey)) {
+    writeStorage(window.localStorage, firstTouchStorageKey, memoryFirstTouch)
+  }
+  if (memoryLastTouch) {
+    writeStorage(window.sessionStorage, lastTouchStorageKey, memoryLastTouch)
+  }
+}
+
+function clearStoredAttribution() {
+  if (hasStatisticsConsent()) return
+  try {
+    window.localStorage.removeItem(firstTouchStorageKey)
+    window.sessionStorage.removeItem(lastTouchStorageKey)
+  } catch {
+    // Sin acceso al almacenamiento no hay nada que borrar.
+  }
+}
+
+/** Guarda la atribución al aceptar estadística y la borra si se retira el permiso. */
+export function initTrafficAttribution() {
+  if (typeof window === 'undefined') return
+  getTrafficAttribution()
+  if (listeningConsent) return
+  listeningConsent = true
+  window.addEventListener('CookiebotOnConsentReady', () => {
+    persistAttribution()
+    clearStoredAttribution()
+  })
+  window.addEventListener('CookiebotOnAccept', persistAttribution)
+  window.addEventListener('CookiebotOnDecline', clearStoredAttribution)
 }
