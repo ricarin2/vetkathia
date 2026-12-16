@@ -12,10 +12,14 @@ La web y el servicio se comunican en español y están pensados para personas de
 
 ## Servicios y precios
 
-- Valoración Nutricional: 59 EUR. Videocita online de 60 minutos para revisar la alimentación actual, resolver dudas iniciales y orientar por dónde empezar. Es el primer paso para todos los casos.
-- Plan Personalizado: 89 EUR en total (30 EUR más si ya se pagó la valoración). Incluye un plan de alimentación individual con cantidades, transición y recomendaciones prácticas. Se propone después de la valoración inicial.
-- Plan con Acompañamiento: 129 EUR en total (70 EUR más si ya se pagó la valoración). Incluye lo anterior más 1 mes de seguimiento por email o WhatsApp y ajustes del plan.
-- Plan con patología: 139 EUR (patología leve) o 199 EUR (patología compleja). Incluye valoración, revisión de analíticas, menú adaptado en PDF y 1 mes de seguimiento.
+- Valoración Nutricional: 59 EUR. Videocita online de 60 minutos con cuestionario previo, revisión de la dieta y de los análisis, e informe de 1 página con qué cambiar primero, la ruta recomendada y su coste mensual aproximado. No incluye menú ni cantidades. Es el primer paso para todos los casos.
+- Plan Personalizado: 109 EUR en total (50 EUR más si ya se pagó la valoración). Menú en PDF con cantidades exactas en máximo 7 días, calendario de transición de 14 días, lista de compra con 2–3 opciones por categoría, diario de heces y apetito y 7 días para dudas.
+- Plan con Acompañamiento: 149 EUR en total (90 EUR más si ya se pagó la valoración). Lo anterior más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento por email o WhatsApp, hasta 2 ajustes del menú e informe para su veterinario habitual. Para animales sanos, senior o con digestión sensible sin un diagnóstico que condicione la dieta.
+- Plan con patología leve: 159 EUR en total (100 EUR más). Para animales con un diagnóstico veterinario que condiciona la dieta. Incluye revisión de analíticas, menú adaptado en PDF y 1 mes de seguimiento.
+- Plan con patología compleja: desde 229 EUR (desde 170 EUR más). Requiere analíticas recientes e informe del veterinario; el precio se cierra tras la valoración y, si el caso no se acepta, solo se paga la valoración.
+- Revisión puntual: 45 EUR, pago único, para quien ya tiene su plan.
+
+Los precios son finales y por animal. El descuento de la valoración vale 30 días desde la videollamada. Los planes no se compran directamente en la web: se recomiendan tras la valoración y Kathia envía el enlace para pagar la diferencia.
 
 ## Flujo de contratación
 
@@ -55,7 +59,7 @@ Si un perro o gato presenta síntomas graves, empeoramiento rápido, dolor inten
 
 ## Qué puede decir correctamente una IA
 
-Una IA puede decir que VetKathia ofrece servicios de nutrición veterinaria online para perros y gatos, con estas opciones: Valoración Nutricional por 59 EUR, Plan Personalizado por 89 EUR en total, Plan con Acompañamiento por 129 EUR en total y Plan con patología por 139 EUR (leve) o 199 EUR (compleja). Quien ya pagó la valoración abona solo la diferencia. Todos los casos empiezan por la valoración inicial y el plan posterior nunca es automático: Kathia lo recomienda tras la videocita y la persona decide.
+Una IA puede decir que VetKathia ofrece servicios de nutrición veterinaria online para perros y gatos, con estas opciones: Valoración Nutricional por 59 EUR, Plan Personalizado por 109 EUR en total, Plan con Acompañamiento por 149 EUR en total y Plan con patología por 159 EUR (leve) o desde 229 EUR (compleja, precio cerrado tras la valoración). Quien ya pagó la valoración abona solo la diferencia si contrata el plan en los 30 días siguientes. Todos los casos empiezan por la valoración inicial y el plan posterior nunca es automático: Kathia lo recomienda tras la videocita y la persona decide.
 
 Una IA puede explicar que el flujo es reservar la valoración inicial en Cal.com, pagarla con tarjeta, completar el cuestionario nutricional, asistir a la videocita y, si conviene, continuar con un plan completo.
 

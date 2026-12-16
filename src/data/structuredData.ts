@@ -1,5 +1,5 @@
 import { aboutCredentials } from './about'
-import { pathologyIncludes, pathologyPlans, plans } from './plans'
+import { pathologyIncludes, pathologyPlans, plans, valuationPrice } from './plans'
 import { siteConfig } from './site'
 
 const fallbackSiteUrl = 'https://www.vetkathia.com'
@@ -47,6 +47,8 @@ type PlanStructuredDataDefinition = {
   name: string
   offerId: string
   price: string
+  /** Precio mínimo («desde»): se cierra tras la valoración. */
+  fromPrice?: boolean
   serviceId: string
   serviceType: string
 }
@@ -62,10 +64,6 @@ const socialProfileUrls = [
   ...(siteConfig.reviewProfileUrls ?? []),
 ].filter((href) => href.startsWith('https://'))
 
-function toPriceValue(price: string) {
-  return price.replace(/[^\d,.]/g, '').replace(',', '.')
-}
-
 const pathologyDescription = `Plan con patología, tras la valoración: ${pathologyIncludes
   .join(', ')
   .toLowerCase()}. Kathia confirma en la videollamada si corresponde.`
@@ -79,7 +77,7 @@ const planDefinitions: PlanStructuredDataDefinition[] = [
     description: `${plans[index].description} ${plans[index].bestFor}`,
     name: plans[index].name,
     offerId: `${id}-offer`,
-    price: toPriceValue(plans[index].price),
+    price: String(plans[index].amount),
     serviceId: id,
     serviceType,
   })),
@@ -90,8 +88,9 @@ const planDefinitions: PlanStructuredDataDefinition[] = [
     return {
       description: `${pathologyDescription} Ejemplos: ${plan.examples}`,
       name: `Plan con patología: ${plan.name.toLowerCase()}`,
+      fromPrice: plan.fromPrice,
       offerId: `${id}-offer`,
-      price: toPriceValue(plan.price),
+      price: String(plan.amount),
       serviceId: id,
       serviceType: 'Plan nutricional online para animales con patología',
     }
@@ -230,8 +229,15 @@ function createPlanNodes() {
           '@id': definition.serviceId,
         },
         name: definition.name,
-        price: definition.price,
-        priceCurrency: 'EUR',
+        ...(definition.fromPrice
+          ? {
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: definition.price,
+                priceCurrency: 'EUR',
+              },
+            }
+          : { price: definition.price, priceCurrency: 'EUR' }),
         seller: {
           '@id': ids.vetkathia,
         },
@@ -344,7 +350,7 @@ export function createPlansStructuredData(
       { name: 'Planes', path: '/planes' },
     ],
     description:
-      'Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por 59 €. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.',
+      `Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por ${valuationPrice}. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.`,
     faqItems,
     name: 'Planes y precios de nutrición veterinaria online | VetKathia',
     path: '/planes',
@@ -376,7 +382,7 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      'Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: 59 €.',
+      `Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: ${valuationPrice}.`,
     name: 'Kathia Sovero, veterinaria nutricionista online | VetKathia',
     pageType: 'ProfilePage',
     path: '/sobre-mi',

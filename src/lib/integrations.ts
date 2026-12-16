@@ -56,39 +56,14 @@ const checkoutMode = readCheckoutMode(import.meta.env.VITE_CHECKOUT_MODE)
 const calComBookingUrl =
   import.meta.env.VITE_CAL_COM_BOOKING_URL || 'https://cal.com/vetkathia/valoracion-nutricional'
 
-/** Productos que se pueden contratar en Cal.com (cada uno, su evento de pago). */
-export type BookablePlanKey =
-  | 'valuation'
-  | 'personalized'
-  | 'accompaniment'
-  | 'pathology-mild'
-  | 'pathology-complex'
-
-// Eventos públicos de cada plan en Cal.com (creados por Ricardo el 16/12/2026, cada uno cobra
-// su precio con tarjeta). Las variables VITE_CAL_COM_URL_* los sobrescriben.
-const calComPlanUrls: Record<BookablePlanKey, string> = {
-  accompaniment:
-    import.meta.env.VITE_CAL_COM_URL_ACCOMPANIMENT ||
-    'https://cal.com/vetkathia/plan-con-acompanamiento-129',
-  'pathology-complex':
-    import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_COMPLEX ||
-    'https://cal.com/vetkathia/plan-patologia-compleja-199',
-  'pathology-mild':
-    import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ||
-    'https://cal.com/vetkathia/plan-patologia-leve-139',
-  personalized:
-    import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ||
-    'https://cal.com/vetkathia/plan-nutricional-89',
-  valuation: calComBookingUrl,
-}
-
 /**
- * Enlace de Cal.com del plan, o cadena vacía si no está configurado. Sin enlace,
- * /contratar no muestra el botón de pago para ese plan.
+ * Enlace de Cal.com de la valoración, o cadena vacía si no está configurado.
+ * Los planes no se venden desde la web (decisión de Ricardo, 16/12/2026): tras
+ * la videocita, Kathia envía por email el enlace para pagar la diferencia.
  */
-export function getCalComPlanUrl(plan: BookablePlanKey) {
+export function getCalComBookingUrl() {
   if (!integrations.calComEnabled) return ''
-  return calComPlanUrls[plan].trim()
+  return calComBookingUrl.trim()
 }
 
 export const integrations = {
@@ -191,17 +166,14 @@ export function getIntegrationStatus() {
  * Destino de los botones de reserva de un plan: su evento de Cal.com si está
  * configurado y las legales están listas; si no, /contratar (estado bloqueado).
  */
-export function getPlanBookingHref(plan: BookablePlanKey) {
-  const status = getIntegrationStatus()
-  const calUrl = getCalComPlanUrl(plan)
-  return status.calComConfigured && status.legalReady && calUrl
-    ? calUrl
-    : `/contratar?plan=${plan}`
-}
-
-/** Destino de los botones «Reservar valoración». */
+/**
+ * Destino de los botones «Reservar valoración»: Cal.com solo con Cal.com
+ * configurado y las legales listas; si no, /contratar (estado bloqueado).
+ */
 export function getValuationBookingHref() {
-  return getPlanBookingHref('valuation')
+  const status = getIntegrationStatus()
+  const calUrl = getCalComBookingUrl()
+  return status.calComConfigured && status.legalReady && calUrl ? calUrl : '/contratar'
 }
 
 /** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */

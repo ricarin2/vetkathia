@@ -12,6 +12,7 @@ import { StructuredData } from '../components/common/StructuredData'
 import { createCasesPageStructuredData } from '../data/structuredData'
 import { Container, Section } from '../components/ui'
 import { BookingButton } from '../components/common/BookingButton'
+import { valuationPrice } from '../data/plans'
 
 type CaseFilter = 'todos' | TestimonialCase['species']
 
@@ -125,7 +126,7 @@ export function CasesPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted">
               Empieza por la valoración: 60 minutos por videollamada para revisar lo que come y qué
-              cambiar primero. Si después necesita un plan, te lo recomiendo y los 59&nbsp;€ se
+              cambiar primero. Si después necesita un plan, te lo recomiendo y los {valuationPrice} se
               descuentan.
             </p>
             <BookingButton
@@ -133,7 +134,7 @@ export function CasesPage() {
               onClick={() => trackCTAClick('Reservar valoración inicial', 'casos final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
             >
-              Reservar valoración · 59&nbsp;€
+              Reservar valoración · {valuationPrice}
             </BookingButton>
           </div>
         </Container>

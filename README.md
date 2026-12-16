@@ -6,7 +6,7 @@ especializada en nutrición natural para perros y gatos.
 El objetivo es convertir tráfico de Instagram, TikTok, YouTube Shorts, Facebook
 Reels, Google y búsquedas en IA en contratación online de servicios de nutrición
 veterinaria: la persona entiende el servicio, compara los planes, reserva una
-valoración inicial, paga con PayPal en Cal.com y completa el cuestionario
+valoración inicial, paga con tarjeta en Cal.com y completa el cuestionario
 nutricional antes de la cita.
 
 La comunicación debe mantener un tono premium, cálido, profesional y sin claims
@@ -15,7 +15,7 @@ médicos agresivos. No se comunica revisión gratuita previa.
 ## Flujo Actual
 
 ```txt
-tráfico externo -> home/planes -> valoración inicial de 60 min -> Cal.com + PayPal
+tráfico externo -> home/planes -> valoración inicial de 60 min -> Cal.com (pago con tarjeta)
 -> cuestionario Formspree -> videocita -> recomendación manual del siguiente plan
 ```
 
@@ -29,13 +29,14 @@ corresponda.
 1. La persona llega desde redes sociales, Google, buscadores o IA.
 2. Entiende qué hace VetKathia y compara los planes.
 3. Reserva la Valoración Nutricional inicial de 60 minutos por 59 €.
-4. Elige horario y completa el pago previo con PayPal dentro de Cal.com.
+4. Elige horario y paga con tarjeta dentro de Cal.com.
 5. Completa el cuestionario nutricional con Formspree al menos 24 horas antes
    de la cita.
 6. Recibe la valoración y, si procede, una recomendación manual de Plan
    Personalizado o Acompañamiento.
-7. Si avanza, Kathia solicita manualmente por PayPal solo la diferencia: 30 €
-   para Plan Personalizado o 70 € para Acompañamiento.
+7. Si avanza en los 30 días siguientes a la videollamada, Kathia le envía por
+   email el enlace para pagar solo la diferencia (ver «Planes y precios»). Los
+   planes no se compran directamente desde la web.
 
 Cal.com se activa mediante variables de entorno. Si faltan su URL o los textos
 legales, la web debe mostrar un estado claro de configuración y no simular una
@@ -51,9 +52,20 @@ servicio depende del webhook `POST /api/stripe-webhook`, no de la página de
 
 ## Planes Y Precios
 
-- Valoración Nutricional: 59 €
-- Plan Personalizado: 89 €
-- Plan con Acompañamiento: 129 €
+Fuente única: `src/data/plans.ts` (todo importe de la web se lee de ahí). Precio
+final por animal, sin cargos adicionales; no se anuncia IVA.
+
+| Servicio | Total | Si ya pagó la valoración |
+| --- | --- | --- |
+| Valoración Nutricional (60 min) | 59 € | — |
+| Plan Personalizado | 109 € | 50 € más |
+| Plan con Acompañamiento | 149 € | 90 € más |
+| Plan con patología leve | 159 € | 100 € más |
+| Plan con patología compleja | desde 229 € (cerrado tras la valoración) | desde 170 € más |
+| Revisión puntual (pago único) | 45 € | — |
+
+La valoración sube a 69 € tras 10 valoraciones pagadas o 5 reseñas públicas, lo
+primero que ocurra (decisión de Ricardo, 16/12/2026).
 
 ## Stack
 
@@ -161,7 +173,7 @@ VITE_SITE_URL=
 VITE_CONTACT_EMAIL=hola@vetkathia.com
 VITE_FORMSPREE_ENDPOINT=
 
-# Current launch: paid initial assessment booked through Cal.com + PayPal.
+# Current launch: paid initial assessment booked through Cal.com (card payment).
 VITE_CAL_COM_ENABLED=false
 VITE_CAL_COM_BOOKING_URL=
 
@@ -206,7 +218,7 @@ STRIPE_PRICE_ACCOMPANIMENT=
   Formspree o a un backend propio.
 - `VITE_CAL_COM_ENABLED` y `VITE_CAL_COM_BOOKING_URL`: activan el único
   evento de Cal.com para la valoración inicial de 60 minutos. El evento debe
-  cobrar 59 € con PayPal y redirigir a
+  cobrar el precio de la valoración con tarjeta y redirigir a
   `/solicitar-valoracion?plan=valuation&source=calcom` tras la reserva.
 - `VITE_CALENDLY_ENABLED`: activa la agenda online cuando vale `true`.
 - `VITE_CALENDLY_URL_VALUATION`, `VITE_CALENDLY_URL_PERSONALIZED` y
@@ -352,7 +364,7 @@ endpoint propio o backend futuro.
 - `src/lib/checkout.ts` redirige a Stripe desde cliente sin exponer claves
   secretas.
 
-No se piden datos de pago dentro de la web. El pago inicial se hace en PayPal
+No se piden datos de pago dentro de la web. El pago inicial se hace con tarjeta
 dentro de Cal.com.
 
 ## Assets Y Contenido
@@ -412,8 +424,8 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
   equivalente revisado.
 - Legales completos y revisados: responsable, privacidad, cookies, condiciones,
   cancelación, cambios y reembolso.
-- Evento de Cal.com de 60 minutos configurado a 59 € con PayPal y retorno al
-  cuestionario de VetKathia.
+- Evento de Cal.com de 60 minutos con el precio de la valoración, pago con
+  tarjeta y retorno al cuestionario de VetKathia.
 - Formulario configurado con `VITE_FORMSPREE_ENDPOINT` o backend real.
 - Build limpio con `pnpm lint` y `pnpm build`.
 - Search Console configurado.
@@ -422,9 +434,8 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
 ## Próximos Pasos
 
 - Conectar formulario real.
-- Configurar el evento real de Cal.com y conectar PayPal.
-- Configurar una solicitud de pago PayPal manual para los 30 € o 70 €
-  posteriores a la valoración.
+- Enlaces de pago de la diferencia (Cal.com o PayPal manual) que Kathia envía
+  tras la valoración.
 - Añadir analítica.
 - Para SEO fuerte, considerar prerender estático o migración futura a Astro/Next
   si se quiere posicionar contenido orgánico.

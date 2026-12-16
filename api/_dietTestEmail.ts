@@ -3,6 +3,7 @@ import {
   type DietTestResult,
   dietTestSources,
 } from '../src/data/dietTest.js'
+import { valuationAmount } from '../src/data/plans.js'
 
 /*
  * Email con el resultado del test que recibe quien lo hace (lo pide al dejar su email).
@@ -76,7 +77,7 @@ export function buildDietTestEmail({
           <p style="margin:12px 0 0;font-size:16px;line-height:26px;color:${colors.text}">${escapeHtml(result.text)}</p>
           ${reasonsHtml}
           <p style="margin:28px 0 12px;font-size:16px;line-height:24px;color:${colors.text}">
-            Si quieres revisarlo con Kathia: <strong>Valoración Nutricional, 60&nbsp;min por videollamada, 59&nbsp;€.</strong>
+            Si quieres revisarlo con Kathia: <strong>Valoración Nutricional, 60&nbsp;min por videollamada, ${valuationAmount}&nbsp;€.</strong>
           </p>
           <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:999px;background:${colors.primaryDark}">
             <a href="${bookingUrl}" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">Reservar valoración</a>
@@ -108,7 +109,7 @@ export function buildDietTestEmail({
       ? ['', 'Por qué lo decimos:', ...reasons.map((reason) => `- ${reason.text} ${reason.why}`)]
       : []),
     '',
-    `Valoración Nutricional (60 min por videollamada, 59 €): ${bookingUrl}`,
+    `Valoración Nutricional (60 min por videollamada, ${valuationAmount} €): ${bookingUrl}`,
     '',
     'En qué se basa el test:',
     ...dietTestSources.map((source) => `- ${source.label}: ${source.href}`),

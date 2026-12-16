@@ -8,6 +8,7 @@ import { trackCTAClick, trackThankYouView } from '../lib/analytics'
 import { integrations } from '../lib/integrations'
 import { getSelectedPlan } from '../lib/planCheckout'
 import { BookingButton } from '../components/common/BookingButton'
+import { valuationPrice } from '../data/plans'
 
 const nextSteps = [
   'Comprueba que lo has enviado al menos 24 horas antes de tu cita.',
@@ -106,7 +107,7 @@ export function ThanksPage() {
                   onClick={() => trackCTAClick('Reservar valoración inicial', 'gracias sin envío')}
                   size="lg"
                 >
-                  Reservar valoración · 59&nbsp;€
+                  Reservar valoración · {valuationPrice}
                 </BookingButton>
                 <Button
                   onClick={() => trackCTAClick('Volver al inicio', 'gracias sin envío')}

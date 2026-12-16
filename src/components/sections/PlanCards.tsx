@@ -2,15 +2,20 @@ import { ArrowRight, Check, Clock, X } from 'lucide-react'
 import { Link } from 'react-router'
 
 import {
+  alreadyValuedNote,
+  euros,
+  pathologyCriterion,
   pathologyIncludes,
   pathologyPlans,
   plans,
+  priceNote,
+  reviewOffer,
+  twoPetsNote,
+  valuationPrice,
   type Plan,
 } from '../../data/plans'
-import { trackBookingClick, trackPlanClick } from '../../lib/analytics'
+import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
-import { getPlanBookingHref, type BookablePlanKey } from '../../lib/integrations'
-import { Button } from '../ui'
 import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
 
@@ -95,40 +100,32 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
 }
 
 /**
- * «Contratar» de cada plan: va directo a su evento de Cal.com, donde se elige hora
- * y se paga con tarjeta. Sin Cal.com o sin legales listas, cae en /contratar
- * (estado bloqueado). El clic no prueba el pago.
+ * Botón de los planes posteriores: los planes no se compran desde la web
+ * (decisión de Ricardo, 16/12/2026). Llevan a la valoración, que es el primer
+ * paso; tras la videocita Kathia envía el enlace para pagar la diferencia.
  */
-function PlanButton({
+function ValuationFirstButton({
   className = 'mt-6',
   name,
-  planKey,
-  price,
 }: {
   className?: string
   name: string
-  planKey: BookablePlanKey
-  price: string
 }) {
-  const href = getPlanBookingHref(planKey)
-  const isExternal = href.startsWith('http')
-
   return (
     <>
-      <Button
+      <BookingButton
         className={className}
         fullWidth
-        onClick={() => {
-          trackPlanClick(name)
-          if (isExternal) trackBookingClick(name, Number.parseInt(price, 10) || undefined)
-        }}
+        onClick={() => trackPlanClick(name, { location: 'tarjeta plan' })}
         rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
         size="lg"
-        {...(isExternal ? { href } : { to: href })}
         variant="outline"
       >
-        Contratar · {price.replace(' ', '\u00a0')}
-      </Button>
+        Empieza por la valoración · {valuationPrice}
+      </BookingButton>
+      <p className="mt-2 text-center text-sm leading-5 text-vetkathia-muted">
+        {alreadyValuedNote}
+      </p>
     </>
   )
 }
@@ -157,8 +154,7 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
-      <PlanButton name={plan.name} planKey={plan.key} price={plan.price} />
-
+      <ValuationFirstButton name={plan.name} />
     </article>
   )
 }
@@ -180,7 +176,7 @@ function PathologyBlock() {
             Plan con patología
           </h3>
           <p className="mt-2 leading-6 text-vetkathia-text/85">
-            Al reservar me indicas si tiene alguna enfermedad y lo confirmamos en la
+            {pathologyCriterion} Al reservar me lo indicas y lo confirmamos en la
             valoración.
           </p>
           <Includes items={pathologyIncludes} />
@@ -193,24 +189,60 @@ function PathologyBlock() {
                 <h4 className="min-w-0 text-lg font-bold leading-snug text-vetkathia-text">
                   {plan.name}
                 </h4>
-                <p className={cn(priceClass, 'text-[2rem]')}>{plan.price}</p>
+                <p className="shrink-0 text-right">
+                  {plan.fromPrice ? (
+                    <span className="block text-sm font-semibold text-vetkathia-muted">desde</span>
+                  ) : null}
+                  <span className={cn(priceClass, 'block text-[2rem]')}>{euros(plan.amount)}</span>
+                </p>
               </div>
               <p className="mt-2 text-sm leading-6 text-vetkathia-text/85">{plan.examples}</p>
+              <p className="mt-3 text-sm leading-6 text-vetkathia-text">
+                <strong className="font-semibold">Antes de la cita:</strong> {plan.requirement}
+              </p>
               <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
                 Valoración incluida: si ya la hiciste, pagas{' '}
                 <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
               </p>
-              <PlanButton
-                className="mt-4"
-                name={plan.name}
-                planKey={plan.key}
-                price={plan.price}
-              />
             </li>
           ))}
         </ul>
       </div>
+      <div className="mx-auto mt-6 max-w-md">
+        <ValuationFirstButton className="mt-0" name="Plan con patología" />
+      </div>
     </section>
+  )
+}
+
+/** Revisión suelta, precio final por animal y dos animales. */
+function PlanNotes() {
+  return (
+    <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+      <section
+        aria-labelledby="revision-puntual"
+        className="rounded-[1.75rem] border border-vetkathia-border bg-vetkathia-cream p-6 sm:p-8"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-vetkathia-muted">Si ya tienes tu plan</p>
+            <h3
+              className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text"
+              id="revision-puntual"
+            >
+              {reviewOffer.name}
+            </h3>
+          </div>
+          <p className={cn(priceClass, 'text-[2rem]')}>{reviewOffer.price}</p>
+        </div>
+        <p className="mt-2 leading-6 text-vetkathia-text/85">{reviewOffer.description}</p>
+        <p className="mt-2 text-sm leading-6 text-vetkathia-muted">{reviewOffer.howTo}</p>
+      </section>
+      <div className="rounded-[1.75rem] bg-white p-6 shadow-card sm:p-8">
+        <p className="font-bold leading-6 text-vetkathia-text">{priceNote}</p>
+        <p className="mt-2 leading-6 text-vetkathia-text/85">{twoPetsNote}</p>
+      </div>
+    </div>
   )
 }
 
@@ -243,7 +275,7 @@ export function PlanCards({
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
             to="/planes"
           >
-            Ver todos los planes y contratar
+            Ver todos los planes
           </Link>
         </div>
       </div>
@@ -260,6 +292,7 @@ export function PlanCards({
       </div>
       <PathologyBlock />
       <PlanComparison className="mt-5" />
+      <PlanNotes />
     </div>
   )
 }

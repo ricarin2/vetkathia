@@ -13,7 +13,7 @@ import {
   dietTestSources,
   getDietTestResult,
 } from '../data/dietTest'
-import { valuationCreditNote } from '../data/plans'
+import { valuationCreditNote, valuationPrice } from '../data/plans'
 import { createDietTestPageStructuredData } from '../data/structuredData'
 import {
   trackCTAClick,
@@ -321,7 +321,7 @@ export function DietTestPage() {
                 ) : null}
 
                 <p className="mt-5 font-semibold text-vetkathia-text">
-                  Valoración Nutricional: 60&nbsp;min por videollamada, 59&nbsp;€.
+                  Valoración Nutricional: 60&nbsp;min por videollamada, {valuationPrice}.
                 </p>
 
                 <BookingButton
