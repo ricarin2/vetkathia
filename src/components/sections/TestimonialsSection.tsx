@@ -31,7 +31,7 @@ export function TestimonialsSection({
   return (
     <section
       className={cn(
-        'scroll-mt-24 overflow-hidden bg-white px-5 py-16 sm:px-8 lg:px-10 lg:py-24',
+        'scroll-mt-24 overflow-hidden bg-vetkathia-surface px-5 py-16 sm:px-8 lg:px-10 lg:py-24',
         className,
       )}
       id="casos"

@@ -60,7 +60,13 @@ function Accent({ children }: { children: ReactNode }) {
   return <em className="not-italic text-vetkathia-primary-dark">{children}</em>
 }
 
-function SectionHeader({ children, intro }: { children: ReactNode; intro?: ReactNode }) {
+function SectionHeader({
+  children,
+  intro,
+}: {
+  children: ReactNode
+  intro?: ReactNode
+}) {
   return (
     <div className="reveal mx-auto max-w-3xl text-center">
       <h2 className={h2Class}>{children}</h2>
@@ -145,29 +151,20 @@ function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="text-center lg:text-left">
           <h1 className="mx-auto max-w-xl font-sans text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-vetkathia-text sm:text-[3.5rem] lg:mx-0 lg:text-[4rem]">
-            Nutrición veterinaria online{' '}
-            <span className="whitespace-nowrap">
-              para <Accent>perros</Accent>
-            </span>{' '}
+            Nutrición veterinaria online <span className="whitespace-nowrap">para <Accent>perros</Accent></span>{' '}
             <Accent>y&nbsp;gatos</Accent>
           </h1>
           <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
-            Te ayudo a mejorar la alimentación de tu perro o gato con criterio veterinario y un plan
-            realista, adaptado a su especie, edad, salud, digestión y rutina.
+            Te ayudo a mejorar la alimentación de tu perro o gato con criterio
+            veterinario y un plan realista, adaptado a su especie, edad, salud,
+            digestión y rutina.
           </p>
           <BookButton
             className="mt-7 w-full sm:w-auto"
             label="Reservar valoración"
             location="hero"
           />
-          <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
-            Kathia Sovero · Veterinaria colegiada n.º&nbsp;
-            {kathiaProfile.collegiateNumber}
-            <br />
-            Valoración 60&nbsp;min por videollamada · 59&nbsp;€
-          </p>
-          <BookingLegalNote className="mx-auto mt-1 max-w-xs lg:mx-0" />
-          <div className="mt-2 lg:[&>p]:items-start">
+          <div className="mt-4 lg:[&>p]:items-start">
             <TestLink location="hero" />
           </div>
         </div>
@@ -200,53 +197,48 @@ const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
 
 function HowItWorks() {
   return (
-    <>
-      <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="como-funciona">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeader intro="Hoy solo reservas la valoración. El plan llega después, si hace falta, y tú decides.">
-            Cómo funciona
-          </SectionHeader>
+    <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="como-funciona">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader intro="Hoy solo reservas la valoración. El plan llega después, si hace falta, y tú decides.">
+          Cómo funciona
+        </SectionHeader>
 
-          <ol className="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-3 sm:gap-8 lg:mt-14 lg:gap-12">
-            {steps.map(({ text, title }, index) => (
-              <li className="step-reveal border-t-2 border-vetkathia-text pt-4" key={title}>
-                <p
-                  aria-hidden="true"
-                  className="font-sans text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-vetkathia-primary-dark tabular-nums"
-                >
-                  {index + 1}
-                </p>
-                <h3 className="mt-3 text-lg font-bold text-vetkathia-text">
-                  <span className="sr-only">{index + 1}. </span>
-                  {title}
-                </h3>
-                <p className="mt-1 leading-7 text-vetkathia-text/85">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        <ol className="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-3 sm:gap-8 lg:mt-14 lg:gap-12">
+          {steps.map(({ text, title }, index) => (
+            <li className="step-reveal border-t-2 border-vetkathia-text pt-4" key={title}>
+              <p
+                aria-hidden="true"
+                className="font-sans text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-vetkathia-primary-dark tabular-nums"
+              >
+                {index + 1}
+              </p>
+              <h3 className="mt-3 text-lg font-bold text-vetkathia-text">
+                <span className="sr-only">{index + 1}. </span>
+                {title}
+              </h3>
+              <p className="mt-1 leading-7 text-vetkathia-text/85">{text}</p>
+            </li>
+          ))}
+        </ol>
 
-      {/* Precios: banda crema a todo el ancho (sin franjas blancas a los lados). */}
-      <section
-        className={cn(sectionClass, 'scroll-mt-24 bg-vetkathia-surface')}
-        data-hide-mobile-sticky
-        id="planes"
-      >
-        <div className="mx-auto max-w-6xl">
+        {/* Los precios van en su propio bloque de color para separarlos de los pasos. */}
+        <div
+          className="-mx-3 mt-14 scroll-mt-24 rounded-[2rem] bg-vetkathia-accent/[0.12] px-4 pb-10 pt-12 sm:mx-0 sm:px-8 lg:mt-20 lg:rounded-[2.5rem] lg:px-12 lg:pb-12 lg:pt-14"
+          id="planes"
+        >
           <div className="text-center lg:mx-auto lg:max-w-2xl">
-            <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl lg:text-4xl">
+            <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl lg:text-4xl">
               Qué incluye cada paso y cuánto cuesta
-            </h2>
+            </h3>
             <p className="mt-3 text-[1.0625rem] leading-7 text-vetkathia-text/85">
-              Empiezas por la valoración. Si después necesita un plan, aquí ves qué incluye cada
-              opción antes de decidir.
+              Empiezas por la valoración. Si después necesita un plan, aquí ves qué
+              incluye cada opción antes de decidir.
             </p>
           </div>
           <PlanCards className="mt-8 lg:mt-10" compact location="home" />
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
 
@@ -301,12 +293,14 @@ function Problem() {
   const option = caseOptions.find((item) => item.key === active) ?? caseOptions[0]
 
   return (
-    <section className={cn(sectionClass, 'bg-white')}>
+    <section className={cn(sectionClass, 'rounded-t-[2.5rem] bg-vetkathia-surface lg:rounded-t-[4rem]')}>
       {/* Móvil: columna centrada. Escritorio: casos a la izquierda y nota de Kathia a la derecha. */}
       <div className="mx-auto max-w-4xl lg:grid lg:max-w-6xl lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
         <div>
           <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
-            <h2 className={h2Class}>¿Te suena?</h2>
+            <h2 className={h2Class}>
+              ¿Te suena?
+            </h2>
             <p className="mt-4 text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
               Elige tu caso.
             </p>
@@ -369,8 +363,8 @@ function Problem() {
           </ul>
 
           <p className="reveal mx-auto mt-8 max-w-xl text-center text-[1.0625rem] leading-7 text-vetkathia-text/85 lg:mx-0 lg:text-left">
-            Lo que come influye en cómo se siente cada día. En la valoración revisamos justo esto y
-            te digo qué cambiar primero.
+            Lo que come influye en cómo se siente cada día. En la
+            valoración revisamos justo esto y te digo qué cambiar primero.
           </p>
           <div className="mt-3 text-center lg:text-left lg:[&>p]:items-start">
             <TestLink location="home te suena" question />
@@ -397,9 +391,7 @@ function Problem() {
             />
             <div>
               <p className="font-bold text-vetkathia-text">Kathia</p>
-              <p className="text-sm text-vetkathia-muted">
-                Veterinaria · nutrición de perros y gatos
-              </p>
+              <p className="text-sm text-vetkathia-muted">Veterinaria · nutrición de perros y gatos</p>
             </div>
           </div>
         </aside>
@@ -432,14 +424,17 @@ function Guide() {
   ]
 
   return (
-    <section className={cn(sectionClass, 'scroll-mt-24 bg-vetkathia-surface')} id="sobre-mi">
+    <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="sobre-mi">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-20 lg:gap-y-8">
         <div className="reveal text-center lg:col-start-2 lg:row-start-1 lg:self-end lg:text-left">
-          <h2 className={h2Class}>Soy Kathia, veterinaria nutricionista</h2>
+          <h2 className={h2Class}>
+            Soy Kathia, veterinaria nutricionista
+          </h2>
           <p className="mx-auto mt-4 max-w-md text-[0.9375rem] leading-6 text-vetkathia-text/85 sm:text-lg sm:leading-8 lg:mx-0">
-            Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es senior o tiene la
-            digestión delicada. Cada caso lo reviso yo.
+            Ayudo a familias a alimentar mejor a su perro o gato, sobre todo si es
+            senior o tiene la digestión delicada. Cada caso lo reviso yo.
           </p>
+
         </div>
 
         {/* Foto y datos verificables, sin iconos ni tarjetas: como una ficha impresa. */}
@@ -499,6 +494,7 @@ function Guide() {
             </Link>
           </div>
         </div>
+
       </div>
     </section>
   )
@@ -510,7 +506,9 @@ function FaqAndClosing() {
   return (
     <section className={cn(sectionClass, 'bg-white')} id="faq">
       <div className="mx-auto max-w-3xl">
-        <SectionHeader>Dudas frecuentes</SectionHeader>
+        <SectionHeader>
+          Dudas frecuentes
+        </SectionHeader>
         <Accordion
           className="mt-8"
           items={visibleHomeFaq}
@@ -524,11 +522,13 @@ function FaqAndClosing() {
 
         <div
           className="reveal mt-12 rounded-[1.75rem] bg-vetkathia-surface px-4 py-10 text-center sm:px-10"
-          data-hide-mobile-sticky
         >
-          <h2 className={h2Class}>¿Empezamos por su alimentación?</h2>
+          <h2 className={h2Class}>
+            ¿Empezamos por su alimentación?
+          </h2>
           <p className="mx-auto mt-3 max-w-md leading-7 text-vetkathia-text/85">
-            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€. El plan, solo si lo necesita.
+            Valoración de 60&nbsp;min por videollamada, 59&nbsp;€. El plan, solo si
+            lo necesita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
           <BookingLegalNote className="mx-auto mt-3 max-w-xs" />
