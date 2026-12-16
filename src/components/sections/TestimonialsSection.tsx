@@ -94,10 +94,6 @@ export function TestimonialsSection({
           </ul>
         </div>
 
-        <p className="mt-6 text-center text-sm leading-6 text-vetkathia-muted lg:mt-8 lg:text-left">
-          Opiniones compartidas con permiso. Cada animal es distinto: no son una promesa de
-          resultado ni sustituyen el seguimiento de tu veterinario.
-        </p>
       </div>
     </section>
   )

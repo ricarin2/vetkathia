@@ -31,11 +31,11 @@ type VetKathiaButtonVariant = Exclude<ButtonVariant, 'default'>
 
 const variantClasses: Record<VetKathiaButtonVariant, string> = {
   primary:
-    'bg-vetkathia-primary-dark text-white shadow-[0_18px_40px_rgba(232,62,115,0.24)] hover:shadow-[0_22px_52px_rgba(232,62,115,0.34)]',
+    'bg-vetkathia-primary-dark text-white hover:bg-vetkathia-primary-dark/90',
   secondary:
-    'bg-vetkathia-cream text-vetkathia-text ring-1 ring-vetkathia-border/55 hover:bg-vetkathia-surface hover:shadow-card',
+    'bg-vetkathia-cream text-vetkathia-text ring-1 ring-vetkathia-border/55 hover:bg-vetkathia-surface',
   outline:
-    'border border-vetkathia-border/70 bg-white text-vetkathia-text hover:border-vetkathia-primary/55 hover:bg-vetkathia-background hover:text-vetkathia-primary-dark hover:shadow-card',
+    'border border-vetkathia-border/70 bg-white text-vetkathia-text hover:border-vetkathia-primary/55 hover:bg-vetkathia-background hover:text-vetkathia-primary-dark',
   ghost:
     'bg-transparent text-vetkathia-text hover:bg-vetkathia-surface hover:text-vetkathia-primary-dark',
 }

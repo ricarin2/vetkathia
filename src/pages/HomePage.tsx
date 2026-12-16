@@ -23,7 +23,6 @@ import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { BookingButton } from '../components/common/BookingButton'
-import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
 const bookingLabel = 'Reservar valoración · 59 €'
 const testHref = '/test-alimentacion'
@@ -537,7 +536,6 @@ function FaqAndClosing() {
             lo necesita.
           </p>
           <BookButton className="mt-7 w-full sm:w-auto" location="home final" />
-          <BookingLegalNote className="mx-auto mt-3 max-w-xs" />
         </div>
       </div>
     </section>

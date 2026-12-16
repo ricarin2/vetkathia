@@ -74,7 +74,7 @@ export function MobileNav() {
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Cerrar navegación' : 'Abrir navegación'}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-vetkathia-border bg-white/90 text-vetkathia-text shadow-card transition-[background-color,border-color,box-shadow] duration-[450ms] ease-out hover:bg-vetkathia-surface focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-vetkathia-border bg-white/90 text-vetkathia-text transition-[background-color,border-color] duration-[450ms] ease-out hover:bg-vetkathia-surface focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
         onClick={() => setIsOpen((current) => !current)}
         ref={triggerRef}
         type="button"

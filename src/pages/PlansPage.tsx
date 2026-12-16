@@ -14,7 +14,6 @@ import {
 } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { BookingButton } from '../components/common/BookingButton'
-import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
 
@@ -89,7 +88,6 @@ export function PlansPage() {
             >
               {bookingLabel}
             </BookingButton>
-            <BookingLegalNote className="mx-auto mt-3 max-w-sm" />
           </div>
         </div>
       </section>
