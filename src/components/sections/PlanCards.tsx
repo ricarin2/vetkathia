@@ -86,15 +86,16 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
 
-      <BookingButton
-        className="mt-6"
-        fullWidth
-        onClick={() => trackPlanClick(plan.name, { location })}
-        rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-        size="lg"
-      >
-        Reservar valoración
-      </BookingButton>
+      <div className="mt-auto pt-6">
+        <BookingButton
+          fullWidth
+          onClick={() => trackPlanClick(plan.name, { location })}
+          rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+          size="lg"
+        >
+          Reservar valoración
+        </BookingButton>
+      </div>
     </article>
   )
 }
@@ -105,28 +106,27 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
  * paso; tras la videocita Kathia envía el enlace para pagar la diferencia.
  */
 function ValuationFirstButton({
-  className = 'mt-6',
+  className,
   name,
 }: {
   className?: string
   name: string
 }) {
   return (
-    <>
+    <div className={className}>
       <BookingButton
-        className={className}
+        className="text-balance text-center text-[0.9375rem] xl:whitespace-nowrap"
         fullWidth
         onClick={() => trackPlanClick(name, { location: 'tarjeta plan' })}
-        rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-        size="lg"
+        size="md"
         variant="outline"
       >
         Empieza por la valoración · {valuationPrice}
       </BookingButton>
-      <p className="mt-2 text-center text-sm leading-5 text-vetkathia-muted">
+      <p className="mt-2 text-balance text-center text-sm leading-5 text-vetkathia-muted">
         {alreadyValuedNote}
       </p>
-    </>
+    </div>
   )
 }
 
@@ -154,7 +154,8 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
-      <ValuationFirstButton name={plan.name} />
+      <ForWho className="bg-white" text={plan.forWho} />
+      <ValuationFirstButton className="mt-auto pt-6" name={plan.name} />
     </article>
   )
 }
@@ -209,7 +210,7 @@ function PathologyBlock() {
         </ul>
       </div>
       <div className="mx-auto mt-6 max-w-md">
-        <ValuationFirstButton className="mt-0" name="Plan con patología" />
+        <ValuationFirstButton name="Plan con patología" />
       </div>
     </section>
   )
@@ -284,7 +285,7 @@ export function PlanCards({
 
   return (
     <div className={className}>
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
+      <div className="grid gap-5 lg:grid-cols-3">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
           <LaterPlanCard key={plan.key} plan={plan} />

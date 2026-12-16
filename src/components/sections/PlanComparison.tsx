@@ -35,23 +35,24 @@ const columns: Column[] = [
   { desktopOnly: true, name: 'Patología compleja', price: pathologyComplex.price, short: 'Patología compleja' },
 ]
 
-type Cell = boolean | string
+type Cell = boolean | { text: string }
 
 // Una celda por columna; leve y compleja comparten contenido.
+// `text` es una celda solo con texto (sin marca de incluido).
 const rows: Array<{ cells: Cell[]; label: string }> = [
   { cells: [true, true, true, true, true], label: 'Videollamada de 60 min' },
-  { cells: [true, true, true, true, true], label: 'Revisión de dieta y análisis' },
-  { cells: [true, true, true, true, true], label: 'Informe: qué cambiar primero' },
-  { cells: [true, true, true, true, true], label: 'Coste mensual por ruta' },
-  { cells: [false, '7 días', '7 días', '10 días', '10 días'], label: 'Menú en PDF con cantidades, en' },
-  { cells: [false, true, true, true, true], label: 'Transición de 14 días' },
+  { cells: [true, true, true, true, true], label: 'Revisión de lo que come y sus análisis' },
+  { cells: [true, true, true, true, true], label: 'Informe con qué cambiar primero' },
+  { cells: [true, true, true, true, true], label: 'Coste aproximado al mes' },
+  { cells: [false, true, true, true, true], label: 'Menú en PDF con cantidades' },
+  { cells: [false, { text: '7 días' }, { text: '7 días' }, { text: '10 días' }, { text: '10 días' }], label: 'Plazo de entrega del menú' },
+  { cells: [false, true, true, true, true], label: 'Calendario de cambio de 14 días' },
   { cells: [false, true, true, true, true], label: 'Lista de compra' },
-  { cells: [false, true, true, true, true], label: 'Diario de heces y apetito' },
-  { cells: [false, '7 días', '1 mes', '1 mes', '1 mes'], label: 'Dudas sobre el PDF' },
-  { cells: [false, false, true, true, true], label: 'Diario revisado días 3, 7 y 14' },
-  { cells: [false, false, 'hasta 2', 'hasta 2', 'hasta 2'], label: 'Ajustes del menú' },
+  { cells: [false, { text: '7 días' }, { text: '1 mes' }, { text: '1 mes' }, { text: '1 mes' }], label: 'Dudas por email o WhatsApp' },
+  { cells: [false, false, true, true, true], label: 'Revisión los días 3, 7 y 14' },
+  { cells: [false, false, { text: 'hasta 2' }, { text: 'hasta 2' }, { text: 'hasta 2' }], label: 'Cambios del menú' },
   { cells: [false, false, true, true, true], label: 'Informe para su veterinario' },
-  { cells: [false, false, false, true, true], label: 'Adaptado a su diagnóstico' },
+  { cells: [false, false, false, true, true], label: 'Adaptado a su enfermedad' },
 ]
 
 function CellMark({ value }: { value: Cell }) {
@@ -63,17 +64,18 @@ function CellMark({ value }: { value: Cell }) {
       </>
     )
   }
+  if (typeof value === 'object') {
+    return (
+      <span className="text-[0.75rem] font-bold leading-tight text-vetkathia-text sm:text-sm">
+        {value.text}
+      </span>
+    )
+  }
   return (
-    <span className="flex flex-col items-center gap-0.5">
-      <Check className="h-5 w-5 text-vetkathia-primary-dark" aria-hidden="true" />
-      {typeof value === 'string' ? (
-        <span className="whitespace-nowrap text-[0.6875rem] font-semibold leading-none text-vetkathia-muted">
-          {value}
-        </span>
-      ) : (
-        <span className="sr-only">Incluido</span>
-      )}
-    </span>
+    <>
+      <Check className="mx-auto h-5 w-5 text-vetkathia-primary-dark" aria-hidden="true" />
+      <span className="sr-only">Incluido</span>
+    </>
   )
 }
 
@@ -165,11 +167,6 @@ export function PlanComparison({
           ))}
         </tbody>
       </table>
-      <p className="mt-4 text-center text-sm leading-6 text-vetkathia-muted">
-        Todos los planes incluyen la valoración. Si ya la hiciste, solo pagas la
-        diferencia. La patología compleja es desde {euros(pathologyComplex.amount)}: el
-        precio se cierra tras la valoración.
-      </p>
     </div>
   )
 }
