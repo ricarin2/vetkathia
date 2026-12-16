@@ -159,7 +159,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La web guarda en tu navegador (almacenamiento local, no cookies) de qué enlace o campaña llegaste, por ejemplo un anuncio o una publicación. Solo se usa en la propia web y se envía junto al cuestionario si lo rellenas, para saber por dónde nos conociste. No te identifica ni se comparte con terceros. Puedes borrarlo desde la configuración de tu navegador.',
+          'Solo si aceptas las cookies de estadística, la web guarda en tu navegador (almacenamiento local, no cookies) de qué enlace o campaña llegaste, por ejemplo un anuncio o una publicación. Solo se usa en la propia web y se envía junto al cuestionario si lo rellenas, para saber por dónde nos conociste. No te identifica ni se comparte con terceros. Si retiras ese permiso, se borra. También puedes borrarlo desde la configuración de tu navegador.',
         title: 'Almacenamiento en el navegador',
       },
       {
