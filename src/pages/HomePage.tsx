@@ -381,8 +381,8 @@ function Problem() {
           <figure>
             <img
               alt="Kathia con un cuenco de comida casera y un perro"
-              className="aspect-square w-full object-cover"
-              height="900"
+              className="aspect-[4/5] w-full object-cover"
+              height="1125"
               loading="lazy"
               sizes="(min-width: 1024px) 28rem, 1px"
               src="/images/kathia-perro-480.webp"
