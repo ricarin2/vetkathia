@@ -1,7 +1,7 @@
 /**
  * Google Analytics 4 con Consent Mode v2 y Cookiebot.
  *
- * - El consentimiento por defecto (todo denegado) se fija en index.html antes de Cookiebot.
+ * - El consentimiento por defecto (todo denegado) lo fija Cookiebot, primer script de index.html.
  * - gtag.js solo se descarga cuando la persona acepta las cookies de estadística.
  * - Sin VITE_GA_MEASUREMENT_ID no se carga nada.
  * - Nunca enviar datos personales ni clínicos: los eventos pasan por sanitizeAnalyticsPayload.
@@ -30,7 +30,7 @@ function hasStatisticsConsent() {
   return Boolean(window.Cookiebot?.consent?.statistics)
 }
 
-// gtag necesita el objeto arguments, no un array (normalmente ya existe desde index.html).
+// gtag necesita el objeto arguments, no un array.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 function gtag(..._args: unknown[]) {
   window.dataLayer = window.dataLayer || []
@@ -50,6 +50,8 @@ function loadGoogleAnalytics() {
 
   const script = document.createElement('script')
   script.async = true
+  // Marcado para Cookiebot: script de estadística, solo con ese consentimiento.
+  script.setAttribute('data-cookieconsent', 'statistics')
   script.src = `https://www.googletagmanager.com/gtag/js?id=${validMeasurementId}`
   document.head.appendChild(script)
 }
