@@ -32,7 +32,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description={`Valoración nutricional online de 60 min por ${valuationPrice}. Si tu perro o gato necesita un plan, pagas solo la diferencia: ${personalized.price}, ${accompaniment.price} o, con patología, ${pathologyMild.price} o ${pathologyComplex.price} en total.`}
+        description={`Valoración nutricional online de 60 min por ${valuationPrice}. O el plan con la valoración incluida: ${personalized.price}, ${accompaniment.price} o, con patología, ${pathologyMild.price} o ${pathologyComplex.price}.`}
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData
@@ -51,8 +51,8 @@ export function PlansPage() {
             Precios de nutrición veterinaria online
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-            Todo empieza con una valoración de {valuationPrice}. El plan, solo si su caso
-            lo necesita: te lo recomiendo y tú decides.
+            Si tienes dudas, empieza por la valoración de {valuationPrice}. Si lo tienes
+            claro, reserva el plan directamente: la valoración ya va incluida.
           </p>
         </div>
       </section>

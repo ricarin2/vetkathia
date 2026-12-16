@@ -30,7 +30,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          `Empieza por la Valoración Nutricional de 60 minutos: es el primer paso en todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. ${valuationCreditNote}`,
+          `Si tienes dudas, empieza por la Valoración Nutricional de 60 minutos: tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. ${valuationCreditNote} Si ya lo tienes claro, puedes reservar el plan directamente, con la valoración incluida. La patología compleja, solo tras la valoración.`,
         id: 'no-se-plan',
         title: '¿Qué plan elijo si tengo dudas?',
       },

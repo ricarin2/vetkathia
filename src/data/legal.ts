@@ -189,7 +189,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Reservas en Cal.com la Valoración Nutricional o un plan, que la incluye: eliges día y hora y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces en los 30 días siguientes a la videollamada, el precio de la valoración se descuenta y solo pagas la diferencia, con el enlace de pago que Kathia te envía por email. En la patología compleja el precio se cierra tras la valoración; si Kathia no acepta el caso, solo pagas la valoración.',
+          'Reservas en Cal.com la Valoración Nutricional o un plan, que la incluye: eliges día y hora y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces en los 30 días siguientes a la videollamada, el precio de la valoración se descuenta y solo pagas la diferencia, con el enlace de pago que Kathia te envía por email. En la patología compleja el precio se cierra tras la valoración; si Kathia no acepta el caso, solo pagas la valoración. Si en la videollamada vemos que el plan reservado no corresponde a su caso, te lo explicamos antes de formular el menú: podrás pagar la diferencia, cambiar de plan o solicitar la devolución de la diferencia si el plan adecuado es inferior. Si el caso no encaja o necesita antes atención clínica, solo se cobra la valoración.',
         title: 'Proceso de contratación',
       },
       {

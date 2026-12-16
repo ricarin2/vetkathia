@@ -54,7 +54,7 @@ export const plans: Plan[] = [
   {
     amount: valuationAmount,
     bestFor:
-      'Es el primer paso para todos: revisamos su caso antes de cambiar nada.',
+      'Si tienes dudas, empieza por aquí: revisamos su caso antes de cambiar nada.',
     description:
       'Videocita online de 60 minutos para revisar el punto de partida, con un informe de qué cambiar primero y la ruta recomendada.',
     forWho: 'si tienes dudas con su comida, su peso o su digestión.',
@@ -74,9 +74,9 @@ export const plans: Plan[] = [
   laterPlan({
     amount: 109,
     bestFor:
-      'Se recomienda tras la videollamada si su caso necesita una dieta completa. Precio total con la valoración incluida.',
+      'Para animales sanos si lo tienes claro y te ves capaz de hacer el cambio por tu cuenta. Precio total con la valoración incluida.',
     description:
-      'Menú en PDF con cantidades exactas, calendario de transición, lista de compra y diario, tras la valoración.',
+      'Valoración de 60 minutos más menú en PDF con cantidades exactas, calendario de transición, lista de compra y diario.',
     forWho: 'animales sanos, si te ves capaz de hacer el cambio por tu cuenta.',
     includes: [
       'La valoración de 60\u00a0min y su informe',
@@ -94,10 +94,10 @@ export const plans: Plan[] = [
   laterPlan({
     amount: 149,
     bestFor:
-      'Se recomienda tras la videollamada si conviene revisar cómo lo lleva y ajustar. Precio total con la valoración incluida.',
+      'Para seniors o digestión sensible sin un diagnóstico que condicione la dieta, con revisión de cómo lo lleva. Precio total con la valoración incluida.',
     description:
-      'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento y hasta 2 ajustes del menú, tras la valoración.',
-    forWho: 'seniors o digestión sensible, si quieres que revise cómo lo lleva.',
+      'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento y hasta 2 ajustes del menú.',
+    forWho: 'seniors o digestión sensible sin un diagnóstico que condicione la dieta.',
     includes: [
       'Todo lo del Plan Personalizado',
       'Reviso su diario los días 3, 7 y 14',
@@ -184,7 +184,10 @@ export const valuationCreditNote = `Tu valoración cuenta: si contratas un plan 
 export const priceNote = 'Precio final por animal. No hay cargos adicionales.'
 
 export const alreadyValuedNote =
-  '¿Ya hiciste la valoración? Kathia te envía por email el enlace para pagar la diferencia.'
+  '¿Ya hiciste la valoración? No reserves el plan aquí: Kathia te envía por email el enlace para pagar solo la diferencia.'
+
+/** Las dos rutas de compra, en una frase (home, /planes, FAQ, llms.txt). */
+export const twoRoutesNote = `Si tienes dudas, empieza por la valoración de ${valuationPrice}. Si lo tienes claro, reserva el plan directamente, con la valoración incluida. La patología compleja, solo tras la valoración.`
 
 export const twoPetsNote =
   '¿Tienes dos? Cada animal necesita su propia valoración y su plan. Si conviven, podemos hacer las dos valoraciones seguidas el mismo día.'
@@ -224,7 +227,7 @@ export const plansFaq = [
     title: '¿Puedo pedir una revisión más adelante?',
   },
   {
-    content: `Empiezas por la Valoración Nutricional (${valuationPrice}). Después de la videocita, si se recomienda un plan, los ${valuationPrice} se descuentan si lo contratas en los ${valuationCreditDays} días siguientes: el ${personalizedPlan.name} serían ${personalizedPlan.extra} más y el ${accompanimentPlan.name}, ${accompanimentPlan.extra} más. ${alreadyValuedNote}`,
+    content: `Si tienes dudas, empieza por la Valoración Nutricional (${valuationPrice}). Si después de la videocita conviene un plan, los ${valuationPrice} se descuentan si lo contratas en los ${valuationCreditDays} días siguientes: el ${personalizedPlan.name} serían ${personalizedPlan.extra} más y el ${accompanimentPlan.name}, ${accompanimentPlan.extra} más. Si ya lo tienes claro, puedes reservar el plan directamente, con la valoración incluida. ${alreadyValuedNote}`,
     id: 'no-se-plan',
     title: '¿Qué plan elijo si tengo dudas?',
   },
