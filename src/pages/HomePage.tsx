@@ -378,7 +378,7 @@ function Problem() {
         {/* Nota de Kathia: solo en escritorio, donde la columna derecha quedaba vacía.
             Imagen distinta a la del hero y «Soy Kathia» para no repetir la misma foto. */}
         <aside className="reveal relative hidden overflow-hidden rounded-[2rem] bg-white shadow-card lg:block lg:self-center">
-          <figure className="relative">
+          <figure>
             <img
               alt="Kathia con un cuenco de comida casera y un perro"
               className="aspect-square w-full object-cover"
@@ -389,9 +389,6 @@ function Problem() {
               srcSet="/images/kathia-perro-480.webp 480w, /images/kathia-perro-900.webp 900w"
               width="900"
             />
-            <figcaption className="absolute bottom-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.6875rem] text-vetkathia-muted">
-              Imagen creada con IA
-            </figcaption>
           </figure>
           <div className="p-9 pt-7">
             <Quote aria-hidden="true" className="h-7 w-7 text-vetkathia-primary" />
