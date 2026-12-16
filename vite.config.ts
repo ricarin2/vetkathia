@@ -11,10 +11,4 @@ export default defineConfig({
     },
   },
   plugins: [react(), tailwindcss()],
-  define: {
-    // Casos de ejemplo visibles solo en las vistas previas de Vercel o con VITE_SHOW_PREVIEW_CASES=true.
-    __VETKATHIA_PREVIEW__: JSON.stringify(
-      process.env.VERCEL_ENV === 'preview' || process.env.VITE_SHOW_PREVIEW_CASES === 'true',
-    ),
-  },
 })

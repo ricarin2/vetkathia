@@ -11,7 +11,6 @@ import {
   type SiteSocialLink,
 } from '../../data/site'
 import {
-  hasDemoTestimonialCases,
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
 import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
@@ -60,7 +59,7 @@ const trustLogos = [
 ]
 
 export function Footer() {
-  const showCasesLink = hasPublicTestimonialCases || hasDemoTestimonialCases
+  const showCasesLink = hasPublicTestimonialCases
   const footerNavigation = [
     ...mainNavigation.map((item) =>
       item.label === 'Planes' ? { ...item, href: '/planes' } : item,
@@ -69,7 +68,7 @@ export function Footer() {
       ? [
           {
             href: '/casos',
-            label: hasPublicTestimonialCases ? 'Historias reales' : 'Casos demo',
+            label: 'Historias reales',
           },
         ]
       : []),

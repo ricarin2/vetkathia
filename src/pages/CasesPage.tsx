@@ -3,7 +3,6 @@ import { ArrowRight, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
 
 import {
   displayTestimonialCases,
-  hasDemoTestimonialCases,
   hasPublicTestimonialCases,
   type TestimonialCase,
 } from '../data/testimonials'
@@ -25,7 +24,7 @@ const filterOptions: Array<{ label: string; value: CaseFilter }> = [
 export function CasesPage() {
   const [activeFilter, setActiveFilter] = useState<CaseFilter>('todos')
   const hasCases = displayTestimonialCases.length > 0
-  // El filtro solo tiene sentido si hay historias de perros y de gatos: hoy todas son de perros.
+  // El filtro solo aparece si hay historias de perros y de gatos.
   const showFilter = new Set(displayTestimonialCases.map((item) => item.species)).size > 1
   const filteredCases = useMemo(() => {
     if (activeFilter === 'todos') return displayTestimonialCases
@@ -34,52 +33,41 @@ export function CasesPage() {
       (testimonialCase) => testimonialCase.species === activeFilter,
     )
   }, [activeFilter])
-  const isDemoMode = hasDemoTestimonialCases && !hasPublicTestimonialCases
 
   return (
     <>
       <SEOHead
         canonicalPath="/casos"
         description={
-          isDemoMode
-            ? 'Ejemplos visuales para validar el formato de casos de VetKathia antes de publicar historias reales con permiso.'
-            : hasPublicTestimonialCases
-              ? 'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.'
-              : 'Página no indexable de casos de VetKathia, pendiente de publicar historias reales con permiso.'
+          hasPublicTestimonialCases
+            ? 'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.'
+            : 'Página no indexable de casos de VetKathia, pendiente de publicar historias reales con permiso.'
         }
         noindex={!hasPublicTestimonialCases}
         title={
-          isDemoMode
-            ? 'Casos demo | VetKathia'
-            : hasPublicTestimonialCases
-              ? 'Casos reales de alimentación de perros y gatos | VetKathia'
-              : 'Casos | VetKathia'
+          hasPublicTestimonialCases
+            ? 'Casos reales de alimentación de perros y gatos | VetKathia'
+            : 'Casos | VetKathia'
         }
       />
-      {hasPublicTestimonialCases ? (
-        <StructuredData data={createCasesPageStructuredData()} />
-      ) : null}
+      {hasPublicTestimonialCases ? <StructuredData data={createCasesPageStructuredData()} /> : null}
 
       <Section spacing="compact" tone="cream">
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <p className="text-sm font-semibold text-vetkathia-primary-dark sm:text-sm">
-              {isDemoMode ? 'Demo visual' : 'Historias reales'}
+              Historias reales
             </p>
             <h1 className="mx-auto mt-3 max-w-3xl font-sans text-[2rem] font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text sm:text-4xl lg:text-[3rem]">
-              {isDemoMode
-                ? 'Ejemplos visuales de casos'
-                : hasPublicTestimonialCases
-                  ? 'Familias que revisaron la alimentación con más criterio.'
-                  : 'Casos pendientes de publicar'}
+              {hasPublicTestimonialCases
+                ? 'Familias que revisaron la alimentación con más criterio.'
+                : 'Casos pendientes de publicar'}
             </h1>
             <div className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted sm:text-lg sm:leading-8">
               <p>
-                {isDemoMode
-                  ? 'Ejemplos visuales para revisar el diseño de casos. Sustituir por historias reales cuando haya permiso explícito de las familias.'
-                  : hasPublicTestimonialCases
-                    ? 'Opiniones compartidas con permiso. Cada animal es distinto y estos casos no suponen una promesa de resultado.'
-                    : 'No hay historias públicas con permiso explícito en este momento. VetKathia no publica casos, nombres ni fotos sin consentimiento.'}
+                {hasPublicTestimonialCases
+                  ? 'Opiniones compartidas con permiso. Cada animal es distinto y estos casos no suponen una promesa de resultado.'
+                  : 'No hay historias públicas con permiso explícito en este momento. VetKathia no publica casos, nombres ni fotos sin consentimiento.'}
               </p>
             </div>
           </div>
@@ -90,41 +78,32 @@ export function CasesPage() {
         <Container>
           {hasCases ? (
             <>
-              {isDemoMode ? (
-                <p className="mx-auto mb-6 max-w-3xl rounded-2xl bg-vetkathia-surface/72 px-4 py-3 text-center text-sm font-semibold leading-6 text-vetkathia-primary-dark ring-1 ring-vetkathia-border/30">
-                  Ejemplos visuales para validar el formato. Sustituir por historias reales con permiso de las familias.
-                </p>
-              ) : null}
-
               {showFilter ? (
-              <div className="flex flex-wrap justify-center gap-2">
-                {filterOptions.map((option) => {
-                  const isActive = activeFilter === option.value
+                <div className="flex flex-wrap justify-center gap-2">
+                  {filterOptions.map((option) => {
+                    const isActive = activeFilter === option.value
 
-                  return (
-                    <button
-                      className={`min-h-10 rounded-full px-4 text-sm font-bold transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-vetkathia-primary-dark/60 ${
-                        isActive
-                          ? 'bg-vetkathia-primary-dark text-white'
-                          : 'border border-vetkathia-border bg-white text-vetkathia-text hover:border-vetkathia-primary hover:bg-vetkathia-background'
-                      }`}
-                      key={option.value}
-                      onClick={() => setActiveFilter(option.value)}
-                      type="button"
-                    >
-                      {option.label}
-                    </button>
-                  )
-                })}
-              </div>
+                    return (
+                      <button
+                        className={`min-h-10 rounded-full px-4 text-sm font-bold transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-vetkathia-primary-dark/60 ${
+                          isActive
+                            ? 'bg-vetkathia-primary-dark text-white'
+                            : 'border border-vetkathia-border bg-white text-vetkathia-text hover:border-vetkathia-primary hover:bg-vetkathia-background'
+                        }`}
+                        key={option.value}
+                        onClick={() => setActiveFilter(option.value)}
+                        type="button"
+                      >
+                        {option.label}
+                      </button>
+                    )
+                  })}
+                </div>
               ) : null}
 
               <div className="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-2">
                 {filteredCases.map((testimonialCase) => (
-                  <CaseCard
-                    key={testimonialCase.id}
-                    testimonialCase={testimonialCase}
-                  />
+                  <CaseCard key={testimonialCase.id} testimonialCase={testimonialCase} />
                 ))}
               </div>
             </>
@@ -145,9 +124,9 @@ export function CasesPage() {
               ¿Quieres revisar su caso con calma?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-vetkathia-muted">
-              Empieza por la valoración: 60 minutos por videollamada para revisar
-              lo que come y qué cambiar primero. Si después necesita un plan, te
-              lo recomiendo y los 59&nbsp;€ se descuentan.
+              Empieza por la valoración: 60 minutos por videollamada para revisar lo que come y qué
+              cambiar primero. Si después necesita un plan, te lo recomiendo y los 59&nbsp;€ se
+              descuentan.
             </p>
             <BookingButton
               className="mt-7"
@@ -176,26 +155,20 @@ function EmptyCases() {
         Aún no hay casos reales publicados.
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-vetkathia-muted sm:text-base sm:leading-7">
-        No publicamos nombres, fotos ni historias sin consentimiento explícito.
-        Mientras tanto, puedes elegir un plan para revisar el contexto de tu
-        perro o gato dentro del servicio contratado.
+        No publicamos nombres, fotos ni historias sin consentimiento explícito. Mientras tanto,
+        puedes elegir un plan para revisar el contexto de tu perro o gato dentro del servicio
+        contratado.
       </p>
       <p className="mx-auto mt-4 max-w-2xl text-xs leading-5 text-vetkathia-muted sm:text-sm sm:leading-6">
-        Los casos se publican con permiso de las familias. Cada animal es
-        distinto y los resultados pueden variar. Este servicio no sustituye
-        urgencias ni seguimiento clínico habitual.
+        Los casos se publican con permiso de las familias. Cada animal es distinto y los resultados
+        pueden variar. Este servicio no sustituye urgencias ni seguimiento clínico habitual.
       </p>
     </div>
   )
 }
 
-function CaseCard({
-  testimonialCase,
-}: {
-  testimonialCase: TestimonialCase
-}) {
-  const speciesLabel =
-    testimonialCase.species === 'gato' ? 'Gato' : 'Perro'
+function CaseCard({ testimonialCase }: { testimonialCase: TestimonialCase }) {
+  const speciesLabel = testimonialCase.species === 'gato' ? 'Gato' : 'Perro'
 
   return (
     <article className="flex h-full flex-col rounded-[1.55rem] border border-vetkathia-border/42 bg-white p-5 shadow-[0_16px_42px_rgba(59,39,36,0.05)]">
@@ -204,11 +177,6 @@ function CaseCard({
           <p className="text-sm font-semibold text-vetkathia-primary-dark">
             {speciesLabel} · {testimonialCase.caseType}
           </p>
-          {testimonialCase.isDemo ? (
-            <span className="mt-2 inline-flex rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark ring-1 ring-vetkathia-border/35">
-              Demo visual
-            </span>
-          ) : null}
           <h3 className="mt-2 font-sans text-xl font-extrabold leading-tight text-vetkathia-text">
             {testimonialCase.petName}
             {testimonialCase.ageLabel ? (
@@ -230,16 +198,11 @@ function CaseCard({
       <div className="mt-5 grid gap-4 text-sm leading-6 text-vetkathia-muted">
         <CaseDetail label="Contexto" text={testimonialCase.context} />
         <CaseDetail label="Enfoque" text={testimonialCase.approach} />
-        <CaseDetail
-          label="Observado por su familia"
-          text={testimonialCase.observedChange}
-        />
+        <CaseDetail label="Observado por su familia" text={testimonialCase.observedChange} />
       </div>
 
       <p className="mt-auto pt-5 text-xs leading-5 text-vetkathia-muted">
-        {testimonialCase.isDemo
-          ? 'Caso de ejemplo para visualizar diseño. Sustituir por caso real con consentimiento.'
-          : 'Caso individual. No sustituye seguimiento veterinario.'}
+        Caso individual. No sustituye seguimiento veterinario.
       </p>
     </article>
   )
@@ -248,19 +211,13 @@ function CaseCard({
 function CaseDetail({ label, text }: { label: string; text: string }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-vetkathia-text">
-        {label}
-      </p>
+      <p className="text-sm font-semibold text-vetkathia-text">{label}</p>
       <p className="mt-1">{text}</p>
     </div>
   )
 }
 
-function CaseQuote({
-  testimonialCase,
-}: {
-  testimonialCase: TestimonialCase
-}) {
+function CaseQuote({ testimonialCase }: { testimonialCase: TestimonialCase }) {
   const className =
     'mt-5 border-l-2 border-vetkathia-primary/30 pl-4 text-base font-semibold leading-7 text-vetkathia-text'
 
@@ -268,28 +225,17 @@ function CaseQuote({
     return <p className={className}>{testimonialCase.shortQuote}</p>
   }
 
-  return (
-    <blockquote className={className}>
-      “{testimonialCase.shortQuote}”
-    </blockquote>
-  )
+  return <blockquote className={className}>“{testimonialCase.shortQuote}”</blockquote>
 }
 
-function CaseVisual({
-  testimonialCase,
-}: {
-  testimonialCase: TestimonialCase
-}) {
+function CaseVisual({ testimonialCase }: { testimonialCase: TestimonialCase }) {
   if (testimonialCase.photoSrc) {
     return (
       <img
         className="h-16 w-16 shrink-0 rounded-3xl object-cover ring-1 ring-vetkathia-border/40"
         src={testimonialCase.photoSrc}
         alt={
-          testimonialCase.photoAlt ??
-          (testimonialCase.isDemo
-            ? `${testimonialCase.petName}, ejemplo visual de caso`
-            : `${testimonialCase.petName}, caso real compartido con permiso`)
+          testimonialCase.photoAlt ?? `${testimonialCase.petName}, caso real compartido con permiso`
         }
       />
     )

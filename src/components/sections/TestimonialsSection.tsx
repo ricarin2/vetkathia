@@ -1,11 +1,7 @@
 import { ArrowRight, PawPrint } from 'lucide-react'
 import { Link } from 'react-router'
 
-import {
-  hasDemoTestimonialCases,
-  homeTestimonialCases,
-  type TestimonialCase,
-} from '../../data/testimonials'
+import { homeTestimonialCases, type TestimonialCase } from '../../data/testimonials'
 import { cn } from '../../lib/cn'
 import { trackCTAClick } from '../../lib/analytics'
 
@@ -40,17 +36,9 @@ export function TestimonialsSection({
         <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
           <div>
             <h2 className="font-sans text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-vetkathia-text sm:text-5xl">
-              {hasDemoTestimonialCases
-                ? 'Ejemplos visuales de historias'
-                : (title ?? 'Familias que revisaron su alimentación')}
+              {title ?? 'Familias que revisaron su alimentación'}
             </h2>
-            {hasDemoTestimonialCases || intro ? (
-              <p className="mt-4 leading-7 text-vetkathia-text/85">
-                {hasDemoTestimonialCases
-                  ? 'Contenido demo activado manualmente en desarrollo para revisar el diseño.'
-                  : intro}
-              </p>
-            ) : null}
+            {intro ? <p className="mt-4 leading-7 text-vetkathia-text/85">{intro}</p> : null}
           </div>
           <Link
             className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
@@ -107,15 +95,9 @@ export function TestimonialsSection({
         </div>
 
         <p className="mt-6 text-center text-sm leading-6 text-vetkathia-muted lg:mt-8 lg:text-left">
-          Opiniones compartidas con permiso. Cada animal es distinto: no son una promesa de resultado
-          ni sustituyen el seguimiento de tu veterinario.
+          Opiniones compartidas con permiso. Cada animal es distinto: no son una promesa de
+          resultado ni sustituyen el seguimiento de tu veterinario.
         </p>
-
-        {hasDemoTestimonialCases ? (
-          <p className="mt-8 max-w-4xl text-sm leading-6 text-vetkathia-muted">
-            Estos casos solo se muestran en desarrollo cuando la variable de demos está activada.
-          </p>
-        ) : null}
       </div>
     </section>
   )
@@ -157,12 +139,6 @@ function StoryCard({
           </p>
         </div>
       </div>
-
-      {testimonialCase.isDemo ? (
-        <span className="mt-4 w-fit rounded-full bg-vetkathia-surface px-2.5 py-1 text-sm font-semibold text-vetkathia-primary-dark">
-          Demo visual
-        </span>
-      ) : null}
 
       <CaseQuote
         className={cn('mt-5', featured ? 'text-2xl leading-9' : 'text-lg leading-8')}
@@ -211,10 +187,12 @@ function CaseAvatar({
     return (
       <img
         alt={
-          testimonialCase.photoAlt ??
-          `${testimonialCase.petName}, caso real compartido con permiso`
+          testimonialCase.photoAlt ?? `${testimonialCase.petName}, caso real compartido con permiso`
         }
-        className={cn('aspect-square shrink-0 self-start rounded-full object-cover', avatarSizes[size])}
+        className={cn(
+          'aspect-square shrink-0 self-start rounded-full object-cover',
+          avatarSizes[size],
+        )}
         height="122"
         loading="lazy"
         src={testimonialCase.photoSrc}
