@@ -48,6 +48,10 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - **Cal.com + pago con tarjeta**: evento de la valoración en `https://cal.com/vetkathia/valoracion-nutricional` (fallback en `integrations.ts`).
   Los cobros extra manuales pueden ir por PayPal; nunca PayPal "amigos y familiares" para una venta.
 - **Formspree**: cuestionario, endpoint `https://formspree.io/f/mgayyqyl` (fallback en `integrations.ts`). Plan gratuito: 50 envíos/mes y sin adjuntos (los análisis se piden por email o WhatsApp).
+- **Test gratuito** (`/test-alimentacion`, `src/data/dietTest.ts`): pide email (obligatorio) y WhatsApp (opcional) antes del
+  resultado, con casilla aparte y sin marcar para consejos por email. `api/test-lead.ts` lo guarda en Brevo
+  (`BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_MARKETING_LIST_ID`) y, si no está configurado o falla, en Formspree. Las preguntas
+  siguen los factores de riesgo de la WSAVA (2011) y la AAHA (2021, 2023); fuentes citadas en la propia página.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
   Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.
@@ -104,7 +108,7 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
 - Cookies: Cookiebot (plan gratuito, solo funciona en www.vetkathia.com) es el primer script de `index.html` (no pongas
   ningún script antes, ni siquiera el de Consent Mode), con bloqueo automático; Cookiebot fija el Consent Mode v2 por defecto denegado. GA4 `G-L3E19SG91M` (fallback en `src/lib/googleAnalytics.ts`)
   solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `booking_return` (vuelta desde Cal.com con `?source=calcom`; reserva probable, no prueba de pago), `generate_lead`
-  (cuestionario enviado), `diet_test_complete`, `whatsapp_click`. Nada de datos personales ni clínicos en eventos.
+  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test), `whatsapp_click`. Nada de datos personales ni clínicos en eventos.
   Si añades otra herramienta con cookies, actualiza antes `src/data/legal.ts` (cookies y privacidad).
 - Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.
 

@@ -394,7 +394,7 @@ export function createDietTestPageStructuredData() {
       { name: 'Test de alimentación', path: '/test-alimentacion' },
     ],
     description:
-      'Test gratuito de 1 minuto: seis preguntas para saber si la alimentación de tu perro o gato merece una revisión veterinaria.',
+      'Test gratuito de 1 minuto: siete preguntas basadas en guías veterinarias (WSAVA, AAHA) para saber si la alimentación de tu perro o gato merece una revisión.',
     name: 'Test: ¿necesita tu perro o gato revisar su dieta? | VetKathia',
     path: '/test-alimentacion',
   })
