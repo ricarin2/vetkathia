@@ -188,7 +188,7 @@ async function sendResultEmail(lead: Lead) {
   if (!apiKey || !senderEmail || !lead.reasons) return false
 
   const siteUrl = (getEnv('SITE_URL') || getEnv('VITE_SITE_URL') || 'https://www.vetkathia.com').replace(/\/$/, '')
-  const contactEmail = getEnv('CONTACT_EMAIL') || getEnv('VITE_CONTACT_EMAIL') || 'vetkathia@gmail.com'
+  const contactEmail = getEnv('CONTACT_EMAIL') || getEnv('VITE_CONTACT_EMAIL') || 'hola@vetkathia.com'
   const bookingUrl =
     getEnv('VITE_CAL_COM_BOOKING_URL') || 'https://cal.com/vetkathia/valoracion-nutricional'
   const email = buildDietTestEmail({

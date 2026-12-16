@@ -11,7 +11,7 @@ import { BookingButton } from '../components/common/BookingButton'
 
 const nextSteps = [
   'Comprueba que lo has enviado al menos 24 horas antes de tu cita.',
-  'Si tienes análisis o informes, envíamelos por email a vetkathia@gmail.com o por WhatsApp antes de la cita.',
+  'Si tienes análisis o informes, envíamelos por email a hola@vetkathia.com o por WhatsApp antes de la cita.',
   'Validaré la reserva antes de revisar el caso.',
   'Si falta algún dato o hace falta atención presencial, te lo diré con claridad.',
 ]
