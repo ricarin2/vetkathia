@@ -59,20 +59,21 @@ const calComBookingUrl =
 /** Productos que se pueden reservar y pagar en Cal.com (cada uno, su evento de pago). */
 export type BookablePlanKey = 'valuation' | 'personalized' | 'accompaniment' | 'pathology-mild'
 
-// Eventos públicos de Cal.com, sin el precio en la URL (decisión de Ricardo, 16/12/2026).
+// Eventos públicos de Cal.com (creados por Ricardo el 16/12/2026). Llevan el precio en la URL:
+// si cambia un precio en plans.ts, cambia también el evento y su enlace.
 // Cada evento cobra el precio total del plan, que incluye la videollamada de valoración.
-// La patología compleja no tiene evento: su precio se cierra tras la valoración.
+// La web no enlaza la patología compleja: su precio se cierra tras la valoración.
 // Las variables VITE_CAL_COM_URL_* los sobrescriben.
 const calComPlanUrls: Record<BookablePlanKey, string> = {
   accompaniment:
     import.meta.env.VITE_CAL_COM_URL_ACCOMPANIMENT ||
-    'https://cal.com/vetkathia/plan-acompanamiento',
+    'https://cal.com/vetkathia/plan-acompanamiento-149',
   'pathology-mild':
     import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ||
-    'https://cal.com/vetkathia/plan-patologia-leve',
+    'https://cal.com/vetkathia/plan-patologia-leve-159',
   personalized:
     import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ||
-    'https://cal.com/vetkathia/plan-personalizado',
+    'https://cal.com/vetkathia/plan-personalizado-109',
   valuation: calComBookingUrl,
 }
 

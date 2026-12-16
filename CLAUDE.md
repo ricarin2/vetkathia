@@ -47,9 +47,9 @@ Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO
 
 Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - Los botones de la valoración van directos a Cal.com (`BookingButton`, `getValuationBookingHref`, decisión de Ricardo
-  del 15/12/2026). Los botones «Reservar plan» van a su evento de Cal.com (`getPlanBookingHref`,
-  slugs sin precio: `plan-personalizado`, `plan-acompanamiento`, `plan-patologia-leve`); la patología compleja no
-  tiene evento. La tarjeta dice cuánto paga de más quien ya hizo la valoración. `/contratar` queda como respaldo noindex.
+  del 15/12/2026). Los botones «Reservar plan» van a su evento de Cal.com (`getPlanBookingHref`:
+  `plan-personalizado-109`, `plan-acompanamiento-149`, `plan-patologia-leve-159`; llevan el precio en la URL, así que
+  si cambia un precio hay que cambiar también el evento y su enlace). La web no enlaza la patología compleja. La tarjeta dice cuánto paga de más quien ya hizo la valoración. `/contratar` queda como respaldo noindex.
 - El enlace a Cal.com solo se usa si `calComConfigured` **y** `legalReady` (si no, el botón lleva a `/contratar`, bloqueado). Con las legales
   incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.
 - Sin `VITE_FORMSPREE_ENDPOINT`, en producción el envío se bloquea; nunca redirigir a `/gracias` con falso éxito.
