@@ -13,6 +13,7 @@ import {
 import {
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
+import { useCurrentYear } from '../../hooks/useCurrentYear'
 import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { openCookiePreferences } from '../../lib/googleAnalytics'
@@ -59,6 +60,7 @@ const trustLogos = [
 ]
 
 export function Footer() {
+  const currentYear = useCurrentYear()
   const showCasesLink = hasPublicTestimonialCases
   const footerNavigation = [
     ...mainNavigation.map((item) =>
@@ -223,7 +225,7 @@ export function Footer() {
       <div className="border-t border-vetkathia-border/45">
         <Container className="py-4 sm:py-5">
           <p className="max-w-4xl text-sm leading-6 text-vetkathia-muted sm:leading-6">
-            © {new Date().getFullYear()} VetKathia. Contenido informativo y
+            © {currentYear} VetKathia. Contenido informativo y
             servicio online de nutrición. No sustituye urgencias veterinarias ni
             seguimiento clínico habitual.
           </p>
