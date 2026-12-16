@@ -167,12 +167,7 @@ function Hero() {
             label="Reservar valoración"
             location="hero"
           />
-          <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
-            Kathia Sovero · Veterinaria colegiada n.º&nbsp;{kathiaProfile.collegiateNumber}
-            <br />
-            Valoración 60&nbsp;min por videollamada · 59&nbsp;€
-          </p>
-          <div className="mt-2 lg:[&>p]:items-start">
+          <div className="mt-4 lg:[&>p]:items-start">
             <TestLink location="hero" />
           </div>
         </div>
@@ -235,10 +230,9 @@ function HowItWorks() {
           ))}
         </ol>
 
-        {/* Escritorio: los precios van en su propio bloque para separarlos de los pasos. */}
+        {/* Los precios van en su propio bloque de color para separarlos de los pasos. */}
         <div
-          className="scroll-mt-24 pt-12 lg:mt-20 lg:rounded-[2.25rem] lg:bg-vetkathia-surface lg:px-12 lg:pb-12 lg:pt-14"
-          data-hide-mobile-sticky
+          className="-mx-3 mt-14 scroll-mt-24 rounded-[2rem] bg-vetkathia-accent/[0.12] px-4 pb-10 pt-12 sm:mx-0 sm:px-8 lg:mt-20 lg:rounded-[2.5rem] lg:px-12 lg:pb-12 lg:pt-14"
           id="planes"
         >
           <div className="text-center lg:mx-auto lg:max-w-2xl">
@@ -308,7 +302,7 @@ function Problem() {
   const option = caseOptions.find((item) => item.key === active) ?? caseOptions[0]
 
   return (
-    <section className={cn(sectionClass, 'bg-vetkathia-surface')}>
+    <section className={cn(sectionClass, 'rounded-t-[2.5rem] bg-vetkathia-surface lg:rounded-t-[4rem]')}>
       {/* Móvil: columna centrada. Escritorio: casos a la izquierda y nota de Kathia a la derecha. */}
       <div className="mx-auto max-w-4xl lg:grid lg:max-w-6xl lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
         <div>
@@ -568,7 +562,6 @@ function FaqAndClosing() {
 
         <div
           className="reveal mt-12 rounded-[1.75rem] bg-vetkathia-surface px-4 py-10 text-center sm:px-10"
-          data-hide-mobile-sticky
         >
           <h2 className={h2Class}>
             ¿Empezamos por <Accent>su alimentación</Accent>?

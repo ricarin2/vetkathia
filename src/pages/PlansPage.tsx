@@ -62,7 +62,6 @@ export function PlansPage() {
       {/* Tarjetas: la valoración primero; los planes, después y solo si hacen falta */}
       <section
         className="scroll-mt-24 px-5 pb-16 sm:px-8 lg:px-10 lg:pb-24"
-        data-hide-mobile-sticky
         id="planes"
       >
         <h2 className="sr-only">Planes y precios</h2>

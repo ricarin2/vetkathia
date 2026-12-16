@@ -244,6 +244,27 @@ img {
   }
 }
 
+/* Botones flotantes: WhatsApp (derecha) y el de cookies de Cookiebot (izquierda)
+   comparten tamaño (48 px), altura y margen al borde. */
+:root {
+  --floating-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --floating-gap: 1.5rem;
+  }
+}
+
+.floating-corner {
+  bottom: calc(var(--floating-gap) + env(safe-area-inset-bottom));
+}
+
+#CookiebotWidget {
+  bottom: calc(var(--floating-gap) + env(safe-area-inset-bottom)) !important;
+  left: var(--floating-gap) !important;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
