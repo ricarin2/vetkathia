@@ -11,7 +11,8 @@ import { trackCTAClick } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { createCasesPageStructuredData } from '../data/structuredData'
-import { Button, Container, Section } from '../components/ui'
+import { Container, Section } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
 
 type CaseFilter = 'todos' | TestimonialCase['species']
 
@@ -24,6 +25,8 @@ const filterOptions: Array<{ label: string; value: CaseFilter }> = [
 export function CasesPage() {
   const [activeFilter, setActiveFilter] = useState<CaseFilter>('todos')
   const hasCases = displayTestimonialCases.length > 0
+  // El filtro solo tiene sentido si hay historias de perros y de gatos: hoy todas son de perros.
+  const showFilter = new Set(displayTestimonialCases.map((item) => item.species)).size > 1
   const filteredCases = useMemo(() => {
     if (activeFilter === 'todos') return displayTestimonialCases
 
@@ -93,6 +96,7 @@ export function CasesPage() {
                 </p>
               ) : null}
 
+              {showFilter ? (
               <div className="flex flex-wrap justify-center gap-2">
                 {filterOptions.map((option) => {
                   const isActive = activeFilter === option.value
@@ -113,8 +117,9 @@ export function CasesPage() {
                   )
                 })}
               </div>
+              ) : null}
 
-              <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              <div className="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-2">
                 {filteredCases.map((testimonialCase) => (
                   <CaseCard
                     key={testimonialCase.id}
@@ -144,14 +149,13 @@ export function CasesPage() {
               lo que come y qué cambiar primero. Si después necesita un plan, te
               lo recomiendo y los 59&nbsp;€ se descuentan.
             </p>
-            <Button
+            <BookingButton
               className="mt-7"
               onClick={() => trackCTAClick('Reservar valoración inicial', 'casos final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-              to="/contratar?plan=valuation"
             >
               Reservar valoración · 59&nbsp;€
-            </Button>
+            </BookingButton>
           </div>
         </Container>
       </Section>

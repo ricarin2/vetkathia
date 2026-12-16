@@ -11,8 +11,9 @@ import { trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui'
 import { PlanComparison } from './PlanComparison'
+import { BookingButton } from '../common/BookingButton'
+import { BookingLegalNote } from '../common/BookingLegalNote'
 
-const bookingHref = '/contratar?plan=valuation'
 
 const priceClass =
   'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
@@ -80,16 +81,16 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       <Includes items={plan.includes} notItems={plan.notIncludes} />
       <ForWho className="bg-vetkathia-surface" text={plan.forWho} />
 
-      <Button
+      <BookingButton
         className="mt-6"
         fullWidth
         onClick={() => trackPlanClick(plan.name, { location })}
         rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
         size="lg"
-        to={bookingHref}
       >
         Reservar valoración
-      </Button>
+      </BookingButton>
+      <BookingLegalNote className="mt-3 text-center" />
     </article>
   )
 }
@@ -144,8 +145,6 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       ) : null}
 
       <Includes items={plan.includes} notItems={plan.notIncludes} />
-      {/* Empuja el botón al final para que las tarjetas alineen en escritorio. */}
-      <div aria-hidden="true" className="flex-1" />
       <PlanButton name={plan.name} planKey={plan.key} price={plan.price} />
 
     </article>
@@ -241,7 +240,7 @@ export function PlanCards({
 
   return (
     <div className={className}>
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
           <LaterPlanCard key={plan.key} plan={plan} />

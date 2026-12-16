@@ -18,7 +18,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'La Valoración Nutricional inicial de 60 minutos es el primer paso para todos los casos. Después de la videocita se define si conviene avanzar con un Plan Personalizado o con Acompañamiento.',
+          'Empieza por la Valoración Nutricional de 60 minutos: es el primer paso en todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. Los 59 € de la valoración se descuentan.',
         id: 'no-se-plan',
         title: '¿Qué plan elijo si tengo dudas?',
       },

@@ -7,9 +7,10 @@ import { trackCTAClick } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { Button, Ficha } from '../components/ui'
+import { Ficha } from '../components/ui'
+import { BookingButton } from '../components/common/BookingButton'
+import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
-const bookingHref = '/contratar?plan=valuation'
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
 const kathiaSrcSet =
@@ -50,7 +51,7 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
           <div>
             <h1 className="font-sans text-[2.35rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-vetkathia-text min-[380px]:text-[2.6rem] sm:text-[3.5rem] lg:text-[3.9rem]">
-              Soy Kathia, <em className="not-italic text-vetkathia-primary-dark">veterinaria nutricionista</em>
+              Soy Kathia, veterinaria nutricionista
             </h1>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
               Me dedico a la alimentación natural de perros y gatos. Te ayudo a
@@ -59,15 +60,14 @@ export function AboutPage() {
             </p>
             <Ficha className="mt-7 max-w-xl" rows={profileRows} />
             <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-              <Button
+              <BookingButton
                 className="w-full sm:w-auto"
                 onClick={() => trackCTAClick('Reservar valoración inicial', 'sobre mi hero')}
                 rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
                 size="lg"
-                to={bookingHref}
               >
                 {bookingLabel}
-              </Button>
+              </BookingButton>
               <a
                 className="inline-flex min-h-11 items-center self-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text sm:self-auto"
                 href="#enfoque"
@@ -75,6 +75,7 @@ export function AboutPage() {
                 Conocer mi enfoque
               </a>
             </div>
+            <BookingLegalNote className="mt-3 max-w-sm text-center sm:text-left" />
           </div>
 
           <figure className="-mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
@@ -100,7 +101,7 @@ export function AboutPage() {
       >
         <div className="mx-auto max-w-6xl">
           <h2 className={cn(h2Class, 'text-center')}>
-            Cómo <em className="not-italic text-vetkathia-primary-dark">trabajo</em>
+            Cómo trabajo
           </h2>
           <ul className="mt-8 border-t border-vetkathia-text/80 lg:grid lg:grid-cols-4 lg:divide-x lg:divide-vetkathia-border lg:border-b lg:border-b-vetkathia-border">
             {aboutTrustPillars.map((pillar) => (
@@ -141,22 +142,21 @@ export function AboutPage() {
       <section className="px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className={cn(h2Class)}>
-            ¿Revisamos <em className="not-italic text-vetkathia-primary-dark">lo que come</em>?
+            ¿Revisamos lo que come?
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
             Empieza por la valoración de 60&nbsp;minutos. Si después hace falta un
             plan completo, te lo recomiendo y tú decides.
           </p>
           <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-6">
-            <Button
+            <BookingButton
               className="w-full sm:w-auto"
               onClick={() => trackCTAClick('Reservar valoración inicial', 'sobre mi final')}
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
               size="lg"
-              to={bookingHref}
             >
               {bookingLabel}
-            </Button>
+            </BookingButton>
             <Link
               className="inline-flex min-h-11 items-center self-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text sm:self-auto"
               to="/planes"

@@ -177,6 +177,18 @@ export function getIntegrationStatus() {
   }
 }
 
+/**
+ * Destino de los botones «Reservar valoración»: el evento de Cal.com si está
+ * configurado y las legales están listas; si no, /contratar (estado bloqueado).
+ */
+export function getValuationBookingHref() {
+  const status = getIntegrationStatus()
+  const calUrl = getCalComPlanUrl('valuation')
+  return status.calComConfigured && status.legalReady && calUrl
+    ? calUrl
+    : '/contratar?plan=valuation'
+}
+
 /** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */
 export function getWhatsAppHref() {
   if (!integrations.whatsappNumber) return null

@@ -3,6 +3,7 @@ import { ArrowLeft, CalendarCheck, ClipboardList } from 'lucide-react'
 import { SEOHead } from '../components/common/SEOHead'
 import { Badge, Button, Card, Container, Section } from '../components/ui'
 import { trackCTAClick } from '../lib/analytics'
+import { BookingButton } from '../components/common/BookingButton'
 
 export function NotFoundPage() {
   return (
@@ -43,15 +44,14 @@ export function NotFoundPage() {
               >
                 Ver planes
               </Button>
-              <Button
+              <BookingButton
                 leftIcon={
                   <CalendarCheck className="h-5 w-5" aria-hidden="true" />
                 }
                 onClick={() => trackCTAClick('Reservar valoración', '404')}
-                to="/contratar?plan=valuation"
               >
                 Reservar valoración
-              </Button>
+              </BookingButton>
             </div>
           </Card>
         </Container>

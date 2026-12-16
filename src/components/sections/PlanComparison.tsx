@@ -10,7 +10,7 @@ import { cn } from '../../lib/cn'
 const columns = [
   { name: 'Valoración', price: '59 €', short: 'Valoración' },
   { name: 'Plan', price: '89 €', short: 'Plan' },
-  { name: 'Con seguimiento', price: '129 €', short: 'Plan +\u00a01\u00a0mes' },
+  { name: 'Plan + 1\u00a0mes', price: '129 €', short: 'Plan +\u00a01\u00a0mes' },
   { name: 'Patología', price: '139–199 €', short: 'Patología' },
 ]
 
@@ -20,7 +20,7 @@ const rows: Array<{ cells: Cell[]; label: string }> = [
   { cells: [true, true, true, true], label: 'Videollamada de 60 min' },
   { cells: [true, true, true, true], label: 'Revisión de análisis' },
   { cells: [true, true, true, true], label: 'Qué cambiar primero' },
-  { cells: [false, '7 días', '7 días', '10 días'], label: 'Menú en PDF (plazo de entrega)' },
+  { cells: [false, 'en 7 días', 'en 7 días', 'en 10 días'], label: 'Menú en PDF' },
   { cells: [false, true, true, true], label: 'Cantidades exactas' },
   { cells: [false, true, true, true], label: 'Guía de transición' },
   { cells: [false, false, false, true], label: 'Adaptado a su patología' },
@@ -69,7 +69,7 @@ export function PlanComparison({
         <caption className="sr-only">Comparativa de planes de VetKathia</caption>
         <thead>
           <tr className="border-b-2 border-vetkathia-text">
-            <th className="w-[27%] pb-3 sm:w-[32%]" scope="col">
+            <th className="w-[27%] pb-3 sm:w-[34%]" scope="col">
               <span className="sr-only">Qué incluye</span>
             </th>
             {columns.map((column, index) => (
@@ -84,7 +84,7 @@ export function PlanComparison({
               >
                 <span className="block text-[0.6875rem] font-semibold leading-tight text-vetkathia-text sm:text-sm">
                   <span className="sm:hidden">{column.short}</span>
-                  <span className="hidden sm:inline">{column.name}</span>
+                  <span className="hidden whitespace-nowrap sm:inline">{column.name}</span>
                 </span>
                 <span className="mt-1 block text-[0.75rem] font-extrabold tabular-nums leading-tight text-vetkathia-text sm:text-base">
                   {column.price}
