@@ -16,6 +16,8 @@ export type TestimonialCase = {
   hasConsent: boolean
   consentNotes?: string
   isDemo?: boolean
+  /** Ejemplo solo para vistas previas de Vercel: nunca se publica en producción. */
+  isPreviewOnly?: boolean
 }
 
 export const testimonialCases: TestimonialCase[] = [
@@ -132,6 +134,50 @@ export const testimonialCases: TestimonialCase[] = [
   },
   {
     approach:
+      'Se revisó su pienso y la cantidad de agua que bebía, y se pasó poco a poco a una dieta húmeda casera ajustada a su peso.',
+    caseType: 'Senior / poca agua',
+    context:
+      'Gata de 12 años que bebía poco y había perdido interés por la comida.',
+    guardianLabel: 'Ejemplo · Tutora de Mía',
+    hasConsent: false,
+    id: 'preview-mia',
+    isDemo: true,
+    isPreviewOnly: true,
+    observedChange:
+      'Su familia notó que comía con más ganas y bebía más a lo largo del día.',
+    petName: 'Mía',
+    photoAlt: 'Ilustración de una gata gris y blanca',
+    photoSrc: '/images/cases/mia-ejemplo.webp',
+    quoteMode: 'summary',
+    shortQuote:
+      'Mía ya no deja el plato a medias y la vemos beber más. El cambio fue poco a poco y sin agobios.',
+    species: 'gato',
+    ageLabel: '12 años',
+  },
+  {
+    approach:
+      'Se calcularon raciones para bajar de peso de forma gradual y se ordenaron las tomas del día.',
+    caseType: 'Control de peso',
+    context:
+      'Gato esterilizado con sobrepeso que pedía comida a todas horas.',
+    guardianLabel: 'Ejemplo · Tutor de Simba',
+    hasConsent: false,
+    id: 'preview-simba',
+    isDemo: true,
+    isPreviewOnly: true,
+    observedChange:
+      'Su familia vio que pedía menos entre horas y estaba más activo.',
+    petName: 'Simba',
+    photoAlt: 'Ilustración de un gato naranja',
+    photoSrc: '/images/cases/simba-ejemplo.webp',
+    quoteMode: 'summary',
+    shortQuote:
+      'Por fin sabemos cuánto darle. Pide menos entre horas y está más juguetón.',
+    species: 'gato',
+    ageLabel: '6 años',
+  },
+  {
+    approach:
       'Se ordenó la transición por fases y se revisaron tolerancia digestiva, rutina y cantidades orientativas.',
     caseType: 'Transición segura',
     consentNotes: 'Caso demo para visualizar diseño. Sustituir por caso real con permiso.',
@@ -186,12 +232,16 @@ export const testimonialCases: TestimonialCase[] = [
   },
 ]
 
+// Solo en vistas previas de Vercel (VERCEL_ENV=preview, ver vite.config.ts): nunca en producción.
+const showPreviewCases = __VETKATHIA_PREVIEW__
+
 export const publicTestimonialCases = testimonialCases.filter(
-  (testimonialCase) => testimonialCase.hasConsent,
+  (testimonialCase) =>
+    testimonialCase.hasConsent || (showPreviewCases && testimonialCase.isPreviewOnly),
 )
 
 export const demoTestimonialCases = testimonialCases.filter(
-  (testimonialCase) => testimonialCase.isDemo,
+  (testimonialCase) => testimonialCase.isDemo && !testimonialCase.isPreviewOnly,
 )
 
 const demoCasesFlag = import.meta.env.VITE_SHOW_DEMO_CASES
