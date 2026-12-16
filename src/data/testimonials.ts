@@ -15,7 +15,6 @@ export type TestimonialCase = {
   photoAlt?: string
   hasConsent: boolean
   consentNotes?: string
-  isDemo?: boolean
 }
 
 export const testimonialCases: TestimonialCase[] = [
@@ -132,57 +131,49 @@ export const testimonialCases: TestimonialCase[] = [
   },
   {
     approach:
-      'Se ordenó la transición por fases y se revisaron tolerancia digestiva, rutina y cantidades orientativas.',
-    caseType: 'Transición segura',
-    consentNotes: 'Caso demo para visualizar diseño. Sustituir por caso real con permiso.',
+      'Se evaluaron su alimentación, sus necesidades nutricionales y sus hábitos de hidratación. Se planteó una transición gradual a una dieta húmeda completa y equilibrada, ajustada a su edad y condición corporal.',
+    caseType: 'Senior · hidratación',
+    consentNotes: 'Caso de Kathia. Ricardo confirma permiso de la familia (16/12/2026).',
     context:
-      'Caso de ejemplo para mostrar cómo se explicaría una transición alimentaria.',
-    guardianLabel: 'Formato demo',
-    hasConsent: false,
-    id: 'demo-luna',
-    isDemo: true,
+      'Gata senior de 12 años que bebía poca agua y había perdido interés por su comida habitual.',
+    guardianLabel: 'Resumen de Kathia, con permiso de su familia',
+    hasConsent: true,
+    homeQuote:
+      'Luna volvió a aceptar mejor sus comidas y toma más humedad con la alimentación.',
+    id: 'luna',
     observedChange:
-      'Se muestra cómo podría explicarse una transición más ordenada.',
+      'Su familia observó que aceptaba mejor las comidas y tomaba más humedad a través de la alimentación.',
     petName: 'Luna',
-    shortQuote: 'Ahora sabemos por dónde empezar sin improvisar.',
-    species: 'perro',
-    ageLabel: 'Adulto',
-  },
-  {
-    approach:
-      'Se planteó un plan con foco en especie, hábitos de ingesta y necesidades propias del gato.',
-    caseType: 'Gato / plan individual',
-    consentNotes: 'Caso demo para visualizar diseño. Sustituir por caso real con permiso.',
-    context:
-      'Caso de ejemplo para mostrar cómo se explicaría un plan pensado para gato.',
-    guardianLabel: 'Formato demo',
-    hasConsent: false,
-    id: 'demo-milo',
-    isDemo: true,
-    observedChange:
-      'Se muestra cómo podría explicarse mayor claridad sobre cantidades y transición.',
-    petName: 'Milo',
-    shortQuote: 'Entendimos mejor qué necesita un gato.',
+    photoAlt: 'Ilustración de una gata gris y blanca',
+    photoSrc: '/images/cases/luna.webp',
+    quoteMode: 'summary',
+    shortQuote:
+      'Luna había perdido interés por su comida y su familia estaba preocupada porque bebía poca agua. Revisamos sus hábitos y adaptamos poco a poco su alimentación para que tomara más humedad, respetando lo que necesita a su edad.',
     species: 'gato',
-    ageLabel: 'Adulto',
+    ageLabel: '12 años',
   },
   {
     approach:
-      'Se revisaron edad, rutina, alimentación actual y margen de cambios realista para casa.',
-    caseType: 'Senior / revisión del plan',
-    consentNotes: 'Caso demo para visualizar diseño. Sustituir por caso real con permiso.',
+      'Se calcularon sus necesidades energéticas y una ración diaria individual para bajar de peso de forma progresiva, con horarios de comida fijos y seguimiento de su evolución.',
+    caseType: 'Control de peso',
+    consentNotes: 'Caso de Kathia. Ricardo confirma permiso de la familia (16/12/2026).',
     context:
-      'Caso de ejemplo para mostrar cómo se explicaría una revisión en etapa senior.',
-    guardianLabel: 'Formato demo',
-    hasConsent: false,
-    id: 'demo-nala',
-    isDemo: true,
+      'Gato esterilizado de 6 años con sobrepeso que pedía comida a menudo entre tomas.',
+    guardianLabel: 'Resumen de Kathia, con permiso de su familia',
+    hasConsent: true,
+    homeQuote:
+      'Controlar el peso de Leo no fue solo darle menos: fue ajustar raciones y horarios.',
+    id: 'leo',
     observedChange:
-      'Se muestra cómo podría explicarse un plan adaptado a la rutina.',
-    petName: 'Nala',
-    shortQuote: 'Una forma clara de revisar su alimentación.',
-    species: 'perro',
-    ageLabel: 'Senior',
+      'Su familia observó que pedía menos comida entre tomas y que sus hábitos mejoraron. El seguimiento permitió valorar su avance hacia un peso más saludable.',
+    petName: 'Leo',
+    photoAlt: 'Ilustración de un gato naranja',
+    photoSrc: '/images/cases/leo.webp',
+    quoteMode: 'summary',
+    shortQuote:
+      'Leo pedía comida a todas horas y había ganado peso tras la esterilización. Controlar el peso no es solo darle menos: ajustamos sus raciones a lo que gasta y repartimos las tomas para que le fuera más fácil.',
+    species: 'gato',
+    ageLabel: '6 años',
   },
 ]
 
@@ -190,22 +181,8 @@ export const publicTestimonialCases = testimonialCases.filter(
   (testimonialCase) => testimonialCase.hasConsent,
 )
 
-export const demoTestimonialCases = testimonialCases.filter(
-  (testimonialCase) => testimonialCase.isDemo,
-)
-
-const demoCasesFlag = import.meta.env.VITE_SHOW_DEMO_CASES
-const shouldShowDemoCases =
-  import.meta.env.DEV && demoCasesFlag === 'true'
-
 export const hasPublicTestimonialCases = publicTestimonialCases.length > 0
-export const hasDemoTestimonialCases =
-  !hasPublicTestimonialCases && shouldShowDemoCases && demoTestimonialCases.length > 0
 
-export const displayTestimonialCases = hasPublicTestimonialCases
-  ? publicTestimonialCases
-  : shouldShowDemoCases
-    ? demoTestimonialCases
-    : []
+export const displayTestimonialCases = publicTestimonialCases
 
 export const homeTestimonialCases = displayTestimonialCases.slice(0, 4)
