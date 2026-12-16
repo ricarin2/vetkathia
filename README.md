@@ -235,8 +235,7 @@ STRIPE_PRICE_ACCOMPANIMENT=
   estén completadas y revisadas. Aunque valga `true`, la contratación real se
   bloquea si faltan email/contacto, responsable, privacidad, condiciones de
   cancelación/reembolso o quedan marcadores `[COMPLETAR: ...]`.
-- Los casos demo solo pueden mostrarse en desarrollo. En producción no se
-  publican casos sin consentimiento explícito.
+- Solo se publican casos con `hasConsent: true` (permiso explícito de la familia).
 - `CHECKOUT_ENABLED`: espejo server-side para permitir o bloquear la creación
   real de sesiones en `/api/create-checkout-session`.
 
@@ -362,8 +361,6 @@ dentro de Cal.com.
   anchos (`srcset`). `og-vetkathia.jpg` es la imagen para redes sociales.
 - No se usan imágenes externas con copyright.
 - No hay testimonios reales inventados.
-- Los casos demo están marcados como demo visual y no deben presentarse como
-  testimonios reales. Solo pueden mostrarse en desarrollo.
 - Las páginas legales contienen marcadores editables `[COMPLETAR: ...]` y
   requieren revisión profesional antes de publicar en producción.
 
