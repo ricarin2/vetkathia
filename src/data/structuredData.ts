@@ -350,7 +350,7 @@ export function createPlansStructuredData(
       { name: 'Planes', path: '/planes' },
     ],
     description:
-      `Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por ${valuationPrice}. Después, solo si lo necesita, plan personalizado, con acompañamiento o con patología.`,
+      `Planes de nutrición veterinaria online para perros y gatos: valoración de 60 minutos por ${valuationPrice}, o plan personalizado, con acompañamiento o con patología leve reservado directamente con la valoración incluida. La patología compleja, solo tras la valoración.`,
     faqItems,
     name: 'Planes y precios de nutrición veterinaria online | VetKathia',
     path: '/planes',

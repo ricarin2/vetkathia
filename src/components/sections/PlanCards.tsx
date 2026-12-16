@@ -1,7 +1,8 @@
-import { ArrowRight, Check, Clock, X } from 'lucide-react'
+import { ArrowRight, Check, Clock, Mail, X } from 'lucide-react'
 import { Link } from 'react-router'
 
 import {
+  alreadyValuedNote,
   euros,
   pathologyCriterion,
   pathologyIncludes,
@@ -20,8 +21,8 @@ import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
 
 
-/** Plan destacado en /planes (decisión de Ricardo, 16/12/2026). «Recomendado», no «más popular»: aún no hay ventas que lo respalden. */
-const recommendedPlanKey = 'personalized'
+/** Plan destacado en la home y en /planes (decisión de Ricardo, 16/12/2026). «Recomendado», no «más popular»: aún no hay ventas que lo respalden. */
+const recommendedPlanKey = 'accompaniment'
 
 const priceClass =
   'shrink-0 whitespace-nowrap font-sans font-extrabold leading-none tabular-nums tracking-[-0.035em] text-vetkathia-text'
@@ -64,25 +65,11 @@ function ForWho({ text }: { text: string }) {
   )
 }
 
-function ValuationCard({
-  featured = true,
-  location,
-  plan,
-}: {
-  /** En la home va sola junto a la tabla y se destaca; en /planes destaca el plan recomendado. */
-  featured?: boolean
-  location: string
-  plan: Plan
-}) {
+function ValuationCard({ location, plan }: { location: string; plan: Plan }) {
   return (
     <article
       aria-labelledby={`plan-${plan.key}`}
-      className={cn(
-        'flex min-w-0 flex-col rounded-[1.75rem] bg-white p-6 sm:p-8',
-        featured
-          ? 'border-2 border-vetkathia-primary-dark shadow-card'
-          : 'border border-vetkathia-border',
-      )}
+      className="flex min-w-0 flex-col rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8"
     >
       <div className="flex min-h-7 items-center justify-between gap-3">
         <p className="text-sm font-semibold text-vetkathia-primary-dark">{plan.when}</p>
@@ -104,12 +91,14 @@ function ValuationCard({
 
       <div className="mt-auto pt-6">
         <BookingButton
+          // En escritorio la tarjeta es estrecha: el precio no debe partir la línea.
+          className="whitespace-nowrap lg:px-5 lg:text-base"
           fullWidth
           onClick={() => trackPlanClick(plan.name, { location })}
           rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
           size="lg"
         >
-          Reservar valoración
+          Reservar valoración · {plan.price}
         </BookingButton>
       </div>
     </article>
@@ -161,8 +150,9 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
       aria-labelledby={`plan-${plan.key}`}
       className={cn(
         'relative flex min-w-0 flex-col rounded-[1.75rem] p-6 sm:p-8',
+        // El recomendado sobresale un poco en escritorio; en móvil basta el borde y la etiqueta.
         recommended
-          ? 'border-2 border-vetkathia-primary-dark bg-white shadow-card'
+          ? 'border-2 border-vetkathia-primary-dark bg-white shadow-card lg:-my-3 lg:py-11'
           : 'border border-vetkathia-border bg-vetkathia-cream',
       )}
     >
@@ -269,6 +259,36 @@ function PathologyBlock() {
   )
 }
 
+/**
+ * Aviso único bajo las tarjetas: quien ya pagó la valoración no reserva el
+ * plan en la web (pagaría la valoración dos veces). Visible a propósito.
+ */
+function AlreadyValuedNotice() {
+  return (
+    <p className="mt-8 flex items-start gap-3 rounded-2xl border border-vetkathia-border bg-white p-4 text-base font-semibold leading-6 text-vetkathia-text sm:items-center sm:p-5 lg:mt-10">
+      <Mail className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark sm:mt-0" aria-hidden="true" />
+      <span>{alreadyValuedNote}</span>
+    </p>
+  )
+}
+
+/** Home: la patología no lleva tarjeta, solo una línea que manda a /planes. */
+function PathologyLine() {
+  const [mild, complex] = pathologyPlans
+  return (
+    <p className="mt-4 text-center leading-7 text-vetkathia-text/85">
+      ¿Tiene una enfermedad diagnosticada? Patología leve {euros(mild.amount)} y compleja
+      desde&nbsp;{euros(complex.amount)}.{' '}
+      <Link
+        className="inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+        to="/planes"
+      >
+        Ver planes
+      </Link>
+    </p>
+  )
+}
+
 /** Revisión suelta, precio final por animal y dos animales. */
 function PlanNotes() {
   return (
@@ -301,8 +321,10 @@ function PlanNotes() {
 }
 
 /**
- * Tarjetas de precio: la valoración primero y destacada; los planes después,
- * como siguiente paso opcional. Datos de src/data/plans.ts.
+ * Tarjetas de precio: valoración (si tienes dudas), Plan Personalizado y Plan
+ * con Acompañamiento (recomendado), los dos con la valoración incluida.
+ * La home añade solo la línea de patología; /planes, el bloque de patología,
+ * la tabla comparativa y las notas. Datos de src/data/plans.ts.
  */
 export function PlanCards({
   className,
@@ -310,43 +332,30 @@ export function PlanCards({
   location,
 }: {
   className?: string
-  /** En la home, enlace a /planes bajo las tarjetas. */
+  /** Home: sin tabla ni bloque de patología, con una línea que enlaza a /planes. */
   compact?: boolean
   location: string
 }) {
   const [valuation, ...later] = plans
 
-  // Home: solo el primer paso y el comparador; las tarjetas de cada plan viven en /planes.
-  if (compact) {
-    return (
-      <div className={className}>
-        <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-start">
-          <ValuationCard location={location} plan={valuation} />
-          <PlanComparison showTitle={false} />
-        </div>
-        <div className="mt-3 text-center">
-          <Link
-            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
-            to="/planes"
-          >
-            Ver todos los planes
-          </Link>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className={className}>
-      <div className="grid gap-5 lg:grid-cols-3">
-        <ValuationCard featured={false} location={location} plan={valuation} />
+      <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
+        <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
           <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
-      <PathologyBlock />
-      <PlanComparison className="mt-5" />
-      <PlanNotes />
+      <AlreadyValuedNotice />
+      {compact ? (
+        <PathologyLine />
+      ) : (
+        <>
+          <PathologyBlock />
+          <PlanComparison className="mt-5" />
+          <PlanNotes />
+        </>
+      )}
     </div>
   )
 }

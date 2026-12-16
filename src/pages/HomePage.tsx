@@ -179,8 +179,8 @@ function Hero() {
 const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
   {
     icon: CalendarCheck,
-    text: 'Eliges día y hora. Después me cuentas su caso en un cuestionario.',
-    title: 'Reservas la valoración',
+    text: 'La valoración sola o un plan que ya la incluye. Eliges día y hora y me cuentas su caso en un cuestionario.',
+    title: 'Reservas tu cita',
   },
   {
     icon: Video,
@@ -189,8 +189,8 @@ const steps: Array<{ icon: LucideIcon; text: string; title: string }> = [
   },
   {
     icon: FileText,
-    text: `Si su caso lo pide, te propongo un plan. Los ${valuationPrice} se descuentan.`,
-    title: 'Plan, solo si lo necesita',
+    text: `Si reservaste el plan, te envío el menú. Si solo hiciste la valoración, te digo si conviene un plan y los ${valuationPrice} se descuentan.`,
+    title: 'Tu menú o tu siguiente paso',
   },
 ]
 
@@ -198,7 +198,7 @@ function HowItWorks() {
   return (
     <section className={cn(sectionClass, 'scroll-mt-24 bg-white')} id="como-funciona">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader intro="Hoy solo reservas la valoración. El plan llega después, si hace falta, y tú decides.">
+        <SectionHeader intro={`Si tienes dudas, empieza por la valoración de ${valuationPrice}. Si lo tienes claro, reserva el plan con la valoración incluida.`}>
           Cómo funciona
         </SectionHeader>
 
@@ -236,8 +236,8 @@ function HowItWorks() {
               Qué incluye cada paso y cuánto cuesta
             </h3>
             <p className="mt-3 text-[1.0625rem] leading-7 text-vetkathia-text/85">
-              Empiezas por la valoración. Si después necesita un plan, aquí ves qué
-              incluye cada opción antes de decidir.
+              Si tienes dudas, empieza por la valoración. Si lo tienes claro, reserva el
+              plan directamente: la videollamada de valoración ya va incluida.
             </p>
           </div>
           <PlanCards className="mt-8 lg:mt-10" compact location="home" />

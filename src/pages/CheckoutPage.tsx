@@ -193,7 +193,7 @@ export function CheckoutPage() {
                 Si después necesitas un plan completo
               </h2>
               <p className="mt-2 leading-7 text-vetkathia-text/85">
-                Solo si su caso lo requiere, te lo propongo tras la videocita.{' '}
+                Si su caso lo requiere, te lo propongo tras la videocita.{' '}
                 {valuationCreditNote} El {personalized.name} serían{' '}
                 {personalized.extra} más y el {accompaniment.name},{' '}
                 {accompaniment.extra} más.

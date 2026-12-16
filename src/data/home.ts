@@ -69,7 +69,7 @@ export const homeFaq = [
   },
   {
     content:
-      'La Valoración Nutricional es el primer paso para todos los casos. Tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides.',
+      'Si tienes dudas, empieza por la Valoración Nutricional: tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. Si ya lo tienes claro, puedes reservar el plan directamente, con la valoración incluida. La patología compleja, solo tras la valoración.',
     id: 'no-se-plan',
     title: '¿Qué plan elijo si tengo dudas?',
   },
