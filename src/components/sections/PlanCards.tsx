@@ -13,7 +13,6 @@ import { getPlanBookingHref, type BookablePlanKey } from '../../lib/integrations
 import { Button } from '../ui'
 import { PlanComparison } from './PlanComparison'
 import { BookingButton } from '../common/BookingButton'
-import { BookingLegalNote } from '../common/BookingLegalNote'
 
 
 const priceClass =
@@ -91,7 +90,6 @@ function ValuationCard({ plan, location }: { location: string; plan: Plan }) {
       >
         Reservar valoración
       </BookingButton>
-      <BookingLegalNote className="mt-3 text-center" />
     </article>
   )
 }
@@ -131,7 +129,6 @@ function PlanButton({
       >
         Contratar · {price.replace(' ', '\u00a0')}
       </Button>
-      {isExternal ? <BookingLegalNote className="mt-3 text-center" /> : null}
     </>
   )
 }

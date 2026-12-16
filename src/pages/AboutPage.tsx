@@ -9,7 +9,6 @@ import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Ficha } from '../components/ui'
 import { BookingButton } from '../components/common/BookingButton'
-import { BookingLegalNote } from '../components/common/BookingLegalNote'
 
 const bookingLabel = 'Reservar valoración · 59\u00a0€'
 const kathiaPhoto = kathiaProfile.kathiaPhotoSrc ?? '/images/kathia-vet-900.webp'
@@ -75,7 +74,6 @@ export function AboutPage() {
                 Conocer mi enfoque
               </a>
             </div>
-            <BookingLegalNote className="mt-3 max-w-sm text-center sm:text-left" />
           </div>
 
           <figure className="-mx-5 overflow-hidden sm:mx-0 sm:rounded-[1.75rem] lg:rounded-[2rem]">
