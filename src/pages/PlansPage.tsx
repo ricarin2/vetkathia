@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { useEffect } from 'react'
+import { Link } from 'react-router'
 
 import { StructuredData } from '../components/common/StructuredData'
 import { SEOHead } from '../components/common/SEOHead'
@@ -19,6 +20,9 @@ const bookingLabel = `Reservar valoración · ${valuationPrice}`
 const [, personalized, accompaniment] = plans
 const [pathologyMild, pathologyComplex] = pathologyPlans
 
+const inlineLinkClass =
+  'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text'
+
 const h2Class =
   'font-sans text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-vetkathia-text sm:text-[2.75rem]'
 
@@ -32,7 +36,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description={`Valoración nutricional online de 60 min por ${valuationPrice}. O el plan con la valoración incluida: ${personalized.price}, ${accompaniment.price} o, con patología, ${pathologyMild.price} o ${pathologyComplex.price}.`}
+        description={`Valoración online de 60 min: ${valuationPrice}. Plan con la valoración incluida: ${personalized.price} o ${accompaniment.price} con 1 mes de seguimiento; con patología, ${pathologyMild.price} o ${pathologyComplex.price}. Precio por animal.`}
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData
@@ -81,6 +85,17 @@ export function PlansPage() {
             items={plansFaq}
             onItemOpen={(item) => trackFAQOpen(item.title)}
           />
+          <p className="mt-6 text-center leading-7 text-vetkathia-muted">
+            ¿No sabes si su comida necesita cambios?{' '}
+            <Link className={inlineLinkClass} to="/test-alimentacion">
+              Haz el test de alimentación gratis (1 min)
+            </Link>{' '}
+            o lee las{' '}
+            <Link className={inlineLinkClass} to="/faq">
+              preguntas frecuentes sobre el servicio
+            </Link>
+            .
+          </p>
           <div className="mt-8 text-center">
             <BookingButton
               className="w-full sm:w-auto"

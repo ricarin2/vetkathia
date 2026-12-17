@@ -1,11 +1,14 @@
 import { ChevronDown } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 
 import { cn } from '../../lib/cn'
 
 export type AccordionItem = {
   content: ReactNode
   id: string
+  /** Enlace interno opcional bajo la respuesta (no entra en el JSON-LD). */
+  link?: { href: string; label: string }
   title: string
 }
 
@@ -88,6 +91,16 @@ export function Accordion({
               <div className="overflow-hidden border-t border-vetkathia-border/38 pt-3">
                 <div className="text-sm leading-7 text-vetkathia-muted sm:text-base">
                   {item.content}
+                  {item.link ? (
+                    <p className="mt-2">
+                      <Link
+                        className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+                        to={item.link.href}
+                      >
+                        {item.link.label}
+                      </Link>
+                    </p>
+                  ) : null}
                 </div>
               </div>
             </div>

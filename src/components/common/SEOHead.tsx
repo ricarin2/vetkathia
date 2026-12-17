@@ -2,7 +2,8 @@ import { Helmet } from 'react-helmet-async'
 import { useEffect } from 'react'
 
 type SEOHeadProps = {
-  canonicalPath: string
+  /** Sin canonical (p. ej. la página 404): se omiten canonical y og:url. */
+  canonicalPath?: string
   description: string
   noindex?: boolean
   ogImage?: string
@@ -45,7 +46,7 @@ export function SEOHead({
   ogType = 'website',
   title,
 }: SEOHeadProps) {
-  const canonicalUrl = toAbsoluteUrl(canonicalPath)
+  const canonicalUrl = canonicalPath ? toAbsoluteUrl(canonicalPath) : null
   const imageUrl = toAbsoluteUrl(ogImage)
   const robotsContent = noindex ? 'noindex,follow' : 'index,follow'
 
@@ -62,13 +63,13 @@ export function SEOHead({
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content={robotsContent} />
-      <link rel="canonical" href={canonicalUrl} />
+      {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:locale" content="es_ES" />
       <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonicalUrl} />
+      {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:alt" content={ogImageAlt} />
       <meta property="og:image:width" content={String(ogImageWidth)} />

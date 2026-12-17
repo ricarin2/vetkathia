@@ -74,6 +74,10 @@ export function Footer() {
           },
         ]
       : []),
+    {
+      href: '/test-alimentacion',
+      label: 'Test de alimentación',
+    },
   ]
   const availableSocialLinks = (siteConfig.socialLinks ?? []).filter(
     (item) => item.href && item.href !== '#',

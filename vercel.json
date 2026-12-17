@@ -42,6 +42,15 @@
       ]
     },
     {
+      "source": "/(contratar|checkout|gracias|solicitar-valoracion|pago-completado|pago-cancelado|spa)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*)",
       "headers": [
         {

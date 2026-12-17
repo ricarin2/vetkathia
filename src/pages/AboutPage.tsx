@@ -24,7 +24,10 @@ import {
   kathiaProfile,
 } from '../data/about'
 import { pathologyPlans, plans, valuationPrice } from '../data/plans'
-import { createAboutPageStructuredData } from '../data/structuredData'
+import {
+  aboutPageDescription,
+  createAboutPageStructuredData,
+} from '../data/structuredData'
 import { trackCTAClick } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { SEOHead } from '../components/common/SEOHead'
@@ -339,7 +342,7 @@ export function AboutPage() {
     <>
       <SEOHead
         canonicalPath="/sobre-mi"
-        description={`Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: ${valuationPrice}.`}
+        description={aboutPageDescription}
         title="Kathia Sovero, veterinaria nutricionista online | VetKathia"
       />
       <StructuredData data={createAboutPageStructuredData()} />
