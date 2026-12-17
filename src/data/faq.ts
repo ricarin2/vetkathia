@@ -105,13 +105,13 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Eliges día y hora de la Valoración Nutricional en Cal.com y la pagas allí con tarjeta. Después rellenas el cuestionario nutricional al menos 24 horas antes de la videocita, para que pueda preparar tu caso. Tras la valoración te digo si conviene un plan completo y tú decides.',
+          'Si tienes dudas, eliges día y hora de la Valoración Nutricional en Cal.com y la pagas allí con tarjeta; tras la videocita te digo si conviene un plan y tú decides. Si ya lo tienes claro, reservas el plan directamente en Cal.com por su precio total, con la valoración incluida. En los dos casos rellenas el cuestionario nutricional al menos 24 horas antes de la videocita. La patología compleja empieza siempre por la valoración.',
         id: 'contratacion-online',
         title: '¿Cómo funciona la contratación online?',
       },
       {
         content:
-          'Sí. Primero reservas y completas el pago de la valoración inicial. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
+          'Sí. Primero reservas y pagas en Cal.com la valoración sola o el plan con la valoración incluida. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
         id: 'pago-web',
         title: '¿Se paga antes de completar el cuestionario?',
       },
@@ -179,7 +179,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'El pago de la valoración se hace con tarjeta dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
+          'La valoración y los planes se pagan con tarjeta dentro de Cal.com. Si después pagas la diferencia de un plan, Kathia te envía un enlace de pago. VetKathia no recibe ni almacena datos de pago.',
         id: 'pago',
         title: '¿VetKathia guarda mis datos de pago?',
       },
