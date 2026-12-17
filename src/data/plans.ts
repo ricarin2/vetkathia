@@ -238,7 +238,7 @@ export const plansFaq = [
   },
   {
     content:
-      'Sí. Primero reservas la valoración y pagas con tarjeta en Cal.com. Después rellenas el cuestionario nutricional antes de la videocita.',
+      'Sí. Reservas y pagas con tarjeta en Cal.com la valoración sola o el plan con la valoración incluida. Después rellenas el cuestionario nutricional antes de la videocita.',
     id: 'pago-web',
     title: '¿Se paga antes de empezar?',
   },

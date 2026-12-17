@@ -23,7 +23,10 @@ import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
 import { cn } from '../lib/cn'
 import { BookingButton } from '../components/common/BookingButton'
-import { valuationPrice } from '../data/plans'
+import { plans, valuationPrice } from '../data/plans'
+
+/** Plan más barato, para el «desde» de la meta description. */
+const [, cheapestPlan] = plans
 
 const bookingLabel = `Reservar valoración · ${valuationPrice}`
 const testHref = '/test-alimentacion'
@@ -556,7 +559,7 @@ export function HomePage() {
     <>
       <SEOHead
         canonicalPath="/"
-        description={`Nutricionista veterinaria online para perros y gatos: dieta casera, natural o mixta según su edad, salud y digestión, también senior. Valoración: ${valuationPrice}.`}
+        description={`Valoración online de 60 min con Kathia, veterinaria colegiada: ${valuationPrice}. Revisa la alimentación de tu perro o gato, también senior. Planes desde ${cheapestPlan.price}.`}
         title="Nutrición veterinaria online para perros y gatos | VetKathia"
       />
       <StructuredData

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router'
 import { ArrowRight, HeartPulse, PawPrint, ShieldCheck } from 'lucide-react'
 
 import {
@@ -9,7 +10,10 @@ import {
 import { trackCTAClick } from '../lib/analytics'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { createCasesPageStructuredData } from '../data/structuredData'
+import {
+  casesPageDescription,
+  createCasesPageStructuredData,
+} from '../data/structuredData'
 import { Container, Section } from '../components/ui'
 import { BookingButton } from '../components/common/BookingButton'
 import { valuationPrice } from '../data/plans'
@@ -41,7 +45,7 @@ export function CasesPage() {
         canonicalPath="/casos"
         description={
           hasPublicTestimonialCases
-            ? 'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.'
+            ? casesPageDescription
             : 'Página no indexable de casos de VetKathia, pendiente de publicar historias reales con permiso.'
         }
         noindex={!hasPublicTestimonialCases}
@@ -136,6 +140,14 @@ export function CasesPage() {
             >
               Reservar valoración · {valuationPrice}
             </BookingButton>
+            <p className="mt-5 leading-7 text-vetkathia-muted">
+              <Link
+                className="font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+                to="/planes"
+              >
+                Ver los planes y precios
+              </Link>
+            </p>
           </div>
         </Container>
       </Section>

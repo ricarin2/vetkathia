@@ -8,11 +8,15 @@ import {
 } from './plans'
 
 const [valuation, personalized, accompaniment] = plans
+
+const plansLink = { href: '/planes', label: 'Ver qué incluye cada plan y su precio' }
 const [pathologyMild, pathologyComplex] = pathologyPlans
 
 export type FaqItem = {
   content: string
   id: string
+  /** Enlace interno bajo la respuesta; no forma parte del texto del JSON-LD. */
+  link?: { href: string; label: string }
   title: string
 }
 
@@ -32,6 +36,7 @@ export const faqCategories: FaqCategory[] = [
         content:
           `Si tienes dudas, empieza por la Valoración Nutricional de 60 minutos: tras la videocita te digo si conviene un Plan Personalizado, con Acompañamiento o con patología, y tú decides. ${valuationCreditNote} Si ya lo tienes claro, puedes reservar el plan directamente, con la valoración incluida. La patología compleja, solo tras la valoración.`,
         id: 'no-se-plan',
+        link: plansLink,
         title: '¿Qué plan elijo si tengo dudas?',
       },
       {
@@ -76,6 +81,7 @@ export const faqCategories: FaqCategory[] = [
         content:
           `La Valoración Nutricional (${valuation.price}) es la videollamada de 60 minutos: revisamos su alimentación y te doy un informe con qué cambiar primero y la ruta recomendada. El Plan Personalizado (${personalized.price} en total) añade el menú en PDF con cantidades, el calendario de transición, la lista de compra, el diario y 7 días para dudas. El Plan con Acompañamiento (${accompaniment.price}) suma la revisión del diario los días 3, 7 y 14, 1 mes de seguimiento por email o WhatsApp, hasta 2 ajustes y un informe para su veterinario. Si su veterinario le ha diagnosticado una enfermedad que condiciona la dieta, el plan con patología (${pathologyMild.price}, o ${pathologyComplex.price} si es compleja, con precio cerrado tras la valoración) adapta el menú a su diagnóstico e incluye también 1 mes de seguimiento. ${priceNote}`,
         id: 'diferencia-planes',
+        link: plansLink,
         title: '¿Qué diferencia hay entre la valoración y los planes?',
       },
       {
@@ -99,13 +105,13 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'Eliges día y hora de la Valoración Nutricional en Cal.com y la pagas allí con tarjeta. Después rellenas el cuestionario nutricional al menos 24 horas antes de la videocita, para que pueda preparar tu caso. Tras la valoración te digo si conviene un plan completo y tú decides.',
+          'Si tienes dudas, eliges día y hora de la Valoración Nutricional en Cal.com y la pagas allí con tarjeta; tras la videocita te digo si conviene un plan y tú decides. Si ya lo tienes claro, reservas el plan directamente en Cal.com por su precio total, con la valoración incluida. En los dos casos rellenas el cuestionario nutricional al menos 24 horas antes de la videocita. La patología compleja empieza siempre por la valoración.',
         id: 'contratacion-online',
         title: '¿Cómo funciona la contratación online?',
       },
       {
         content:
-          'Sí. Primero reservas y completas el pago de la valoración inicial. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
+          'Sí. Primero reservas y pagas en Cal.com la valoración sola o el plan con la valoración incluida. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
         id: 'pago-web',
         title: '¿Se paga antes de completar el cuestionario?',
       },
@@ -173,7 +179,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          'El pago de la valoración se hace con tarjeta dentro de Cal.com. VetKathia no recibe ni almacena datos de pago.',
+          'La valoración y los planes se pagan con tarjeta dentro de Cal.com. Si después pagas la diferencia de un plan, Kathia te envía un enlace de pago. VetKathia no recibe ni almacena datos de pago.',
         id: 'pago',
         title: '¿VetKathia guarda mis datos de pago?',
       },

@@ -75,7 +75,7 @@ export const homeFaq = [
   },
   {
     content:
-      'Sí. Primero reservas y completas el pago de la valoración inicial de 60 minutos con tarjeta en Cal.com. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
+      'Sí. Primero reservas y pagas en Cal.com la valoración sola o el plan con la valoración incluida. Después rellenas el cuestionario. No se revisa el caso gratis antes de reservar.',
     id: 'pago-web',
     title: '¿Se paga antes de completar el cuestionario?',
   },

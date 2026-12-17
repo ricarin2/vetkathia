@@ -9,7 +9,6 @@ export function NotFoundPage() {
   return (
     <>
       <SEOHead
-        canonicalPath="/404"
         description="Página no encontrada en VetKathia."
         noindex
         title="Página no encontrada | VetKathia"

@@ -20,6 +20,13 @@ const ids = {
   website: `${siteUrl}/#website`,
 }
 
+/** Meta description de /sobre-mi, igual en el JSON-LD de la página. */
+export const aboutPageDescription = `Soy Kathia Sovero, veterinaria colegiada en Madrid (n.º ${aboutCredentials.licenseNumber}) y nutricionista de perros y gatos, también senior. Valoración online de 60 min: ${valuationPrice}.`
+
+/** Meta description de /casos, igual en el JSON-LD de la página. */
+export const casesPageDescription =
+  'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato. Cada caso es distinto: no son una garantía de resultado.'
+
 type StructuredDataNode = Record<string, unknown>
 
 type BreadcrumbItem = {
@@ -36,6 +43,11 @@ type PageStructuredDataConfig = {
   breadcrumb?: BreadcrumbItem[]
   description: string
   faqItems?: FaqStructuredDataItem[]
+  /**
+   * Servicios y ofertas con precio: solo en las páginas donde se ven todos los
+   * precios (/, /planes y /faq). En el resto, ProfessionalService los cita por @id.
+   */
+  includeOffers?: boolean
   name: string
   pageType?: 'WebPage' | 'ProfilePage'
   path: string
@@ -64,9 +76,21 @@ const socialProfileUrls = [
   ...(siteConfig.reviewProfileUrls ?? []),
 ].filter((href) => href.startsWith('https://'))
 
-const pathologyDescription = `Plan con patología, tras la valoración: ${pathologyIncludes
-  .join(', ')
-  .toLowerCase()}. Kathia confirma en la videollamada si corresponde.`
+/** Primera letra en minúscula, sin tocar siglas ni marcas (PDF, WhatsApp). */
+function lowerFirst(text: string) {
+  return text.charAt(0).toLowerCase() + text.slice(1)
+}
+
+const pathologyIncludesText = pathologyIncludes.map(lowerFirst).join(', ')
+
+// Solo la patología compleja va tras la valoración; la leve se reserva directa.
+function pathologyDescription(fromPrice: boolean) {
+  const intro = fromPrice
+    ? 'Plan con patología compleja, tras la valoración'
+    : 'Plan con patología leve'
+
+  return `${intro}: ${pathologyIncludesText}. Kathia confirma en la videollamada si corresponde.`
+}
 
 const planDefinitions: PlanStructuredDataDefinition[] = [
   ...[
@@ -86,7 +110,7 @@ const planDefinitions: PlanStructuredDataDefinition[] = [
       plan.key === 'pathology-mild' ? ids.servicePatologiaLeve : ids.servicePatologiaCompleja
 
     return {
-      description: `${pathologyDescription} Ejemplos: ${plan.examples}`,
+      description: `${pathologyDescription(plan.fromPrice)} Ejemplos: ${plan.examples}`,
       name: `Plan con patología: ${plan.name.toLowerCase()}`,
       fromPrice: plan.fromPrice,
       offerId: `${id}-offer`,
@@ -308,6 +332,7 @@ function createFaqNode(items: FaqStructuredDataItem[], path: string) {
 function createPageGraph({
   breadcrumb,
   faqItems,
+  includeOffers = false,
   ...page
 }: PageStructuredDataConfig) {
   return createGraph([
@@ -315,7 +340,7 @@ function createPageGraph({
     vetKathiaNode,
     kathiaPersonNode,
     createWebPageNode(page),
-    ...createPlanNodes(),
+    ...(includeOffers ? createPlanNodes() : []),
     ...(breadcrumb ? [createBreadcrumbNode(breadcrumb)] : []),
     ...(faqItems && faqItems.length > 0
       ? [createFaqNode(faqItems, page.path)]
@@ -332,6 +357,7 @@ export function createHomeStructuredData(
   faqItems?: FaqStructuredDataItem[],
 ) {
   return createPageGraph({
+    includeOffers: true,
     breadcrumb: [{ name: 'Inicio', path: '/' }],
     description:
       'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria nutricionista.',
@@ -345,6 +371,7 @@ export function createPlansStructuredData(
   faqItems?: FaqStructuredDataItem[],
 ) {
   return createPageGraph({
+    includeOffers: true,
     breadcrumb: [
       { name: 'Inicio', path: '/' },
       { name: 'Planes', path: '/planes' },
@@ -362,6 +389,7 @@ export function createFaqPageStructuredData(
   faqItems: FaqStructuredDataItem[],
 ) {
   return createPageGraph({
+    includeOffers: true,
     breadcrumb: [
       { name: 'Inicio', path: '/' },
       { name: 'FAQ', path: '/faq' },
@@ -382,7 +410,7 @@ export function createAboutPageStructuredData() {
       { name: 'Sobre mí', path: '/sobre-mi' },
     ],
     description:
-      `Soy Kathia Sovero, veterinaria colegiada y nutricionista de perros y gatos, también senior. Valoración online de 60 min por videollamada: ${valuationPrice}.`,
+      aboutPageDescription,
     name: 'Kathia Sovero, veterinaria nutricionista online | VetKathia',
     pageType: 'ProfilePage',
     path: '/sobre-mi',
@@ -397,7 +425,7 @@ export function createCasesPageStructuredData() {
       { name: 'Historias reales', path: '/casos' },
     ],
     description:
-      'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato.',
+      casesPageDescription,
     name: 'Casos reales de alimentación de perros y gatos | VetKathia',
     path: '/casos',
   })

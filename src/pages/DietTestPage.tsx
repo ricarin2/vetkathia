@@ -341,7 +341,7 @@ export function DietTestPage() {
                     className="inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text"
                     to="/planes"
                   >
-                    Ver precios
+                    Ver planes y precios
                   </Link>
                   <button
                     className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold text-vetkathia-muted hover:text-vetkathia-text"
