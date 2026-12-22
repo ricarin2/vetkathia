@@ -30,7 +30,7 @@ Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicion
   solo por email, y hasta 2 cambios del menú. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
 - Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 159 € (100 € más); compleja **desde
   229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;
-  si Kathia no acepta el caso, solo se paga la valoración.
+  si Kathia no acepta el caso, solo se paga la valoración. Ningún plan incluye informe para el veterinario (Ricardo, 22/12/2026).
 - Revisión puntual: 49 €, pago único (nunca suscripción).
 - El descuento de la valoración vale 30 días desde la videollamada. Cada animal, su valoración y su plan.
 - Límites del seguimiento en `followUpRules` (`plans.ts`) y en las condiciones (`legal.ts`).

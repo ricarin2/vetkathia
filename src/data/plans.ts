@@ -169,7 +169,6 @@ export const pathologyIncludes = [
   'Todo lo del Plan con Acompañamiento, y además:',
   'Revisión de sus análisis e informes veterinarios',
   'Menú en PDF adaptado a su diagnóstico, en máx. 10 días',
-  'Informe para su veterinario habitual',
 ]
 
 /** Revisión suelta para quien ya tiene su plan. Pago único, sin suscripción. */

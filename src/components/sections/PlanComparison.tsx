@@ -112,11 +112,6 @@ const rows: Array<{ cells: Cell[]; hint: string; label: string }> = [
     hint: 'Según el diagnóstico de su veterinario',
     label: 'Menú adaptado a su enfermedad',
   },
-  {
-    cells: [false, false, false, true, true],
-    hint: 'Para su veterinario habitual',
-    label: 'Informe para su veterinario',
-  },
 ]
 
 function CellMark({ value }: { value: Cell }) {
