@@ -53,6 +53,13 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
+          <Link
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-vetkathia-primary-dark bg-white px-3.5 text-sm font-semibold text-vetkathia-primary-dark transition-colors hover:bg-vetkathia-surface focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+            onClick={() => trackCTAClick('Ver planes', 'header mobile')}
+            to="/planes"
+          >
+            Ver planes
+          </Link>
           <MobileNav />
         </div>
       </Container>

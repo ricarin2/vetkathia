@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Clock, Mail, X } from 'lucide-react'
+import { Link } from 'react-router'
 
 import {
   alreadyValuedNote,
@@ -12,7 +13,7 @@ import {
   twoPetsNote,
   type Plan,
 } from '../../data/plans'
-import { trackBookingClick, trackPlanClick } from '../../lib/analytics'
+import { trackBookingClick, trackCTAClick, trackPlanClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { getPlanBookingHref, type BookablePlanKey } from '../../lib/integrations'
 import { Button } from '../ui'
@@ -283,24 +284,55 @@ function AlreadyValuedNotice() {
   )
 }
 
-/** Home: la patología no lleva tarjeta, solo un aviso que manda a su sección de /planes. */
-function PathologyLine() {
-  const [mild, complex] = pathologyPlans
+/** Home: los planes que no llevan tarjeta y el acceso a /planes. */
+function MorePlans() {
   return (
-    <div className="mt-5 flex flex-col gap-4 rounded-[1.75rem] border border-vetkathia-border bg-vetkathia-cream p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+    <section
+      aria-labelledby="mas-planes"
+      className="mt-5 rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8 lg:grid lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-10"
+    >
       <div>
-        <h3 className="text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text">
+        <h3
+          className="text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
+          id="mas-planes"
+        >
           ¿Tiene una enfermedad diagnosticada?
         </h3>
         <p className="mt-2 leading-6 text-vetkathia-text/85">
-          Hay planes con patología: leve {euros(mild.amount)} y compleja desde&nbsp;
-          {euros(complex.amount)}.
+          También hay planes con patología.
         </p>
       </div>
-      <Button className="shrink-0" size="lg" to="/planes#planes-patologia" variant="outline">
-        Ver planes con patología
-      </Button>
-    </div>
+      <div className="mt-5 lg:mt-0">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {pathologyPlans.map((plan) => (
+            <li key={plan.key}>
+              <Link
+                className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-vetkathia-surface px-5 py-3 transition-colors hover:bg-vetkathia-accent/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+                onClick={() => trackCTAClick(plan.name, 'home planes')}
+                to="/planes#planes-patologia"
+              >
+                <span className="font-bold text-vetkathia-text">{plan.name}</span>
+                <span className="flex items-center gap-2 whitespace-nowrap font-extrabold tabular-nums text-vetkathia-text">
+                  {plan.price}
+                  <ArrowRight className="h-4 w-4 text-vetkathia-primary-dark" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Button
+          className="mt-4 border-2 border-vetkathia-primary-dark text-vetkathia-primary-dark"
+          fullWidth
+          onClick={() => trackCTAClick('Ver todos los planes', 'home planes')}
+          rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+          size="lg"
+          to="/planes"
+          variant="outline"
+        >
+          Ver todos los planes
+        </Button>
+      </div>
+    </section>
   )
 }
 
@@ -338,7 +370,7 @@ function PlanNotes() {
 /**
  * Tarjetas de precio: valoración (si tienes dudas), Plan Personalizado y Plan
  * con Acompañamiento (recomendado), los dos con la valoración incluida.
- * La home añade solo el aviso de patología; /planes, los planes con patología,
+ * La home añade solo el bloque que lleva a /planes; /planes, los planes con patología,
  * la tabla comparativa y las notas. Datos de src/data/plans.ts.
  */
 export function PlanCards({
@@ -347,7 +379,7 @@ export function PlanCards({
   location,
 }: {
   className?: string
-  /** Home: sin tabla ni planes con patología, con un aviso que enlaza a /planes. */
+  /** Home: sin tabla ni planes con patología, con un bloque que enlaza a /planes. */
   compact?: boolean
   location: string
 }) {
@@ -368,10 +400,9 @@ export function PlanCards({
           <LaterPlanCard key={plan.key} plan={plan} />
         ))}
       </div>
+      {compact ? <MorePlans /> : null}
       <AlreadyValuedNotice />
-      {compact ? (
-        <PathologyLine />
-      ) : (
+      {compact ? null : (
         <>
           <PathologySection />
           <PlanComparison className="mt-16 lg:mt-24" />
