@@ -25,23 +25,20 @@ import { integrations } from '../lib/integrations'
 import { submitTestLead } from '../lib/submitTestLead'
 
 /*
- * Test orientativo y gratuito. Para ver el resultado se pide el email (y el
- * WhatsApp, opcional); se guardan con las respuestas en Brevo, o en Formspree
+ * Test orientativo y gratuito. Para ver el resultado se pide el email; se
+ * guarda con las respuestas en Brevo, o en Formspree
  * de respaldo (api/test-lead.ts). A la analítica solo va el resultado, nunca
  * el contacto ni las respuestas.
  */
 const questions = dietTestQuestions
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-type FormErrors = { email?: string; whatsapp?: string }
+type FormErrors = { email?: string }
 
-function validate(email: string, whatsapp: string): FormErrors {
+function validate(email: string): FormErrors {
   const errors: FormErrors = {}
   if (!emailPattern.test(email.trim())) {
     errors.email = 'Escribe un email válido, por ejemplo nombre@gmail.com.'
-  }
-  if (whatsapp.trim() && whatsapp.replace(/\D/g, '').length < 9) {
-    errors.whatsapp = 'Revisa el número (al menos 9 cifras) o déjalo en blanco.'
   }
   return errors
 }
@@ -50,7 +47,6 @@ export function DietTestPage() {
   const [answers, setAnswers] = useState<boolean[]>([])
   const [unlocked, setUnlocked] = useState(false)
   const [email, setEmail] = useState('')
-  const [whatsapp, setWhatsapp] = useState('')
   const [marketingConsent, setMarketingConsent] = useState(false)
   const [gotcha, setGotcha] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
@@ -75,9 +71,9 @@ export function DietTestPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!result) return
-    const nextErrors = validate(email, whatsapp)
+    const nextErrors = validate(email)
     setErrors(nextErrors)
-    if (nextErrors.email || nextErrors.whatsapp) return
+    if (nextErrors.email) return
 
     setStatus('sending')
     try {
@@ -89,7 +85,6 @@ export function DietTestPage() {
         email: email.trim(),
         marketingConsent,
         result: result.title,
-        whatsapp: whatsapp.trim(),
         yesKeys: questions.filter((_, index) => answers[index]).map((question) => question.key),
       })
       setEmailSent(sent)
@@ -216,17 +211,6 @@ export function DietTestPage() {
                     type="email"
                     value={email}
                   />
-                  <Input
-                    autoComplete="tel"
-                    error={errors.whatsapp}
-                    helpText="Opcional. Solo para comentarte el resultado si lo prefieres por ahí."
-                    inputMode="tel"
-                    label="WhatsApp (opcional)"
-                    onChange={(event) => setWhatsapp(event.target.value)}
-                    placeholder="600 000 000"
-                    type="tel"
-                    value={whatsapp}
-                  />
                   {/* Campo trampa para bots: oculto a personas y lectores de pantalla. */}
                   <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                     <label htmlFor="test-website">No rellenes este campo</label>
@@ -276,7 +260,7 @@ export function DietTestPage() {
 
                 <p className="mt-4 text-xs leading-5 text-vetkathia-muted">
                   Al pulsar «Ver mi resultado» aceptas que VetKathia (Kathia Sovero Silva
-                  Santisteban) guarde tu email, tu WhatsApp si lo das y tus respuestas para
+                  Santisteban) guarde tu email y tus respuestas para
                   enviarte este resultado y escribirte sobre él. Los consejos por email solo si marcas la
                   casilla. Se guardan en Brevo, nuestro proveedor de email, o en Formspree. Puedes pedir que los
                   borremos en {integrations.contactEmail}. Más información en la{' '}

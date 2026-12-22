@@ -109,8 +109,6 @@ export const integrations = {
   checkoutEnabled: readBooleanFlag(import.meta.env.VITE_CHECKOUT_ENABLED),
   checkoutMode,
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL ?? 'hola@vetkathia.com',
-  // WhatsApp público de VetKathia, con prefijo de país. VITE_WHATSAPP_NUMBER lo sobrescribe.
-  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '34680548718').replace(/\D/g, ''),
   // Formulario de Formspree del cuestionario. VITE_FORMSPREE_ENDPOINT lo sobrescribe.
   formEndpoint:
     import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mgayyqyl',
@@ -201,11 +199,4 @@ export function getPlanBookingHref(plan: BookablePlanKey) {
 /** Destino de los botones «Reservar valoración». */
 export function getValuationBookingHref() {
   return getPlanBookingHref('valuation')
-}
-
-/** Enlace a WhatsApp con un mensaje genérico, sin datos personales ni clínicos. */
-export function getWhatsAppHref() {
-  if (!integrations.whatsappNumber) return null
-  const text = encodeURIComponent('Hola, tengo una duda sobre la valoración')
-  return `https://wa.me/${integrations.whatsappNumber}?text=${text}`
 }

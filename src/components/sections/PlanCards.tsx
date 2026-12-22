@@ -1,5 +1,4 @@
 import { ArrowRight, Check, Clock, Mail, X } from 'lucide-react'
-import { Link } from 'react-router'
 
 import {
   alreadyValuedNote,
@@ -55,13 +54,25 @@ function Includes({ items, notItems = [] }: { items: string[]; notItems?: string
   )
 }
 
-/** «Para quién» en una línea, bajo el precio: corto para no alargar la tarjeta. */
+/** «¿Para quién?», bajo el precio, con el mismo formato que «¿Qué incluye?». */
 function ForWho({ text }: { text: string }) {
   return (
-    <p className="mt-3 text-[0.9375rem] leading-6 text-vetkathia-text/85">
-      <span className="font-semibold text-vetkathia-text">Para quién: </span>
-      {text}
-    </p>
+    <>
+      <h4 className="mt-4 text-sm font-bold text-vetkathia-text">¿Para quién?</h4>
+      <p className="mt-1 leading-6 text-vetkathia-text/85">{text}</p>
+    </>
+  )
+}
+
+/** Título de cada grupo de planes en /planes, con ancla para llegar directo. */
+function GroupHeading({ id, text, title }: { id: string; text: string; title: string }) {
+  return (
+    <div className="mx-auto mb-6 max-w-2xl scroll-mt-24 text-center lg:mb-10" id={id}>
+      <h3 className="text-balance text-[1.625rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-vetkathia-text sm:text-4xl">
+        {title}
+      </h3>
+      <p className="mt-3 leading-7 text-vetkathia-text/85">{text}</p>
+    </div>
   )
 }
 
@@ -192,68 +203,68 @@ function LaterPlanCard({ plan }: { plan: Plan }) {
   )
 }
 
-/** Planes para animales con patología: dos niveles, mismo contenido. */
-function PathologyBlock() {
+/** Planes para animales con patología: una tarjeta por nivel, como el resto de planes. */
+function PathologySection() {
   return (
-    <section
-      aria-labelledby="planes-patologia"
-      className="mt-5 rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8"
-    >
-      <div className="lg:grid lg:grid-cols-[1fr_1.4fr] lg:gap-10">
-        <div>
-          <p className="text-sm font-semibold text-vetkathia-muted">Si tiene una enfermedad</p>
-          <h3
-            className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text sm:text-2xl"
-            id="planes-patologia"
+    <section aria-labelledby="planes-patologia" className="mt-16 lg:mt-24">
+      <GroupHeading
+        id="planes-patologia"
+        text={`${pathologyCriterion} Al reservar me lo indicas y lo confirmamos en la valoración.`}
+        title="Planes con patología"
+      />
+      <div className="mx-auto grid max-w-4xl gap-5 lg:grid-cols-2 lg:items-stretch">
+        {pathologyPlans.map((plan) => (
+          <article
+            aria-labelledby={`plan-${plan.key}`}
+            className="flex min-w-0 flex-col rounded-[1.75rem] border border-vetkathia-border bg-white p-6 sm:p-8"
+            key={plan.key}
           >
-            Plan con patología
-          </h3>
-          <p className="mt-2 leading-6 text-vetkathia-text/85">
-            {pathologyCriterion} Al reservar me lo indicas y lo confirmamos en la
-            valoración.
-          </p>
-          <Includes items={pathologyIncludes} />
-        </div>
+            <p className="text-sm font-semibold text-vetkathia-muted">
+              {plan.fromPrice ? 'Empieza por la valoración' : 'Plan con seguimiento'}
+            </p>
+            <h4
+              className="mt-1 text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text"
+              id={`plan-${plan.key}`}
+            >
+              {plan.name}
+            </h4>
+            <p className={cn(priceClass, 'mt-2 text-[2.5rem]')}>
+              {plan.fromPrice ? (
+                <span className="mr-2 text-base font-semibold tracking-normal text-vetkathia-muted">
+                  desde
+                </span>
+              ) : null}
+              {euros(plan.amount)}
+            </p>
+            <ForWho text={plan.examples} />
+            <p className="mt-2 text-sm leading-6 text-vetkathia-muted">
+              Incluye la valoración. Si ya la hiciste, pagas{' '}
+              <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
+            </p>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:self-start">
-          {pathologyPlans.map((plan) => (
-            <li className="flex flex-col rounded-2xl bg-vetkathia-surface p-5" key={plan.key}>
-              <div className="flex items-start justify-between gap-3">
-                <h4 className="min-w-0 text-lg font-bold leading-snug text-vetkathia-text">
-                  {plan.name}
-                </h4>
-                <p className="shrink-0 text-right">
-                  {plan.fromPrice ? (
-                    <span className="block text-sm font-semibold text-vetkathia-muted">desde</span>
-                  ) : null}
-                  <span className={cn(priceClass, 'block text-[2rem]')}>{euros(plan.amount)}</span>
-                </p>
-              </div>
-              <p className="mt-2 text-sm leading-6 text-vetkathia-text/85">{plan.examples}</p>
-              <p className="mt-3 text-sm leading-6 text-vetkathia-text">
-                <strong className="font-semibold">Antes de la cita:</strong> {plan.requirement}
-              </p>
-              <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
-                Incluye la valoración. Si ya la hiciste, pagas{' '}
-                <strong className="font-semibold text-vetkathia-text">{plan.extra}</strong> más.
-              </p>
-              <div className="mt-auto pt-4">
-                {plan.fromPrice ? (
-                  <BookingButton
-                    fullWidth
-                    onClick={() => trackPlanClick(plan.name, { location: 'patologia' })}
-                    size="lg"
-                    variant="outline"
-                  >
-                    Reservar valoración
-                  </BookingButton>
-                ) : (
-                  <PlanButton amount={plan.amount} name={plan.name} planKey="pathology-mild" />
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+            <Includes items={pathologyIncludes} />
+
+            <h4 className="mt-6 text-sm font-bold text-vetkathia-text">
+              ¿Qué necesito antes de la cita?
+            </h4>
+            <p className="mt-1 leading-6 text-vetkathia-text/85">{plan.requirement}</p>
+
+            <div className="mt-auto pt-6">
+              {plan.fromPrice ? (
+                <BookingButton
+                  fullWidth
+                  onClick={() => trackPlanClick(plan.name, { location: 'patologia' })}
+                  size="lg"
+                  variant="outline"
+                >
+                  Reservar valoración · {plans[0].price}
+                </BookingButton>
+              ) : (
+                <PlanButton amount={plan.amount} name={plan.name} planKey="pathology-mild" />
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
@@ -272,20 +283,24 @@ function AlreadyValuedNotice() {
   )
 }
 
-/** Home: la patología no lleva tarjeta, solo una línea que manda a /planes. */
+/** Home: la patología no lleva tarjeta, solo un aviso que manda a su sección de /planes. */
 function PathologyLine() {
   const [mild, complex] = pathologyPlans
   return (
-    <p className="mt-4 text-center leading-7 text-vetkathia-text/85">
-      ¿Tiene una enfermedad diagnosticada? Patología leve {euros(mild.amount)} y compleja
-      desde&nbsp;{euros(complex.amount)}.{' '}
-      <Link
-        className="inline-flex min-h-11 items-center font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
-        to="/planes"
-      >
-        Ver planes
-      </Link>
-    </p>
+    <div className="mt-5 flex flex-col gap-4 rounded-[1.75rem] border border-vetkathia-border bg-vetkathia-cream p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        <h3 className="text-xl font-extrabold leading-tight tracking-[-0.01em] text-vetkathia-text">
+          ¿Tiene una enfermedad diagnosticada?
+        </h3>
+        <p className="mt-2 leading-6 text-vetkathia-text/85">
+          Hay planes con patología: leve {euros(mild.amount)} y compleja desde&nbsp;
+          {euros(complex.amount)}.
+        </p>
+      </div>
+      <Button className="shrink-0" size="lg" to="/planes#planes-patologia" variant="outline">
+        Ver planes con patología
+      </Button>
+    </div>
   )
 }
 
@@ -323,7 +338,7 @@ function PlanNotes() {
 /**
  * Tarjetas de precio: valoración (si tienes dudas), Plan Personalizado y Plan
  * con Acompañamiento (recomendado), los dos con la valoración incluida.
- * La home añade solo la línea de patología; /planes, el bloque de patología,
+ * La home añade solo el aviso de patología; /planes, los planes con patología,
  * la tabla comparativa y las notas. Datos de src/data/plans.ts.
  */
 export function PlanCards({
@@ -332,7 +347,7 @@ export function PlanCards({
   location,
 }: {
   className?: string
-  /** Home: sin tabla ni bloque de patología, con una línea que enlaza a /planes. */
+  /** Home: sin tabla ni planes con patología, con un aviso que enlaza a /planes. */
   compact?: boolean
   location: string
 }) {
@@ -340,6 +355,13 @@ export function PlanCards({
 
   return (
     <div className={className}>
+      {compact ? null : (
+        <GroupHeading
+          id="sin-patologia"
+          text="Para perros y gatos sin un diagnóstico que condicione la dieta."
+          title="Planes sin patología"
+        />
+      )}
       <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
         <ValuationCard location={location} plan={valuation} />
         {later.map((plan) => (
@@ -351,8 +373,8 @@ export function PlanCards({
         <PathologyLine />
       ) : (
         <>
-          <PathologyBlock />
-          <PlanComparison className="mt-5" />
+          <PathologySection />
+          <PlanComparison className="mt-16 lg:mt-24" />
           <PlanNotes />
         </>
       )}

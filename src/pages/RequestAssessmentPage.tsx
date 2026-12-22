@@ -537,7 +537,7 @@ export function RequestAssessmentPage() {
                           disabled={isSubmitting}
                           error={errors.phone?.message}
                           inputMode="tel"
-                          label="Teléfono / WhatsApp"
+                          label="Teléfono"
                           required
                           type="tel"
                           {...register('phone')}
@@ -698,7 +698,7 @@ export function RequestAssessmentPage() {
                     </div>
                     <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
                       Si tienes análisis o informes, envíamelos después por email a
-                      hola@vetkathia.com o por WhatsApp. Aquí no hace falta adjuntarlos.
+                      hola@vetkathia.com. Aquí no hace falta adjuntarlos.
                     </p>
 
                     <fieldset className="mt-6">

@@ -63,7 +63,7 @@ final por animal, sin cargos adicionales; no se anuncia IVA.
 | Plan con Acompañamiento | 149 € | 90 € más |
 | Plan con patología leve | 159 € | 100 € más |
 | Plan con patología compleja | desde 229 € (cerrado tras la valoración) | desde 170 € más |
-| Revisión puntual (pago único) | 45 € | — |
+| Revisión puntual (pago único) | 49 € | — |
 
 La valoración sube a 69 € tras 10 valoraciones pagadas o 5 reseñas públicas, lo
 primero que ocurra (decisión de Ricardo, 16/12/2026).

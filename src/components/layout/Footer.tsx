@@ -1,5 +1,6 @@
 import {
   HeartPulse,
+  Mail,
 } from 'lucide-react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import { Link } from 'react-router'
@@ -14,11 +15,9 @@ import {
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
 import { useCurrentYear } from '../../hooks/useCurrentYear'
-import { trackCTAClick, trackWhatsAppClick } from '../../lib/analytics'
+import { trackCTAClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { openCookiePreferences } from '../../lib/googleAnalytics'
-import { getWhatsAppHref } from '../../lib/integrations'
-import { WhatsAppIcon } from '../common/WhatsAppIcon'
 import { Button, Container, Input } from '../ui'
 
 type FooterSocialItem = {
@@ -87,8 +86,6 @@ export function Footer() {
   const showNewsletter = Boolean(newsletter?.enabled && newsletter.providerUrl)
   const contactEmail = siteConfig.contact.email.trim()
 
-  const whatsappHref = getWhatsAppHref()
-
   return (
     <footer className="border-t border-vetkathia-border/55 bg-[linear-gradient(180deg,#FFFDFB_0%,#FFF5F0_100%)]">
       {/* ¿Necesitas ayuda? Contacto directo antes de reservar */}
@@ -102,30 +99,14 @@ export function Footer() {
               Si tienes dudas antes de reservar, escríbeme y te respondo yo.
             </p>
             <div className="mt-6 flex flex-col items-center gap-2 lg:items-start">
-              {whatsappHref ? (
-                <a
-                  className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-vetkathia-border bg-white px-7 text-lg font-semibold text-vetkathia-text transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
-                  href={whatsappHref}
-                  onClick={() => {
-                    trackCTAClick('WhatsApp', 'footer ayuda')
-                    trackWhatsAppClick('footer ayuda')
-                  }}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <WhatsAppIcon aria-hidden="true" className="h-6 w-6 text-[#1f9d55]" />
-                  Escríbeme por WhatsApp
-                </a>
-              ) : null}
               {contactEmail ? (
                 <a
-                  className="inline-flex min-h-11 items-center font-semibold text-vetkathia-text"
+                  className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-vetkathia-border bg-white px-7 text-lg font-semibold text-vetkathia-text transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
                   href={`mailto:${contactEmail}`}
+                  onClick={() => trackCTAClick('Email', 'footer ayuda')}
                 >
-                  {whatsappHref ? 'o ' : ''}
-                  <span className="ml-1 text-vetkathia-primary-dark underline decoration-1 underline-offset-4">
-                    escríbeme un email
-                  </span>
+                  <Mail aria-hidden="true" className="h-6 w-6 text-vetkathia-primary-dark" />
+                  Escríbeme un email
                 </a>
               ) : null}
             </div>

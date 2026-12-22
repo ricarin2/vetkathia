@@ -31,7 +31,6 @@ type LeadBody = {
   email?: unknown
   marketingConsent?: unknown
   result?: unknown
-  whatsapp?: unknown
   yesKeys?: unknown
 }
 
@@ -43,7 +42,6 @@ type Lead = {
   /** Preguntas con respuesta «sí», solo si el navegador mandó un test completo y válido. */
   reasons: DietTestQuestion[] | null
   submittedAt: string
-  whatsapp: string
 }
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -77,9 +75,6 @@ function parseLead(body: LeadBody): Lead | null {
   const email = text(body.email, 254).toLowerCase()
   if (!emailPattern.test(email)) return null
 
-  const whatsapp = text(body.whatsapp, 20).replace(/[^\d+]/g, '')
-  if (whatsapp && whatsapp.replace(/\D/g, '').length < 9) return null
-
   const validKeys = new Set<string>(dietTestQuestions.map((question) => question.key))
   const yesKeys = Array.isArray(body.yesKeys)
     ? body.yesKeys.filter((key): key is DietTestQuestionKey => typeof key === 'string' && validKeys.has(key))
@@ -99,7 +94,6 @@ function parseLead(body: LeadBody): Lead | null {
     reasons,
     result: reasons ? getDietTestResult(reasons.length).title : text(body.result, 80),
     submittedAt: new Date().toISOString(),
-    whatsapp,
   }
 }
 
@@ -121,7 +115,6 @@ async function saveToBrevo(lead: Lead) {
     FECHA_TEST: lead.submittedAt.slice(0, 10),
     RESPUESTAS_TEST: lead.answers,
     RESULTADO_TEST: lead.result,
-    WHATSAPP_TEST: lead.whatsapp,
   }
 
   const send = (withAttributes: boolean) =>
@@ -169,7 +162,6 @@ async function saveToFormspree(lead: Lead) {
         origen: 'Test de alimentación',
         respuestas: lead.answers,
         resultado: lead.result,
-        whatsapp: lead.whatsapp || 'No indicado',
       }),
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       method: 'POST',
@@ -247,7 +239,7 @@ export default async function handler(req: RequestWithBody, res: ServerResponse)
 
   const lead = parseLead(body)
   if (!lead) {
-    sendJson(res, 400, { error: 'Revisa el email y el WhatsApp.' })
+    sendJson(res, 400, { error: 'Revisa el email.' })
     return
   }
 

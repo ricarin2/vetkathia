@@ -76,7 +76,7 @@ const socialProfileUrls = [
   ...(siteConfig.reviewProfileUrls ?? []),
 ].filter((href) => href.startsWith('https://'))
 
-/** Primera letra en minúscula, sin tocar siglas ni marcas (PDF, WhatsApp). */
+/** Primera letra en minúscula, sin tocar siglas ni marcas (PDF). */
 function lowerFirst(text: string) {
   return text.charAt(0).toLowerCase() + text.slice(1)
 }

@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router'
 
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { WhatsAppButton } from './WhatsAppButton'
 import { initGoogleAnalytics } from '../../lib/googleAnalytics'
 import { scrollToHashTarget } from '../../lib/scrollToHashTarget'
 
@@ -53,7 +52,6 @@ export function MainLayout() {
         </Suspense>
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   )
 }
