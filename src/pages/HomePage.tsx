@@ -231,19 +231,15 @@ function HowItWorks() {
 
         {/* Los precios van en su propio bloque de color para separarlos de los pasos. */}
         <div
-          className="-mx-3 mt-14 scroll-mt-24 rounded-[2rem] bg-vetkathia-accent/[0.12] px-4 pb-10 pt-12 sm:mx-0 sm:px-8 lg:mt-20 lg:rounded-[2.5rem] lg:px-12 lg:pb-12 lg:pt-14"
+          className="-mx-3 mt-14 scroll-mt-24 rounded-[2rem] bg-vetkathia-accent/[0.12] px-4 pb-10 pt-9 sm:mx-0 sm:px-8 lg:mt-20 lg:rounded-[2.5rem] lg:px-12 lg:pb-12 lg:pt-12"
           id="planes"
         >
           <div className="text-center lg:mx-auto lg:max-w-2xl">
             <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl lg:text-4xl">
               Qué incluye cada paso y cuánto cuesta
             </h3>
-            <p className="mt-3 text-[1.0625rem] leading-7 text-vetkathia-text/85">
-              Si tienes dudas, empieza por la valoración. Si lo tienes claro, reserva el
-              plan directamente: la videollamada de valoración ya va incluida.
-            </p>
           </div>
-          <PlanCards className="mt-8 lg:mt-10" compact location="home" />
+          <PlanCards className="mt-6 lg:mt-8" compact location="home" />
         </div>
       </div>
     </section>
