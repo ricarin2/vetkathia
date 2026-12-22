@@ -20,19 +20,22 @@ dilo explícitamente, no lo asumas.
 ## Oferta (fuente única: `src/data/plans.ts`; ningún importe escrito a mano fuera de ahí)
 
 Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicionales (no pongas «IVA incluido»).
-- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio. Incluye informe de 1 página (qué cambiar
-  primero, ruta recomendada y coste mensual aproximado). Sube a 69 € tras 10 valoraciones pagadas o 5 reseñas
+- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio. Incluye el coste mensual aproximado
+  de cada opción; el informe de 1 página (qué cambiar primero y ruta recomendada) va a partir del Plan Personalizado
+  (Ricardo, 22/12/2026). Sube a 69 € tras 10 valoraciones pagadas o 5 reseñas
   públicas; no se anuncia como «precio de lanzamiento».
 - Plan Personalizado: 109 € total (quien ya pagó la valoración abona 50 € más). Menú PDF en máx. 7 días, transición
-  14 días, lista de compra con 2–3 opciones por categoría, diario y 7 días de dudas.
+  14 días, lista de compra con 2–3 opciones por categoría, diario, informe de 1 página y 7 días de seguimiento solo por email.
 - Plan con Acompañamiento: 149 € total (90 € más). Diario revisado días 3/7/14, 1 mes de seguimiento con límites,
-  hasta 2 ajustes e informe para su veterinario. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
+  solo por email, y hasta 2 cambios del menú. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
 - Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 159 € (100 € más); compleja **desde
   229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;
-  si Kathia no acepta el caso, solo se paga la valoración.
-- Revisión puntual: 45 €, pago único (nunca suscripción).
+  si Kathia no acepta el caso, solo se paga la valoración. Ningún plan incluye informe para el veterinario (Ricardo, 22/12/2026).
+- Revisión puntual: 49 €, pago único (nunca suscripción).
 - El descuento de la valoración vale 30 días desde la videollamada. Cada animal, su valoración y su plan.
 - Límites del seguimiento en `followUpRules` (`plans.ts`) y en las condiciones (`legal.ts`).
+- WhatsApp: fuera de toda la web (Ricardo, 22/12/2026). Contacto y seguimiento, solo por email.
+- Las tarjetas y la tabla usan las mismas palabras para lo mismo (`valuationIncludes` en `plans.ts`).
 - Naturcanin: no publiques nota de independencia ni afirmes si hay comisión hasta que Ricardo lo confirme.
 - Cada plan (salvo la patología compleja) se reserva directo en su evento de Cal.com por el precio total, con la
   valoración incluida (decisión de Ricardo, 16/12/2026). Quien ya pagó la valoración no reserva en la web: Kathia
@@ -60,8 +63,8 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 
 - **Cal.com + pago con tarjeta**: evento de la valoración en `https://cal.com/vetkathia/valoracion-nutricional` (fallback en `integrations.ts`).
   Los cobros extra manuales pueden ir por PayPal; nunca PayPal "amigos y familiares" para una venta.
-- **Formspree**: cuestionario, endpoint `https://formspree.io/f/mgayyqyl` (fallback en `integrations.ts`). Plan gratuito: 50 envíos/mes y sin adjuntos (los análisis se piden por email o WhatsApp).
-- **Test gratuito** (`/test-alimentacion`, `src/data/dietTest.ts`): pide email (obligatorio) y WhatsApp (opcional) antes del
+- **Formspree**: cuestionario, endpoint `https://formspree.io/f/mgayyqyl` (fallback en `integrations.ts`). Plan gratuito: 50 envíos/mes y sin adjuntos (los análisis se piden por email).
+- **Test gratuito** (`/test-alimentacion`, `src/data/dietTest.ts`): pide email (obligatorio) antes del
   resultado, con casilla aparte y sin marcar para consejos por email. `api/test-lead.ts` lo guarda en Brevo
   (`BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_MARKETING_LIST_ID`) y, si no está configurado o falla, en Formspree. Con `BREVO_SENDER_EMAIL` envía además el resultado
   por email (transaccional, sin promoción; la web solo dice «te lo hemos enviado» si Brevo lo acepta). Las preguntas
@@ -122,7 +125,7 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
 - Cookies: Cookiebot (plan gratuito, solo funciona en www.vetkathia.com) es el primer script de `index.html` (no pongas
   ningún script antes, ni siquiera el de Consent Mode), con bloqueo automático; Cookiebot fija el Consent Mode v2 por defecto denegado. GA4 `G-L3E19SG91M` (fallback en `src/lib/googleAnalytics.ts`)
   solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `booking_return` (vuelta desde Cal.com con `?source=calcom`; reserva probable, no prueba de pago), `generate_lead`
-  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test), `whatsapp_click`. Nada de datos personales ni clínicos en eventos.
+  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test). Nada de datos personales ni clínicos en eventos.
   Si añades otra herramienta con cookies, actualiza antes `src/data/legal.ts` (cookies y privacidad).
 - Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.
 

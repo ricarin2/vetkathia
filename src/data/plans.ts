@@ -27,7 +27,7 @@ export type Plan = {
   description: string
   /** Lo que paga de más quien ya hizo la valoración (planes posteriores). */
   extra?: string
-  /** «¿Es para mí?» en las tarjetas de precio. */
+  /** Respuesta a «¿Para quién?» en las tarjetas de precio. */
   forWho: string
   includes: string[]
   key: PlanKey
@@ -47,6 +47,18 @@ function laterPlan(plan: Omit<Plan, 'extra' | 'price'>): Plan {
   }
 }
 
+/*
+ * Textos comunes: lo mismo se llama igual en todas las tarjetas, para que se vea
+ * qué se repite y qué se añade (decisión de Ricardo, 22/12/2026).
+ */
+const valuationIncludes = [
+  'Videollamada de 60\u00a0min',
+  'Cuestionario previo para preparar la cita',
+  'Revisamos lo que come y sus análisis, si los tienes',
+  'Cuánto costaría al mes cada opción, aproximado',
+]
+const reportItem = 'Informe de 1 página: qué cambiar primero y ruta recomendada'
+
 // Cada plan incluye la videollamada de valoración y se puede reservar directo en
 // Cal.com (precio total). Quien ya hizo la valoración paga solo la diferencia, con
 // el enlace que Kathia le envía tras la videollamada.
@@ -56,17 +68,11 @@ export const plans: Plan[] = [
     bestFor:
       'Si tienes dudas, empieza por aquí: revisamos su caso antes de cambiar nada.',
     description:
-      'Videocita online de 60 minutos para revisar el punto de partida, con un informe de qué cambiar primero y la ruta recomendada.',
-    forWho: 'si tienes dudas con su comida, su peso o su digestión.',
-    includes: [
-      'Videollamada de 60\u00a0min con Kathia, veterinaria',
-      'Cuestionario previo para preparar la cita',
-      'Revisamos lo que come y sus análisis, si los tienes',
-      'Informe de 1 página: qué cambiar primero y ruta recomendada',
-      'Cuánto costaría al mes cada opción, aproximado',
-    ],
+      'Videollamada de 60 minutos para revisar lo que come y sus análisis, si los tienes, y cuánto costaría al mes cada opción.',
+    forWho: 'Si tienes dudas con su comida, su peso o su digestión.',
+    includes: valuationIncludes,
     key: 'valuation',
-    notIncludes: ['Menú en PDF con cantidades', 'Seguimiento después de la cita'],
+    notIncludes: [reportItem, 'Menú en PDF con cantidades exactas', 'Seguimiento por email'],
     name: 'Valoración Nutricional',
     price: valuationPrice,
     when: 'Primer paso',
@@ -76,18 +82,19 @@ export const plans: Plan[] = [
     bestFor:
       'Para animales sanos si lo tienes claro y te ves capaz de hacer el cambio por tu cuenta. Precio total con la valoración incluida.',
     description:
-      'Valoración de 60 minutos más menú en PDF con cantidades exactas, calendario de transición, lista de compra y diario.',
-    forWho: 'animales sanos, si te ves capaz de hacer el cambio por tu cuenta.',
+      'Valoración de 60 minutos más informe de 1 página, menú en PDF con cantidades exactas, calendario de transición, lista de compra, diario y 7 días de seguimiento por email.',
+    forWho: 'Animales sanos, si te ves capaz de hacer el cambio por tu cuenta.',
     includes: [
-      'La valoración de 60\u00a0min y su informe',
+      ...valuationIncludes,
+      reportItem,
       'Menú en PDF con cantidades exactas, en máx. 7 días',
-      'Calendario de 14 días para cambiar de comida poco a poco',
+      'Calendario de 14 días para cambiar de comida poco a poco (transición)',
       'Lista de compra con 2–3 opciones por categoría',
       'Diario para apuntar su apetito y sus heces',
-      '7 días para preguntarme dudas sobre el menú',
+      '7 días de seguimiento solo por email',
     ],
     key: 'personalized',
-    notIncludes: ['Seguimiento de cómo lo lleva', 'Ajustes del menú'],
+    notIncludes: ['Revisión de su diario', 'Cambios del menú'],
     name: 'Plan Personalizado',
     when: 'Plan completo',
   }),
@@ -96,14 +103,13 @@ export const plans: Plan[] = [
     bestFor:
       'Para seniors o digestión sensible sin un diagnóstico que condicione la dieta, con revisión de cómo lo lleva. Precio total con la valoración incluida.',
     description:
-      'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento y hasta 2 ajustes del menú.',
-    forWho: 'seniors o digestión sensible sin un diagnóstico que condicione la dieta.',
+      'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento por email y hasta 2 cambios del menú.',
+    forWho: 'Seniors o digestión sensible sin un diagnóstico que condicione la dieta.',
     includes: [
-      'Todo lo del Plan Personalizado',
+      'Todo lo del Plan Personalizado, y además:',
       'Reviso su diario los días 3, 7 y 14',
-      '1 mes de dudas por email o WhatsApp',
+      '1 mes de seguimiento solo por email, de lunes a viernes de 10:00 a 19:00',
       'Hasta 2 cambios del menú si no le sienta bien',
-      'Informe de 1 página para su veterinario habitual',
     ],
     key: 'accompaniment',
     notIncludes: ['Menú adaptado a una enfermedad diagnosticada'],
@@ -160,22 +166,19 @@ export const pathologyCriterion =
   'Para cuando su veterinario le ha diagnosticado una enfermedad que condiciona la dieta.'
 
 export const pathologyIncludes = [
-  'La valoración de 60\u00a0min y su informe',
-  'Revisión de sus análisis e informes',
-  'Menú adaptado a su diagnóstico, en PDF, en máx. 10 días',
-  'Calendario de cambio de 14 días, lista de compra y diario',
-  'Reviso su diario los días 3, 7 y 14, y 1 mes de dudas por email o WhatsApp',
-  'Hasta 2 cambios del menú e informe para su veterinario',
+  'Todo lo del Plan con Acompañamiento, y además:',
+  'Revisión de sus análisis e informes veterinarios',
+  'Menú en PDF adaptado a su diagnóstico, en máx. 10 días',
 ]
 
 /** Revisión suelta para quien ya tiene su plan. Pago único, sin suscripción. */
 export const reviewOffer = {
-  amount: 45,
+  amount: 49,
   description:
     'Para quien ya tiene su plan: revisamos cómo va y ajustamos el menú. Pago único, sin suscripción.',
-  howTo: 'Escríbeme por email o WhatsApp y te envío el enlace de pago.',
+  howTo: 'Escríbeme por email y te envío el enlace de pago.',
   name: 'Revisión puntual',
-  price: euros(45),
+  price: euros(49),
 }
 
 /** Lo que se repite en todas las páginas: la valoración cuenta para el plan. */
@@ -196,9 +199,9 @@ export const twoPetsNote =
 export const followUpRules = [
   'El mes empieza el día que recibes el PDF y dura 30 días naturales.',
   'Respondo en 1 día laborable, de lunes a viernes de 10:00 a 19:00.',
-  'Los días 3, 7 y 14 me mandas el diario y una foto de las heces en un solo mensaje.',
-  'El resto de días, agrupa tus dudas en un mensaje al día. Audios de 2 minutos como máximo.',
-  'Incluye hasta 2 ajustes del menú.',
+  'Los días 3, 7 y 14 me mandas el diario y una foto de las heces en un solo email.',
+  'El resto de días, agrupa tus dudas en un email al día.',
+  'Incluye hasta 2 cambios del menú.',
   'No es un canal de urgencias: si vomita a menudo, hay sangre, está apagado o deja de comer, llama a su veterinario.',
 ]
 
@@ -207,7 +210,7 @@ const [, personalizedPlan, accompanimentPlan] = plans
 export const plansFaq = [
   {
     content:
-      'Sí, todos los planes incluyen menú en PDF con cantidades exactas. La valoración sola no incluye cantidades: sirve para revisar su caso y decidir qué cambiar primero.',
+      'Sí, todos los planes incluyen menú en PDF con cantidades exactas. La valoración sola no incluye menú, cantidades ni informe: sirve para revisar su caso y decidir el siguiente paso.',
     id: 'cantidades',
     title: '¿El plan incluye cantidades?',
   },
@@ -217,7 +220,7 @@ export const plansFaq = [
     title: '¿Qué pasa si mi animal tiene una patología?',
   },
   {
-    content: `El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento por email o WhatsApp. ${followUpRules.join(' ')} El Plan Personalizado incluye 7 días para dudas sobre el PDF, sin revisión del diario ni ajustes.`,
+    content: `El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento solo por email. ${followUpRules.join(' ')} El Plan Personalizado incluye 7 días de seguimiento solo por email para dudas sobre el menú, sin revisión del diario ni cambios.`,
     id: 'seguimiento',
     title: '¿Cómo funciona el seguimiento?',
   },

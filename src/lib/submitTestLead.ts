@@ -4,7 +4,6 @@ export type TestLeadPayload = {
   email: string
   marketingConsent: boolean
   result: string
-  whatsapp: string
   /** Claves de las preguntas con «sí»: el servidor calcula el resultado y el email. */
   yesKeys: string[]
 }

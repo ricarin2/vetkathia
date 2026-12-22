@@ -20,6 +20,11 @@ const bookingLabel = `Reservar valoración · ${valuationPrice}`
 const [, personalized, accompaniment] = plans
 const [pathologyMild, pathologyComplex] = pathologyPlans
 
+const planGroups = [
+  { label: 'Planes sin patología', to: '#sin-patologia' },
+  { label: 'Planes con patología', to: '#planes-patologia' },
+]
+
 const inlineLinkClass =
   'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text'
 
@@ -58,6 +63,20 @@ export function PlansPage() {
             Si tienes dudas, empieza por la valoración de {valuationPrice}. Si lo tienes
             claro, reserva el plan directamente: la valoración ya va incluida.
           </p>
+          <nav
+            aria-label="Ir a cada grupo de planes"
+            className="mt-6 flex flex-col justify-center gap-3 sm:flex-row"
+          >
+            {planGroups.map((group) => (
+              <Link
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-vetkathia-border bg-white px-6 font-semibold text-vetkathia-text transition-colors hover:border-vetkathia-primary-dark focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-vetkathia-primary-dark/60"
+                key={group.to}
+                to={group.to}
+              >
+                {group.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 

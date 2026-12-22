@@ -38,7 +38,7 @@ function getSteps(product: Product) {
     'Te llega el acceso al cuestionario para que prepare la cita.',
     product.deliveryDays
       ? `Tras la videollamada recibes el menú en PDF en un máximo de ${product.deliveryDays} días.`
-      : 'Tras la videollamada recibes el informe con qué cambiar primero y, si conviene, la recomendación de un plan.',
+      : 'En la videollamada revisamos lo que come y sus análisis, si los tienes, y te digo si conviene un plan.',
   ]
 }
 

@@ -79,12 +79,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono o WhatsApp si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
+          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
         title: 'Qué datos tratamos',
       },
       {
         content:
-          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Si haces el test gratuito, guardamos tu email, tu WhatsApp si lo das, tus respuestas y el resultado para enviarte el resultado por email y para que Kathia pueda escribirte sobre él. Solo si marcas la casilla del test te enviamos por email consejos de alimentación y novedades de VetKathia; cada email incluye un enlace para darte de baja. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
+          'Usamos tus datos para gestionar la reserva y el pago, preparar la valoración y el plan, hacer la videollamada y el seguimiento contratado, responder a tus mensajes y atender posibles reclamaciones. Si haces el test gratuito, guardamos tu email, tus respuestas y el resultado para enviarte el resultado por email y para que Kathia pueda escribirte sobre él. Solo si marcas la casilla del test te enviamos por email consejos de alimentación y novedades de VetKathia; cada email incluye un enlace para darte de baja. Tras la videollamada también podemos enviarte una invitación para dejar tu opinión sobre el servicio. No los usamos para enviarte publicidad sin tu permiso y no tomamos decisiones automatizadas.',
         title: 'Para qué los usamos',
       },
       {
@@ -104,7 +104,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test, envía el resultado del test por email y los consejos a quien los ha aceptado), Vercel (alojamiento de la web), Cloudflare (reenvía a nuestro buzón el correo que llega a hola@vetkathia.com), Google (buzón de Gmail donde leemos ese correo y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies), Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email) y WhatsApp, solo si decides escribirnos por ahí o nos das tu número.',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test, envía el resultado del test por email y los consejos a quien los ha aceptado), Vercel (alojamiento de la web), Cloudflare (reenvía a nuestro buzón el correo que llega a hola@vetkathia.com), Google (buzón de Gmail donde leemos ese correo y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email).',
         title: 'Destinatarios y proveedores',
       },
       {
@@ -164,7 +164,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Las tipografías se sirven desde la propia web, sin terceros. Al reservar vas a la web de Cal.com y, si nos escribes por WhatsApp, a WhatsApp: cada uno aplica su propia política de cookies.',
+          'Las tipografías se sirven desde la propia web, sin terceros. Al reservar vas a la web de Cal.com, que aplica su propia política de cookies.',
         title: 'Herramientas y proveedores',
       },
       {
@@ -199,7 +199,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Los menús en PDF se entregan por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El seguimiento de 1 mes se hace por email o WhatsApp, empieza el día que recibes el PDF y dura 30 días naturales. Kathia responde en 1 día laborable, de lunes a viernes de 10:00 a 19:00, e incluye hasta 2 ajustes del menú. No es un canal de urgencias.',
+          'Los menús en PDF se entregan por email en un máximo de 7 días desde la videollamada, o de 10 días en los planes con patología. El seguimiento de 1 mes se hace solo por email, empieza el día que recibes el PDF y dura 30 días naturales. Kathia responde en 1 día laborable, de lunes a viernes de 10:00 a 19:00, e incluye hasta 2 cambios del menú. No es un canal de urgencias.',
         title: 'Plazos de entrega',
       },
       {

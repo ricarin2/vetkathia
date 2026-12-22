@@ -147,10 +147,6 @@ export function trackDietTestLead(marketingConsent: boolean) {
   emitAnalyticsEvent('diet_test_lead', { marketing_consent: marketingConsent })
 }
 
-export function trackWhatsAppClick(location: string) {
-  emitAnalyticsEvent('whatsapp_click', { location })
-}
-
 export function trackViewHome(payload: AnalyticsPayload = {}) {
   emitAnalyticsEvent('view_home', payload)
 }
