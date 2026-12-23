@@ -140,14 +140,14 @@ export type PathologyPlan = {
  */
 export const pathologyPlans: PathologyPlan[] = [
   {
-    amount: 159,
+    amount: 189,
     examples:
       'Enfermedad digestiva crónica, alergia o intolerancia alimentaria, obesidad, problemas articulares…',
-    extra: euros(159 - valuationAmount),
+    extra: euros(189 - valuationAmount),
     fromPrice: false,
     key: 'pathology-mild',
     name: 'Patología leve',
-    price: euros(159),
+    price: euros(189),
     requirement: 'El diagnóstico de su veterinario y sus análisis, si los tienes.',
   },
   {

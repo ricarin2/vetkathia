@@ -29,7 +29,7 @@ Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicion
   seguimiento: van a partir del Plan con Acompañamiento (Ricardo, 23/12/2026).
 - Plan con Acompañamiento: 149 € total (90 € más). Transición 14 días, diario revisado días 3/7/14, 1 mes de seguimiento con límites,
   solo por email, y hasta 2 cambios del menú. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
-- Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 159 € (100 € más); compleja **desde
+- Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 189 € (130 € más; Ricardo, 23/12/2026); compleja **desde
   229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;
   si Kathia no acepta el caso, solo se paga la valoración. Ningún plan incluye informe para el veterinario (Ricardo, 22/12/2026).
 - Revisión puntual: 49 €, pago único (nunca suscripción).
@@ -54,7 +54,7 @@ Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO
 Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
 - Los botones de la valoración van directos a Cal.com (`BookingButton`, `getValuationBookingHref`, decisión de Ricardo
   del 15/12/2026). Los botones «Reservar plan» van a su evento de Cal.com (`getPlanBookingHref`:
-  `plan-personalizado-109`, `plan-acompanamiento-149`, `plan-patologia-leve-159`; llevan el precio en la URL, así que
+  `plan-personalizado-109`, `plan-acompanamiento-149`, `plan-patologia-leve-189`; llevan el precio en la URL, así que
   si cambia un precio hay que cambiar también el evento y su enlace). La web no enlaza la patología compleja. La tarjeta dice cuánto paga de más quien ya hizo la valoración. `/contratar` queda como respaldo noindex.
 - El enlace a Cal.com solo se usa si `calComConfigured` **y** `legalReady` (si no, el botón lleva a `/contratar`, bloqueado). Con las legales
   incompletas la reserva está bloqueada a propósito: no lo "arregles" saltándote la comprobación.

@@ -61,7 +61,7 @@ final por animal, sin cargos adicionales; no se anuncia IVA.
 | Valoración Nutricional (60 min) | 59 € | — |
 | Plan Personalizado | 109 € | 50 € más |
 | Plan con Acompañamiento | 149 € | 90 € más |
-| Plan con patología leve | 159 € | 100 € más |
+| Plan con patología leve | 189 € | 130 € más |
 | Plan con patología compleja | desde 229 € (cerrado tras la valoración) | desde 170 € más |
 | Revisión puntual (pago único) | 49 € | — |
 
