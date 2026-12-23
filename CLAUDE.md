@@ -24,9 +24,10 @@ Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicion
   de cada opción; el informe de 1 página (qué cambiar primero y ruta recomendada) va a partir del Plan Personalizado
   (Ricardo, 22/12/2026). Sube a 69 € tras 10 valoraciones pagadas o 5 reseñas
   públicas; no se anuncia como «precio de lanzamiento».
-- Plan Personalizado: 109 € total (quien ya pagó la valoración abona 50 € más). Menú PDF en máx. 7 días, transición
-  14 días, lista de compra con 2–3 opciones por categoría, diario, informe de 1 página y 7 días de seguimiento solo por email.
-- Plan con Acompañamiento: 149 € total (90 € más). Diario revisado días 3/7/14, 1 mes de seguimiento con límites,
+- Plan Personalizado: 109 € total (quien ya pagó la valoración abona 50 € más). Menú PDF en máx. 7 días,
+  lista de compra con 2–3 opciones por categoría e informe de 1 página. Sin calendario de transición, diario ni
+  seguimiento: van a partir del Plan con Acompañamiento (Ricardo, 23/12/2026).
+- Plan con Acompañamiento: 149 € total (90 € más). Transición 14 días, diario revisado días 3/7/14, 1 mes de seguimiento con límites,
   solo por email, y hasta 2 cambios del menú. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
 - Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 159 € (100 € más); compleja **desde
   229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;

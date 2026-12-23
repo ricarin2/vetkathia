@@ -78,7 +78,7 @@ const rows: Array<{ cells: Cell[]; hint: string; label: string }> = [
     label: 'Plazo máximo para recibir el menú',
   },
   {
-    cells: [false, true, true, true, true],
+    cells: [false, false, true, true, true],
     hint: 'Para cambiar de comida poco a poco (transición)',
     label: 'Calendario de 14 días',
   },
@@ -88,12 +88,12 @@ const rows: Array<{ cells: Cell[]; hint: string; label: string }> = [
     label: 'Lista de compra',
   },
   {
-    cells: [false, true, true, true, true],
+    cells: [false, false, true, true, true],
     hint: 'Para apuntar su apetito y sus heces',
     label: 'Diario',
   },
   {
-    cells: [false, { text: '7 días' }, { text: '1 mes' }, { text: '1 mes' }, { text: '1 mes' }],
+    cells: [false, false, { text: '1 mes' }, { text: '1 mes' }, { text: '1 mes' }],
     hint: 'Me escribes tus dudas y te respondo',
     label: 'Seguimiento solo por email',
   },
