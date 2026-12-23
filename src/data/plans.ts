@@ -82,19 +82,21 @@ export const plans: Plan[] = [
     bestFor:
       'Para animales sanos si lo tienes claro y te ves capaz de hacer el cambio por tu cuenta. Precio total con la valoración incluida.',
     description:
-      'Valoración de 60 minutos más informe de 1 página, menú en PDF con cantidades exactas, calendario de transición, lista de compra, diario y 7 días de seguimiento por email.',
+      'Valoración de 60 minutos más informe de 1 página, menú en PDF con cantidades exactas y lista de compra.',
     forWho: 'Animales sanos, si te ves capaz de hacer el cambio por tu cuenta.',
     includes: [
       ...valuationIncludes,
       reportItem,
       'Menú en PDF con cantidades exactas, en máx. 7 días',
-      'Calendario de 14 días para cambiar de comida poco a poco (transición)',
       'Lista de compra con 2–3 opciones por categoría',
-      'Diario para apuntar su apetito y sus heces',
-      '7 días de seguimiento solo por email',
     ],
     key: 'personalized',
-    notIncludes: ['Revisión de su diario', 'Cambios del menú'],
+    notIncludes: [
+      'Calendario de 14 días para cambiar de comida',
+      'Diario para apuntar su apetito y sus heces',
+      'Seguimiento por email',
+      'Cambios del menú',
+    ],
     name: 'Plan Personalizado',
     when: 'Plan completo',
   }),
@@ -103,11 +105,12 @@ export const plans: Plan[] = [
     bestFor:
       'Para seniors o digestión sensible sin un diagnóstico que condicione la dieta, con revisión de cómo lo lleva. Precio total con la valoración incluida.',
     description:
-      'Plan Personalizado más revisión del diario los días 3, 7 y 14, 1 mes de seguimiento por email y hasta 2 cambios del menú.',
+      'Plan Personalizado más calendario de transición de 14 días, diario revisado los días 3, 7 y 14, 1 mes de seguimiento por email y hasta 2 cambios del menú.',
     forWho: 'Seniors o digestión sensible sin un diagnóstico que condicione la dieta.',
     includes: [
       'Todo lo del Plan Personalizado, y además:',
-      'Reviso su diario los días 3, 7 y 14',
+      'Calendario de 14 días para cambiar de comida poco a poco (transición)',
+      'Diario para apuntar su apetito y sus heces, que reviso los días 3, 7 y 14',
       '1 mes de seguimiento solo por email, de lunes a viernes de 10:00 a 19:00',
       'Hasta 2 cambios del menú si no le sienta bien',
     ],
@@ -220,7 +223,7 @@ export const plansFaq = [
     title: '¿Qué pasa si mi animal tiene una patología?',
   },
   {
-    content: `El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento solo por email. ${followUpRules.join(' ')} El Plan Personalizado incluye 7 días de seguimiento solo por email para dudas sobre el menú, sin revisión del diario ni cambios.`,
+    content: `El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento solo por email. ${followUpRules.join(' ')} El Plan Personalizado no incluye seguimiento, diario ni cambios del menú.`,
     id: 'seguimiento',
     title: '¿Cómo funciona el seguimiento?',
   },

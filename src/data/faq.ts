@@ -79,20 +79,20 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         content:
-          `La Valoración Nutricional (${valuation.price}) es la videollamada de 60 minutos: revisamos lo que come y sus análisis, si los tienes, y cuánto costaría al mes cada opción. El Plan Personalizado (${personalized.price} en total) añade un informe de 1 página con qué cambiar primero y la ruta recomendada, el menú en PDF con cantidades, el calendario de transición, la lista de compra, el diario y 7 días de seguimiento solo por email. El Plan con Acompañamiento (${accompaniment.price}) suma la revisión del diario los días 3, 7 y 14, 1 mes de seguimiento solo por email y hasta 2 cambios del menú. Si su veterinario le ha diagnosticado una enfermedad que condiciona la dieta, el plan con patología (${pathologyMild.price}, o ${pathologyComplex.price} si es compleja, con precio cerrado tras la valoración) adapta el menú a su diagnóstico e incluye también 1 mes de seguimiento. ${priceNote}`,
+          `La Valoración Nutricional (${valuation.price}) es la videollamada de 60 minutos: revisamos lo que come y sus análisis, si los tienes, y cuánto costaría al mes cada opción. El Plan Personalizado (${personalized.price} en total) añade un informe de 1 página con qué cambiar primero y la ruta recomendada, el menú en PDF con cantidades y la lista de compra. El Plan con Acompañamiento (${accompaniment.price}) suma el calendario de transición de 14 días, el diario, que reviso los días 3, 7 y 14, 1 mes de seguimiento solo por email y hasta 2 cambios del menú. Si su veterinario le ha diagnosticado una enfermedad que condiciona la dieta, el plan con patología (${pathologyMild.price}, o ${pathologyComplex.price} si es compleja, con precio cerrado tras la valoración) adapta el menú a su diagnóstico e incluye también 1 mes de seguimiento. ${priceNote}`,
         id: 'diferencia-planes',
         link: plansLink,
         title: '¿Qué diferencia hay entre la valoración y los planes?',
       },
       {
         content:
-          'Sí, en todos los planes: menú en PDF con cantidades exactas, guía de transición y recomendaciones prácticas para casa. La valoración sola no incluye menú, cantidades ni informe: sirve para revisar su caso y decidir el siguiente paso.',
+          'Sí, en todos los planes: menú en PDF con cantidades exactas, lista de compra e informe con qué cambiar primero. El calendario de transición de 14 días va a partir del Plan con Acompañamiento. La valoración sola no incluye menú, cantidades ni informe: sirve para revisar su caso y decidir el siguiente paso.',
         id: 'cantidades',
         title: '¿Recibiré cantidades y recomendaciones claras?',
       },
       {
         content:
-          `El Plan Personalizado incluye 7 días de seguimiento solo por email para dudas sobre el menú, sin revisión del diario ni cambios. El Plan con Acompañamiento y los planes con patología incluyen 1 mes de seguimiento solo por email. ${followUpRules.join(' ')} Más adelante puedes pedir una ${reviewOffer.name.toLowerCase()} de ${reviewOffer.price}, pago único.`,
+          `Sí, a partir del Plan con Acompañamiento: ese plan y los planes con patología incluyen 1 mes de seguimiento solo por email. El Plan Personalizado no incluye seguimiento. ${followUpRules.join(' ')} Más adelante puedes pedir una ${reviewOffer.name.toLowerCase()} de ${reviewOffer.price}, pago único.`,
         id: 'seguimiento-personalizado',
         title: '¿Hay seguimiento después del plan?',
       },

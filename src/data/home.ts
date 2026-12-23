@@ -9,7 +9,7 @@ export const homeFaq = [
   },
   {
     content:
-      `La valoración (${valuationPrice}) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades y transición, hecha para tu animal. Solo te lo propongo si lo necesita, y los ${valuationPrice} de la valoración se descuentan si lo contratas en los ${valuationCreditDays} días siguientes.`,
+      `La valoración (${valuationPrice}) es la videollamada: revisamos su caso y te oriento sobre qué cambiar. El plan es la dieta completa, con cantidades exactas, hecha para tu animal. Solo te lo propongo si lo necesita, y los ${valuationPrice} de la valoración se descuentan si lo contratas en los ${valuationCreditDays} días siguientes.`,
     id: 'valoracion-o-plan',
     title: '¿Qué diferencia hay entre la valoración y el plan?',
   },
@@ -45,7 +45,7 @@ export const homeFaq = [
   },
   {
     content:
-      'Sí, en todos los planes: menú en PDF con cantidades exactas, guía de transición y recomendaciones prácticas. La valoración sola no incluye cantidades.',
+      'Sí, en todos los planes: menú en PDF con cantidades exactas, lista de compra e informe con qué cambiar primero. La valoración sola no incluye cantidades.',
     id: 'cantidades',
     title: '¿Recibiré cantidades y recomendaciones claras?',
   },
