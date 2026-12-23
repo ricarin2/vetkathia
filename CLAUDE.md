@@ -35,7 +35,9 @@ Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicion
 - Revisión puntual: 49 €, pago único (nunca suscripción).
 - El descuento de la valoración vale 30 días desde la videollamada. Cada animal, su valoración y su plan.
 - Límites del seguimiento en `followUpRules` (`plans.ts`) y en las condiciones (`legal.ts`).
-- WhatsApp: fuera de toda la web (Ricardo, 22/12/2026). Contacto y seguimiento, solo por email.
+- WhatsApp: fuera de toda la web (Ricardo, 22/12/2026). Contacto y seguimiento, solo por email. El teléfono aparece solo en
+  las condiciones, porque lo exige la ley de consumidores (Ricardo, 23/12/2026).
+- Quien no se presenta pierde todo lo pagado (Ricardo, 23/12/2026), salvo desistimiento en plazo o fuerza mayor.
 - Las tarjetas y la tabla usan las mismas palabras para lo mismo (`valuationIncludes` en `plans.ts`).
 - Naturcanin: no publiques nota de independencia ni afirmes si hay comisión hasta que Ricardo lo confirme.
 - Cada plan (salvo la patología compleja) se reserva directo en su evento de Cal.com por el precio total, con la

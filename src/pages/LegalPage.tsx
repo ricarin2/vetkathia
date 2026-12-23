@@ -157,7 +157,7 @@ export function LegalPage({ page }: LegalPageProps) {
                 <h2 className="font-sans text-xl font-semibold leading-tight text-vetkathia-text">
                   {section.title}
                 </h2>
-                <p className="mt-3 leading-7 text-vetkathia-muted">
+                <p className="mt-3 whitespace-pre-line leading-7 text-vetkathia-muted">
                   {section.content}
                 </p>
               </Card>

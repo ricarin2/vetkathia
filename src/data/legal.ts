@@ -1,3 +1,5 @@
+import { valuationPrice } from './plans'
+
 export type LegalPageKey = 'legalNotice' | 'privacy' | 'cookies' | 'terms'
 
 export type LegalSection = {
@@ -15,6 +17,10 @@ const placeholderMarker = '[COMPLETAR:'
 const internalOnlySectionTitles = new Set(['Datos pendientes de confirmación'])
 
 const contactEmail = 'hola@vetkathia.com'
+
+// Solo en las condiciones: la ley de consumidores exige un teléfono (arts. 21.3 y 97.1.c).
+// El seguimiento sigue siendo solo por email (Ricardo, 23/12/2026).
+const contactPhone = '+34 680 548 718'
 
 const responsible = [
   `Titular de la web y de los servicios: Kathia Sovero Silva Santisteban, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
@@ -37,6 +43,11 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       {
         content: responsible,
         title: 'Responsable',
+      },
+      {
+        content:
+          'Título: Veterinaria por la Universidad Alfonso X el Sabio (España). Colegiada en el Colegio Oficial de Veterinarios de Madrid con el n.º 6552476. Su ejercicio profesional se rige por el Código Deontológico para el Ejercicio de la Profesión Veterinaria del Consejo General de Colegios Veterinarios de España, que puedes consultar en colvet.es.',
+        title: 'Datos profesionales',
       },
       {
         content: `Esta web informa sobre servicios online de nutrición veterinaria para perros y gatos y permite contratarlos: ${services}`,
@@ -79,7 +90,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, microchip, dónde vive, con qué animales convive, actividad, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
+          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono, ciudad y país si los indicas, y los datos de tu perro o gato (nombre, especie, raza, sexo, edad, peso, microchip, dónde vive, con qué animales convive, actividad, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. En el cuestionario, los campos con asterisco son obligatorios: sin ellos no podemos preparar el servicio. El resto son opcionales. Junto al cuestionario recibimos también la página o campaña desde la que llegaste a la web. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no ve ni guarda los datos de tu tarjeta.',
         title: 'Qué datos tratamos',
       },
       {
@@ -89,12 +100,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar o haces el test gratuito, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para los consejos y novedades por email, la base es el consentimiento que das al marcar la casilla del test, separado del anterior y opcional (art. 6.1.a RGPD y art. 21 de la Ley 34/2002, LSSI). Para conservar datos ante posibles reclamaciones y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f).',
+          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Si nos escribes sin contratar o haces el test gratuito, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para los consejos y novedades por email, la base es el consentimiento que das al marcar la casilla del test, separado del anterior y opcional (art. 6.1.a RGPD y art. 21 de la Ley 34/2002, LSSI). Para conservar datos ante posibles reclamaciones para saber por qué vía nos conocen nuestros clientes y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f): defendernos ante una reclamación y mejorar el servicio.',
         title: 'Base jurídica',
       },
       {
         content:
-          'La información de salud del animal solo se usa para preparar su plan. No la enviamos a Cal.com, a la pasarela de pago ni a herramientas de analítica, y no se publica ningún caso sin tu consentimiento expreso.',
+          'La información de salud del animal solo se usa para preparar el servicio. Se recoge en nuestro cuestionario, no en la reserva: no la escribas en las notas de Cal.com. No la enviamos a Cal.com, a la pasarela de pago ni a herramientas de analítica, y no se publica ningún caso sin tu consentimiento expreso.',
         title: 'Datos del animal y salud',
       },
       {
@@ -104,12 +115,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda, videollamada y cobro con tarjeta), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test, envía el resultado del test por email y los consejos a quien los ha aceptado), Vercel (alojamiento de la web), Cloudflare (reenvía a nuestro buzón el correo que llega a hola@vetkathia.com), Google (buzón de Gmail donde leemos ese correo y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email).',
+          'No vendemos ni cedemos tus datos. Solo acceden a ellos los proveedores que necesitamos para prestar el servicio: Cal.com (agenda y reserva) y la pasarela de pago que integra, Whop (cobro con tarjeta), Google Meet (videollamada), Formspree (envío del cuestionario y, de respaldo, de los datos del test), Brevo (empresa francesa, guarda los contactos del test, envía el resultado del test por email y los consejos a quien los ha aceptado), Vercel (alojamiento de la web), Cloudflare (reenvía a nuestro buzón el correo que llega a hola@vetkathia.com), Google (buzón de Gmail donde leemos ese correo y, si lo aceptas, Google Analytics), Cookiebot de Usercentrics (gestión del consentimiento de cookies) y Trustpilot (envío de invitaciones a dejar una opinión tras el servicio, solo con tu nombre y email).',
         title: 'Destinatarios y proveedores',
       },
       {
         content:
-          'Algunos de estos proveedores están en Estados Unidos. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU., cuando el proveedor está adherido, o en las cláusulas contractuales tipo aprobadas por la Comisión Europea. Trustpilot tiene su sede en la UE, pero puede tratar datos fuera del Espacio Económico Europeo con las garantías que declara en su política de privacidad (decisiones de adecuación o cláusulas contractuales tipo).',
+          'Algunos de estos proveedores están en Estados Unidos. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU., cuando el proveedor está adherido (por ejemplo, Cal.com), o en las cláusulas contractuales tipo aprobadas por la Comisión Europea (por ejemplo, Formspree). Puedes pedirnos más información sobre estas garantías por email. Trustpilot tiene su sede en la UE, pero puede tratar datos fuera del Espacio Económico Europeo con las garantías que declara en su política de privacidad (decisiones de adecuación o cláusulas contractuales tipo).',
         title: 'Transferencias internacionales',
       },
       {
@@ -118,7 +129,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
         title: 'Plazo de conservación',
       },
       {
-        content: `Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a ${contactEmail}. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país.`,
+        content: `Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento cuando quieras sin que afecte a lo tratado antes, escribiendo a ${contactEmail}. Te respondemos en el plazo máximo de un mes. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de tu país.`,
         title: 'Tus derechos',
       },
       {
@@ -159,7 +170,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Solo si aceptas las cookies de estadística, la web guarda en tu navegador (almacenamiento local, no cookies) de qué enlace o campaña llegaste, por ejemplo un anuncio o una publicación. Solo se usa en la propia web y se envía junto al cuestionario si lo rellenas, para saber por dónde nos conociste. No te identifica ni se comparte con terceros. Si retiras ese permiso, se borra. También puedes borrarlo desde la configuración de tu navegador.',
+          'Solo si aceptas las cookies de estadística, la web guarda en tu navegador (almacenamiento local y de sesión, no cookies) de qué enlace o campaña llegaste, por ejemplo un anuncio o una publicación. Se usa para saber por dónde nos conociste y se envía junto al cuestionario si lo rellenas, a través de Formspree, nuestro proveedor de formularios. También guarda, solo durante la sesión, que has vuelto de reservar, para no contarlo dos veces. Si no aceptas, no se guarda nada en tu navegador: el cuestionario solo incluye la página o campaña desde la que llegaste en esa misma visita. Si retiras el permiso, se borra. También puedes borrarlo desde la configuración de tu navegador.',
         title: 'Almacenamiento en el navegador',
       },
       {
@@ -180,7 +191,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       'Condiciones para contratar los servicios online de VetKathia. Al reservar y pagar, las aceptas.',
     sections: [
       {
-        content: responsible,
+        content: `${responsible} Teléfono: ${contactPhone}, para información antes de contratar y reclamaciones. El seguimiento de los planes se hace solo por email.`,
         title: 'Responsable',
       },
       {
@@ -189,12 +200,12 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Reservas en Cal.com la Valoración Nutricional o un plan, que la incluye: eliges día y hora y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces en los 30 días siguientes a la videollamada, el precio de la valoración se descuenta y solo pagas la diferencia, con el enlace de pago que Kathia te envía por email. En la patología compleja el precio se cierra tras la valoración; si Kathia no acepta el caso, solo pagas la valoración. Si en la videollamada vemos que el plan reservado no corresponde a su caso, te lo explicamos antes de formular el menú: podrás pagar la diferencia, cambiar de plan o solicitar la devolución de la diferencia si el plan adecuado es inferior. Si el caso no encaja o necesita antes atención clínica, solo se cobra la valoración.',
+          'Reservas en Cal.com la Valoración Nutricional o un plan, que la incluye: eliges día y hora y pagas en ese momento. Después rellenas el cuestionario al menos 24 horas antes de la cita. En la videollamada, Kathia revisa el caso y, si hace falta, te recomienda un plan. Contratar ese plan es opcional: si lo haces en los 30 días siguientes a la videollamada, el precio de la valoración se descuenta y solo pagas la diferencia, con el enlace de pago que Kathia te envía por email. En la patología compleja el precio se cierra tras la valoración; si Kathia no acepta el caso, solo pagas la valoración. Si en la videollamada vemos que el plan reservado no corresponde a su caso, te lo explicamos antes de formular el menú: podrás pagar la diferencia, cambiar de plan o solicitar la devolución de la diferencia si el plan adecuado es inferior. Si el caso no encaja o necesita antes atención clínica, solo se cobra la valoración. Puedes revisar y corregir tus datos antes de confirmar la reserva. El contrato se formaliza en español y recibes la confirmación por email.',
         title: 'Proceso de contratación',
       },
       {
         content:
-          'Los precios están en euros, son los que aparecen en la web al contratar y son el precio final por animal: no hay cargos adicionales. Cada animal necesita su propia valoración y su plan. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com o con el enlace de pago que Kathia te envía por email. VetKathia no recibe ni guarda los datos de tu tarjeta.',
+          `Los precios están en euros, son los que aparecen en la web al contratar y son el precio final por animal: no hay cargos adicionales. Cada animal necesita su propia valoración y su plan. El precio de cada plan suma dos partes: la Valoración Nutricional, que se presta primero y por separado y cuesta ${valuationPrice}, y el resto, que corresponde a la elaboración del plan y, si lo incluye, a su seguimiento. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com o con el enlace de pago que Kathia te envía por email. VetKathia no recibe ni guarda los datos de tu tarjeta.`,
         title: 'Precio y pago',
       },
       {
@@ -204,18 +215,23 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Puedes cambiar o cancelar la cita desde el enlace del email de confirmación de Cal.com hasta 2 días laborables antes. Después de ese plazo no se pueden hacer cambios. Si Kathia tuviera que cancelar, te propondrá otra fecha o te devolverá el importe completo, como prefieras.',
+          'Puedes cambiar o cancelar la cita desde el enlace del email de confirmación de Cal.com hasta 2 días laborables antes. Si Kathia tuviera que cancelar, te propondrá otra fecha o te devolverá el importe completo, como prefieras. Esta política se suma a tu derecho legal de desistimiento, que explicamos más abajo y que siempre prevalece.',
         title: 'Política de cancelación y cambios',
       },
       {
         content:
-          'Si cancelas con al menos 2 días laborables de antelación, te devolvemos el importe completo a la misma tarjeta. Si cancelas más tarde o no te conectas a la cita, no hay reembolso. Una vez entregado el plan en PDF no se devuelve su importe, porque es un trabajo hecho a medida para tu animal.',
+          'Si cancelas con al menos 2 días laborables de antelación, te devolvemos el importe completo a la misma tarjeta. Si cancelas más tarde o no te conectas a la cita, pierdes el importe pagado, también si habías reservado un plan: ese hueco queda reservado solo para ti y Kathia prepara tu caso antes de la videollamada. Hay dos excepciones: que sigas en plazo de desistimiento y lo ejerzas, o que no pudieras avisar ni asistir por una causa de fuerza mayor que puedas justificar. Si algo de lo entregado no se ajusta a lo contratado, dínoslo: lo corregimos o te devolvemos la parte que corresponda. Nada de esto limita los derechos que te da la ley como consumidor.',
         title: 'Política de reembolso',
       },
       {
         content:
-          'Como consumidor tienes 14 días para desistir de la contratación. Al reservar una cita dentro de ese plazo, pides expresamente que el servicio empiece antes de que termine, y aceptas que, una vez prestado del todo, pierdes el derecho de desistimiento. Si desistes antes, se aplica la política de cancelación y reembolso de arriba.',
+          `Como consumidor tienes derecho a desistir del contrato en 14 días naturales desde el día en que reservas y pagas, sin dar motivos y sin penalización. Si más tarde pagas la diferencia de un plan, ese pago tiene su propio plazo de 14 días. Para desistir basta con que nos lo comuniques antes de que acabe el plazo con una declaración clara, por email a ${contactEmail} o por correo postal a la dirección de arriba. Puedes usar el formulario del apartado siguiente, pero no es obligatorio.\n\nTe devolveremos todo lo pagado en un máximo de 14 días naturales desde que nos lo comuniques, con el mismo medio de pago y sin gastos para ti.\n\nSi quieres que el servicio empiece antes de que acaben los 14 días, debes solicitarlo expresamente al contratar, marcando la casilla correspondiente. Si no lo solicitas, la videollamada se hará cuando acabe ese plazo. El servicio empieza cuando Kathia comienza a preparar tu caso con el cuestionario que nos envías; la videollamada y la elaboración del plan también forman parte de él. Si desistes con el servicio ya empezado, pagas la parte ya prestada hasta ese momento, en proporción al precio total, y te devolvemos el resto. Si desistes antes de que empiece, te devolvemos todo.\n\nLa videollamada es una hora reservada solo para ti. Si has solicitado que el servicio empiece antes, no te conectas y no has desistido antes de la hora de la cita, la Valoración Nutricional se considera prestada, porque esa hora se ha reservado para ti y Kathia ha estado disponible. Por eso, si desistes después, no se devuelve su precio (${valuationPrice}). Si habías pagado un plan, te devolvemos la parte del plan que no se haya elaborado. Esto no se aplica si faltaste por una causa de fuerza mayor que puedas justificar.\n\nCuando el servicio se ha prestado por completo, pierdes el derecho de desistimiento: en la Valoración Nutricional, al terminar la videollamada; en el Plan Personalizado, al recibir el menú en PDF; en los planes con seguimiento, al terminar el mes de seguimiento.`,
         title: 'Derecho de desistimiento',
+      },
+      {
+        content:
+          `Copia este texto en un email solo si quieres desistir del contrato:\n\nA la atención de Kathia Sovero Silva Santisteban (VetKathia), Calle Isla de Tavira 12, 9.º B, 28035 Madrid, ${contactPhone}, ${contactEmail}:\nPor la presente le comunico que desisto de mi contrato de prestación del siguiente servicio: (servicio contratado).\nContratado el: (fecha).\nNombre del consumidor: (tu nombre).\nDomicilio del consumidor: (tu dirección).\nFecha: (fecha de hoy).\nFirma: (solo si lo envías en papel).`,
+        title: 'Modelo de formulario de desistimiento',
       },
       {
         content:
@@ -232,7 +248,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
         title: 'No urgencias veterinarias',
       },
       {
-        content: `Si tienes una queja, escríbenos a ${contactEmail} y te responderemos en un máximo de 10 días. Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que te reconozca la ley de tu país de residencia como consumidor.`,
+        content: `Si tienes una queja, escríbenos a ${contactEmail} o a la dirección postal de arriba, o llama al ${contactPhone}. Te confirmaremos por escrito que la hemos recibido y te responderemos en un máximo de 10 días. Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que te reconozca la ley de tu país de residencia como consumidor.`,
         title: 'Reclamaciones y ley aplicable',
       },
     ],

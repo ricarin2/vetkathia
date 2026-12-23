@@ -121,7 +121,10 @@ export function trackBookingClick(planName: string, value?: number) {
 export function trackBookingReturn(planName: string) {
   try {
     if (window.sessionStorage.getItem('vk_booking_return')) return
-    window.sessionStorage.setItem('vk_booking_return', '1')
+    // Solo se guarda con permiso de estadística, igual que la atribución.
+    if (window.Cookiebot?.consent?.statistics) {
+      window.sessionStorage.setItem('vk_booking_return', '1')
+    }
   } catch {
     // Sin sessionStorage (modo privado estricto): se envía igualmente.
   }
