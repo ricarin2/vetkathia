@@ -70,6 +70,8 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
   (`BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_MARKETING_LIST_ID`) y, si no está configurado o falla, en Formspree. Con `BREVO_SENDER_EMAIL` envía además el resultado
   por email (transaccional, sin promoción; la web solo dice «te lo hemos enviado» si Brevo lo acepta). Las preguntas
   siguen los factores de riesgo de la WSAVA (2011) y la AAHA (2021, 2023); fuentes citadas en la propia página.
+- **Calculadora de edad** (`/calculadora-edad-perro-gato`, `src/data/petAge.ts`): sin email y sin guardar datos. Ricardo
+  (23/12/2026) pide que todo salga de estudios o guías citadas, nada inventado: no cambies cifras ni consejos sin su fuente.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
   Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.
@@ -126,7 +128,7 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
 - Cookies: Cookiebot (plan gratuito, solo funciona en www.vetkathia.com) es el primer script de `index.html` (no pongas
   ningún script antes, ni siquiera el de Consent Mode), con bloqueo automático; Cookiebot fija el Consent Mode v2 por defecto denegado. GA4 `G-L3E19SG91M` (fallback en `src/lib/googleAnalytics.ts`)
   solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `booking_return` (vuelta desde Cal.com con `?source=calcom`; reserva probable, no prueba de pago), `generate_lead`
-  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test). Nada de datos personales ni clínicos en eventos.
+  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test), `age_calculator_complete` (calculadora de edad usada). Nada de datos personales ni clínicos en eventos.
   Si añades otra herramienta con cookies, actualiza antes `src/data/legal.ts` (cookies y privacidad).
 - Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.
 

@@ -27,6 +27,10 @@ export const aboutPageDescription = `Soy Kathia Sovero, veterinaria colegiada en
 export const casesPageDescription =
   'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato. Cada caso es distinto: no son una garantía de resultado.'
 
+/** Meta description de la calculadora de edad, igual en el JSON-LD de la página. */
+export const petAgePageDescription =
+  'Calcula gratis la edad de tu perro (según su peso) o de tu gato en años humanos, con su etapa de vida y qué vigilar en su comida. Basada en estudios, con fuentes.'
+
 type StructuredDataNode = Record<string, unknown>
 
 type BreadcrumbItem = {
@@ -441,6 +445,18 @@ export function createDietTestPageStructuredData() {
       'Test gratuito de 1 minuto: siete preguntas basadas en guías veterinarias (WSAVA, AAHA) para saber si la alimentación de tu perro o gato merece una revisión.',
     name: 'Test: ¿necesita tu perro o gato revisar su dieta? | VetKathia',
     path: '/test-alimentacion',
+  })
+}
+
+export function createPetAgePageStructuredData() {
+  return createPageGraph({
+    breadcrumb: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Calculadora de edad', path: '/calculadora-edad-perro-gato' },
+    ],
+    description: petAgePageDescription,
+    name: 'Calculadora de edad de perros y gatos en años humanos | VetKathia',
+    path: '/calculadora-edad-perro-gato',
   })
 }
 

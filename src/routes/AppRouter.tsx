@@ -27,6 +27,9 @@ const LegalPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 )
+const PetAgePage = lazy(() =>
+  import('../pages/PetAgePage').then((m) => ({ default: m.PetAgePage })),
+)
 const PlansPage = lazy(() =>
   import('../pages/PlansPage').then((m) => ({ default: m.PlansPage })),
 )
@@ -72,6 +75,7 @@ export function AppRoutes() {
         <Route path="/casos" element={<CasesPage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/test-alimentacion" element={<DietTestPage />} />
+        <Route path="/calculadora-edad-perro-gato" element={<PetAgePage />} />
         <Route path="/aviso-legal" element={<LegalPage page="legalNotice" />} />
         <Route path="/privacidad" element={<LegalPage page="privacy" />} />
         <Route path="/cookies" element={<LegalPage page="cookies" />} />

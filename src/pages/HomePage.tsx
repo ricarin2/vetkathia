@@ -372,6 +372,15 @@ function Problem() {
           </p>
           <div className="mt-3 text-center lg:text-left lg:[&>p]:items-start">
             <TestLink location="home te suena" question />
+            <p className="mt-1 text-sm text-vetkathia-muted">
+              <Link
+                className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 transition-colors hover:text-vetkathia-text"
+                onClick={() => trackCTAClick('Calculadora de edad', 'home te suena')}
+                to="/calculadora-edad-perro-gato"
+              >
+                Calcula su edad en años humanos
+              </Link>
+            </p>
           </div>
         </div>
 
