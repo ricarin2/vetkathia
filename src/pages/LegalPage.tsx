@@ -3,11 +3,12 @@ import { AlertTriangle } from 'lucide-react'
 import type { LegalPageKey } from '../data/legal'
 import { getLegalIntro, getVisibleLegalSections, legalPages } from '../data/legal'
 import { createBreadcrumbStructuredData } from '../data/structuredData'
+import { withdrawalLinkLabel, withdrawalPath } from '../data/withdrawal'
 import { getIntegrationStatus, integrations } from '../lib/integrations'
 import { CookieDeclaration } from '../components/common/CookieDeclaration'
 import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
-import { Badge, Card, Container, Section } from '../components/ui'
+import { Badge, Button, Card, Container, Section } from '../components/ui'
 
 type LegalPageProps = {
   page: LegalPageKey
@@ -86,6 +87,11 @@ export function LegalPage({ page }: LegalPageProps) {
           <p className="mt-6 max-w-3xl text-lg leading-8 text-vetkathia-muted">
             {getLegalIntro(page, legalContentReady)}
           </p>
+          {page === 'terms' ? (
+            <Button className="mt-6" to={withdrawalPath} variant="outline">
+              {withdrawalLinkLabel}
+            </Button>
+          ) : null}
         </Container>
       </Section>
 

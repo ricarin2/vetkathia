@@ -11,6 +11,7 @@ import {
 import {
   hasPublicTestimonialCases,
 } from '../../data/testimonials'
+import { withdrawalLinkLabel, withdrawalPath } from '../../data/withdrawal'
 import { useCurrentYear } from '../../hooks/useCurrentYear'
 import { trackCTAClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
@@ -179,6 +180,13 @@ export function Footer() {
               </FooterLink>
             ))}
             <CookiePreferencesLink />
+            {/* Exigido por ley, destacado y siempre a la vista: no lo quites ni cambies el texto. */}
+            <Link
+              className="inline-flex min-h-11 w-fit items-center rounded-xl px-2 text-sm font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 transition-colors duration-200 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
+              to={withdrawalPath}
+            >
+              {withdrawalLinkLabel}
+            </Link>
           </FooterColumn>
         </div>
       </Container>

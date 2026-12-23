@@ -185,7 +185,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         content:
-          'Puedes cambiar o cancelar la cita siguiendo las opciones disponibles en la confirmación de Cal.com. Si necesitas moverla, lo ideal es hacerlo con la mayor antelación posible para liberar ese horario.',
+          'Puedes cambiar o cancelar la cita siguiendo las opciones disponibles en la confirmación de Cal.com. Si necesitas moverla, lo ideal es hacerlo con la mayor antelación posible para liberar ese horario. Si lo que quieres es desistir del contrato, tienes 14 días naturales desde que reservas y pagas: hazlo con el enlace «Desistir del contrato aquí» del pie de la web.',
         id: 'cancelar-cita',
         title: '¿Puedo cambiar o cancelar mi cita?',
       },
