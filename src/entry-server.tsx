@@ -20,6 +20,7 @@ export const prerenderRoutes = [
   '/privacidad',
   '/cookies',
   '/condiciones',
+  '/desistir',
   // Ruta inventada: genera dist/404.html, que Vercel sirve con estado 404.
   '/404',
 ]

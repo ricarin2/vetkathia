@@ -41,6 +41,9 @@ const RequestAssessmentPage = lazy(() =>
 const ThanksPage = lazy(() =>
   import('../pages/ThanksPage').then((m) => ({ default: m.ThanksPage })),
 )
+const WithdrawalPage = lazy(() =>
+  import('../pages/WithdrawalPage').then((m) => ({ default: m.WithdrawalPage })),
+)
 
 export function AppRouter() {
   return (
@@ -80,6 +83,7 @@ export function AppRoutes() {
         <Route path="/privacidad" element={<LegalPage page="privacy" />} />
         <Route path="/cookies" element={<LegalPage page="cookies" />} />
         <Route path="/condiciones" element={<LegalPage page="terms" />} />
+        <Route path="/desistir" element={<WithdrawalPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

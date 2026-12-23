@@ -337,6 +337,7 @@ endpoint propio o backend futuro.
 - `/privacidad`
 - `/cookies`
 - `/condiciones`
+- `/desistir`
 
 ## Qué No Está Implementado
 
