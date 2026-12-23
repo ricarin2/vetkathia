@@ -53,7 +53,7 @@ export function SEOHead({
   useEffect(() => {
     document
       .querySelectorAll(
-        'meta[data-vetkathia-fallback-description], title[data-vetkathia-fallback-title]',
+        'meta[data-vetkathia-fallback-description], meta[data-vetkathia-fallback-social], title[data-vetkathia-fallback-title]',
       )
       .forEach((element) => element.remove())
   }, [])
