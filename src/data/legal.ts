@@ -205,7 +205,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          `Los precios están en euros, son los que aparecen en la web al contratar y son el precio final por animal: no hay cargos adicionales. Cada animal necesita su propia valoración y su plan. El precio de cada plan suma dos partes: la Valoración Nutricional, que cuesta ${valuationPrice}, y el resto, que corresponde a la elaboración del plan y, si lo incluye, a su seguimiento. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com o con el enlace de pago que Kathia te envía por email. VetKathia no recibe ni guarda los datos de tu tarjeta.`,
+          `Los precios están en euros, son los que aparecen en la web al contratar y son el precio final por animal: no hay cargos adicionales. Cada animal necesita su propia valoración y su plan. El precio de cada plan suma dos partes: la Valoración Nutricional, que se presta primero y por separado y cuesta ${valuationPrice}, y el resto, que corresponde a la elaboración del plan y, si lo incluye, a su seguimiento. El pago se hace con tarjeta a través de la pasarela de pago integrada en Cal.com o con el enlace de pago que Kathia te envía por email. VetKathia no recibe ni guarda los datos de tu tarjeta.`,
         title: 'Precio y pago',
       },
       {
