@@ -247,6 +247,8 @@ function clearStoredAttribution() {
   try {
     window.localStorage.removeItem(firstTouchStorageKey)
     window.sessionStorage.removeItem(lastTouchStorageKey)
+    // Marca de «vuelta de la reserva» que guarda analytics.ts.
+    window.sessionStorage.removeItem('vk_booking_return')
   } catch {
     // Sin acceso al almacenamiento no hay nada que borrar.
   }
