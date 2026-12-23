@@ -70,7 +70,7 @@ const calComPlanUrls: Record<BookablePlanKey, string> = {
     'https://cal.com/vetkathia/plan-acompanamiento-149',
   'pathology-mild':
     import.meta.env.VITE_CAL_COM_URL_PATHOLOGY_MILD ||
-    'https://cal.com/vetkathia/plan-patologia-leve-159',
+    'https://cal.com/vetkathia/plan-patologia-leve-189',
   personalized:
     import.meta.env.VITE_CAL_COM_URL_PERSONALIZED ||
     'https://cal.com/vetkathia/plan-personalizado-109',

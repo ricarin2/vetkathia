@@ -152,6 +152,11 @@ export function PlanComparison({
           Compara qué incluye cada opción
         </h3>
       ) : null}
+      {/* Hasta lg las dos patologías comparten columna: aquí se ve el precio de cada una. */}
+      <p className="mb-2 text-center text-sm leading-6 text-vetkathia-muted lg:hidden">
+        <span className="block">Patología leve: {pathologyMild.price}</span>
+        <span className="block">Patología compleja: {pathologyComplex.price}</span>
+      </p>
       {/* Los role explícitos conservan la tabla para lectores de pantalla: en móvil las filas son grid. */}
       <table
         className="w-full table-fixed border-collapse text-left max-sm:block"
