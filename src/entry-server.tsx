@@ -15,6 +15,7 @@ export const prerenderRoutes = [
   '/casos',
   '/faq',
   '/test-alimentacion',
+  '/calculadora-edad-perro-gato',
   '/aviso-legal',
   '/privacidad',
   '/cookies',

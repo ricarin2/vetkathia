@@ -75,6 +75,10 @@ export function Footer() {
       href: '/test-alimentacion',
       label: 'Test de alimentación',
     },
+    {
+      href: '/calculadora-edad-perro-gato',
+      label: 'Calculadora de edad',
+    },
   ]
   const availableSocialLinks = (siteConfig.socialLinks ?? []).filter(
     (item) => item.href && item.href !== '#',

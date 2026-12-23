@@ -142,6 +142,11 @@ export function trackDietTestComplete(result: string) {
   emitAnalyticsEvent('diet_test_complete', { result })
 }
 
+/** Calculadora de edad usada (sin edad, peso ni especie en el evento). */
+export function trackAgeCalculatorComplete() {
+  emitAnalyticsEvent('age_calculator_complete')
+}
+
 /** Contacto dejado en el test (sin email, teléfono ni respuestas en el evento). */
 export function trackDietTestLead(marketingConsent: boolean) {
   emitAnalyticsEvent('diet_test_lead', { marketing_consent: marketingConsent })
