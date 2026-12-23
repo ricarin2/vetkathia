@@ -154,8 +154,8 @@ const formSteps: FormStep[] = [
     title: 'Alimentación',
   },
   {
-    description: 'Información opcional de salud, medicación y síntomas.',
-    fields: [],
+    description: 'Salud, medicación y síntomas.',
+    fields: ['hasDiagnosis', 'hasMedication', 'recentBloodwork'],
     icon: HeartPulse,
     title: 'Salud',
   },
@@ -883,7 +883,7 @@ export function RequestAssessmentPage() {
                 {currentStep === 3 ? (
                   <>
                     <FormSection
-                      description="Campos opcionales. Si no aplica o no tienes esa información, puedes dejarlo vacío."
+                      description="Los campos con * son obligatorios. Los detalles puedes dejarlos vacíos si no los tienes."
                       icon={HeartPulse}
                       title="Salud"
                     >
@@ -891,6 +891,8 @@ export function RequestAssessmentPage() {
                         <ChoiceGroup
                           disabled={isSubmitting}
                           label="¿Tiene patologías diagnosticadas?"
+                        error={errors.hasDiagnosis?.message}
+                        required
                           options={yesNoOptions}
                           wrapperClassName="md:col-span-2"
                           {...register('hasDiagnosis')}
@@ -907,6 +909,8 @@ export function RequestAssessmentPage() {
                         <ChoiceGroup
                           disabled={isSubmitting}
                           label="¿Toma medicación actualmente?"
+                        error={errors.hasMedication?.message}
+                        required
                           options={yesNoOptions}
                           wrapperClassName="md:col-span-2"
                           {...register('hasMedication')}
@@ -923,6 +927,8 @@ export function RequestAssessmentPage() {
                         <ChoiceGroup
                           disabled={isSubmitting}
                           label="¿Le han hecho alguna prueba diagnóstica reciente?"
+                        error={errors.recentBloodwork?.message}
+                        required
                           options={yesNoOptions}
                           wrapperClassName="md:col-span-2"
                           {...register('recentBloodwork')}
