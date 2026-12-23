@@ -78,14 +78,14 @@ const rows: Array<{ cells: Cell[]; hint: string; label: string }> = [
     label: 'Plazo máximo para recibir el menú',
   },
   {
-    cells: [false, false, true, true, true],
-    hint: 'Para cambiar de comida poco a poco (transición)',
-    label: 'Calendario de 14 días',
-  },
-  {
     cells: [false, true, true, true, true],
     hint: 'Con 2–3 opciones por categoría',
     label: 'Lista de compra',
+  },
+  {
+    cells: [false, false, true, true, true],
+    hint: 'Para cambiar de comida poco a poco (transición)',
+    label: 'Calendario de 14 días',
   },
   {
     cells: [false, false, true, true, true],
