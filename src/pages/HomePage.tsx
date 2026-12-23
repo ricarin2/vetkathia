@@ -458,16 +458,20 @@ function Guide() {
         {/* Foto y datos verificables, sin iconos ni tarjetas: como una ficha impresa. */}
         <div className="reveal mx-auto w-full max-w-md lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
           <div className="grid grid-cols-[6.5rem_1fr] items-start gap-5 sm:grid-cols-[9rem_1fr] lg:grid-cols-[13rem_1fr] lg:gap-8">
-            <img
-              alt={kathiaAlt}
-              className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_18%]"
-              height="600"
-              loading="lazy"
-              sizes="(min-width: 1024px) 13rem, 9rem"
-              src="/images/kathia-vet-480.webp"
-              srcSet={kathiaSrcSet}
-              width="480"
-            />
+            {/* En escritorio la foto con el yorkshire ya sale justo encima, en «¿Te suena?». */}
+            <picture>
+              <source media="(min-width: 1024px)" sizes="13rem" srcSet={kathiaSrcSet} />
+              <img
+                alt={kathiaAlt}
+                className="aspect-[4/5] w-full rounded-2xl object-cover lg:object-[50%_18%]"
+                height="600"
+                loading="lazy"
+                sizes="9rem"
+                src="/images/kathia-perro-480.webp"
+                srcSet="/images/kathia-perro-480.webp 480w, /images/kathia-perro-900.webp 900w"
+                width="480"
+              />
+            </picture>
             <div className="min-w-0">
               <p className="text-xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-2xl">
                 Kathia Sovero
