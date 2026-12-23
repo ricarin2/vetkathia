@@ -1,7 +1,7 @@
 export const aboutCredentials = {
   education: [],
   focus: 'Nutrición natural para perros y gatos',
-  licenseNumber: '6552476',
+  licenseNumber: '2809556',
   publicExperience: '',
   role: 'Veterinaria nutricionista',
 }
