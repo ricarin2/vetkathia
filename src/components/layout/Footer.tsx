@@ -1,7 +1,4 @@
-import {
-  HeartPulse,
-  Mail,
-} from 'lucide-react'
+import { Mail } from 'lucide-react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import { Link } from 'react-router'
 
@@ -18,6 +15,7 @@ import { useCurrentYear } from '../../hooks/useCurrentYear'
 import { trackCTAClick } from '../../lib/analytics'
 import { cn } from '../../lib/cn'
 import { openCookiePreferences } from '../../lib/googleAnalytics'
+import { LogoMark } from '../common/LogoMark'
 import { Button, Container, Input } from '../ui'
 
 type FooterSocialItem = {
@@ -131,9 +129,7 @@ export function Footer() {
               className="inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-vetkathia-primary-dark/25"
               to="/"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-vetkathia-primary text-white shadow-[0_14px_34px_rgba(232,62,115,0.2)]">
-                <HeartPulse className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <LogoMark className="h-11 w-11" />
               <span>
                 <span className="block font-serif text-2xl font-semibold leading-none text-vetkathia-text">
                   {siteConfig.name}
