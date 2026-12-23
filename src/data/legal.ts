@@ -23,7 +23,7 @@ const contactEmail = 'hola@vetkathia.com'
 const contactPhone = '+34 680 548 718'
 
 const responsible = [
-  `Titular de la web y de los servicios: Kathia Sovero Silva Santisteban, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
+  `Titular de la web y de los servicios: Kathia Sovero Silva Santisteban, veterinaria colegiada n.º 2809556, que presta los servicios a título individual con el nombre comercial VetKathia.`,
   `NIF: 51236112R.`,
   `Dirección de contacto: Calle Isla de Tavira 12, 9.º B, 28035 Madrid, España.`,
   `Email: ${contactEmail}.`,
@@ -46,7 +46,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Título: Veterinaria por la Universidad Alfonso X el Sabio (España). Colegiada en el Colegio Oficial de Veterinarios de Madrid con el n.º 6552476. Su ejercicio profesional se rige por el Código Deontológico para el Ejercicio de la Profesión Veterinaria del Consejo General de Colegios Veterinarios de España, que puedes consultar en colvet.es.',
+          'Título: Veterinaria por la Universidad Alfonso X el Sabio (España). Colegiada en el Colegio Oficial de Veterinarios de Madrid con el n.º 2809556. Su ejercicio profesional se rige por el Código Deontológico para el Ejercicio de la Profesión Veterinaria del Consejo General de Colegios Veterinarios de España, que puedes consultar en colvet.es.',
         title: 'Datos profesionales',
       },
       {
