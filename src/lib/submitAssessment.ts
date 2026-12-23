@@ -1,4 +1,5 @@
 import { symptomOptions } from '../data/assessment'
+import { phoneCountries } from '../data/phoneCountries'
 import type { AssessmentFormValues } from './assessmentSchema'
 import { getIntegrationStatus, integrations } from './integrations'
 
@@ -15,11 +16,19 @@ export type AssessmentSpamChecks = {
   startedAt: number
 }
 
+/** Une prefijo y número; si la persona ya escribió el prefijo (+ o 00), no lo repite. */
+function withPhonePrefix(phone: string, country?: string) {
+  if (/^(\+|00)/.test(phone)) return phone
+
+  const prefix = phoneCountries.find(({ code }) => code === country)?.prefix
+  return prefix ? `${prefix} ${phone}` : phone
+}
+
 /**
  * Deja solo lo que la persona ve al enviar: quita los detalles de preguntas que
  * cambió a «No» y une cada síntoma con su explicación en una sola línea.
  */
-function toPayload({ symptomDetails, ...values }: AssessmentFormValues) {
+function toPayload({ phoneCountry, symptomDetails, ...values }: AssessmentFormValues) {
   const onlyIf = (condition: boolean, value?: string) => (condition ? value : '')
 
   return {
@@ -36,6 +45,7 @@ function toPayload({ symptomDetails, ...values }: AssessmentFormValues) {
     idealWeight: onlyIf(values.knowsIdealWeight === 'sí', values.idealWeight),
     medication: onlyIf(values.hasMedication === 'sí', values.medication),
     otherAnimals: onlyIf(values.livesWithAnimals === 'sí', values.otherAnimals),
+    phone: withPhonePrefix(values.phone, phoneCountry),
     recentBloodworkDetails: onlyIf(
       values.recentBloodwork === 'sí',
       values.recentBloodworkDetails,

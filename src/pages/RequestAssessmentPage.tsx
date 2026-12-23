@@ -38,6 +38,7 @@ import {
   symptomOptions,
   yesNoOptions,
 } from '../data/assessment'
+import { defaultPhoneCountry } from '../data/phoneCountries'
 import {
   type AssessmentFormValues,
   assessmentResolver,
@@ -65,6 +66,7 @@ import {
   ChoiceGroup,
   Container,
   Input,
+  PhoneInput,
   Section,
   Textarea,
 } from '../components/ui'
@@ -108,6 +110,7 @@ const baseDefaultValues: AssessmentFormValues = {
   objective: '',
   petName: '',
   phone: '',
+  phoneCountry: defaultPhoneCountry,
   privacyAccepted: false,
   recentBloodwork: '',
   checkoutPlan: '',
@@ -614,15 +617,14 @@ export function RequestAssessmentPage() {
                         required
                         {...register('email')}
                       />
-                      <Input
+                      <PhoneInput
+                        country={answers.phoneCountry}
+                        countryProps={register('phoneCountry')}
                         disabled={isSubmitting}
                         error={errors.phone?.message}
+                        inputProps={register('phone')}
                         label="Teléfono"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        type="tel"
                         required
-                        {...register('phone')}
                       />
                       <Input
                         disabled={isSubmitting}

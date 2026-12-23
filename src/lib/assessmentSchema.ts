@@ -60,6 +60,7 @@ export const assessmentSchema = z.object({
     6,
     'Introduce un teléfono válido.',
   ),
+  phoneCountry: z.string().trim().optional(),
   privacyAccepted: z.boolean().refine((value) => value, {
     message: 'Debes aceptar la política de privacidad.',
   }),
