@@ -5,8 +5,10 @@ import {
   ChevronLeft,
   ChevronRight,
   HeartPulse,
+  House,
   PawPrint,
   ShieldCheck,
+  Soup,
   Target,
   UserRound,
 } from 'lucide-react'
@@ -16,19 +18,25 @@ import {
   useMemo,
   useRef,
   useState,
+  type FormEvent,
   type ReactNode,
 } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import type { FieldErrors, FieldPath } from 'react-hook-form'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 
 import {
+  amountMethodOptions,
   caseConcernToMainReason,
   currentFoodOptions,
+  homeOptions,
   mainReasonOptions,
+  mealTimeOptions,
   nextSteps,
+  noSymptomsOption,
   objectiveOptions,
   symptomOptions,
+  yesNoOptions,
 } from '../data/assessment'
 import {
   type AssessmentFormValues,
@@ -54,16 +62,38 @@ import {
   Button,
   Card,
   Checkbox,
+  ChoiceGroup,
   Container,
   Input,
   Section,
-  Select,
   Textarea,
 } from '../components/ui'
 import { BookingButton } from '../components/common/BookingButton'
 
 const baseDefaultValues: AssessmentFormValues = {
   additionalComments: '',
+  activity: '',
+  activityTime: '',
+  activityType: '',
+  amountMethod: '',
+  birthDate: '',
+  controlsAmount: '',
+  currentFoodOther: '',
+  foodBrand: '',
+  hasDiagnosis: '',
+  hasMedication: '',
+  home: '',
+  homeOther: '',
+  idealWeight: '',
+  knowsIdealWeight: '',
+  livesWithAnimals: '',
+  mealsPerDay: '',
+  microchip: '',
+  otherAnimals: '',
+  recentBloodworkDetails: '',
+  sex: '',
+  treats: '',
+  mealTimes: [],
   age: '',
   breed: '',
   calendlyScheduled: false,
@@ -84,10 +114,18 @@ const baseDefaultValues: AssessmentFormValues = {
   selectedPlan: '',
   species: '',
   stripeSessionId: '',
+  symptomDetails: {},
   symptoms: [],
   urgencyAccepted: false,
   weight: '',
 }
+
+const speciesOptions = [
+  { label: 'Perro', value: 'perro' },
+  { label: 'Gato', value: 'gato' },
+]
+
+const sexOptions = ['Macho', 'Hembra']
 
 type FormStep = {
   description: string
@@ -98,18 +136,16 @@ type FormStep = {
 
 const formSteps: FormStep[] = [
   {
-    description: 'Datos básicos de contacto y del animal.',
-    fields: [
-      'name',
-      'email',
-      'phone',
-      'species',
-      'petName',
-      'age',
-      'weight',
-    ],
+    description: 'Datos básicos de contacto.',
+    fields: ['name', 'email', 'phone'],
     icon: UserRound,
-    title: 'Tutor y animal',
+    title: 'Tus datos',
+  },
+  {
+    description: 'Datos del animal, dónde vive y qué actividad hace.',
+    fields: ['species', 'petName', 'age', 'weight'],
+    icon: PawPrint,
+    title: 'Tu animal',
   },
   {
     description: 'Qué come ahora y qué te gustaría conseguir.',
@@ -201,11 +237,14 @@ export function RequestAssessmentPage() {
   )
   const {
     clearErrors,
+    control,
     formState: { errors, isDirty, isSubmitSuccessful, isSubmitting },
     getFieldState,
+    getValues,
     handleSubmit,
     register,
     setError,
+    setValue,
     trigger,
   } = useForm<AssessmentFormValues>({
     defaultValues: {
@@ -221,6 +260,24 @@ export function RequestAssessmentPage() {
     resolver: assessmentResolver,
   })
 
+  const answers = useWatch({ control })
+  const progressRef = useRef<HTMLDivElement>(null)
+  const shouldScrollToStep = useRef(false)
+
+  const goToStep = (step: number) => {
+    shouldScrollToStep.current = true
+    setCurrentStep(step)
+  }
+
+  // Al cambiar de paso, vuelve al principio del cuestionario (no al de la página).
+  useEffect(() => {
+    if (!shouldScrollToStep.current) return
+
+    shouldScrollToStep.current = false
+    progressRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    progressRef.current?.focus({ preventScroll: true })
+  }, [currentStep])
+
   useEffect(() => {
     trackQuestionnaireView({
       hasCheckoutSession: hasCalComReturn,
@@ -234,7 +291,7 @@ export function RequestAssessmentPage() {
     if (hasCalComReturn) trackBookingReturn(selectedPlanLabel || 'Valoración Nutricional')
   }, [hasCalComReturn, selectedPlanLabel])
 
-  // Aviso del navegador si se sale con datos sin enviar (el cuestionario tiene 4 pasos).
+  // Aviso del navegador si se sale con datos sin enviar (el cuestionario tiene 5 pasos).
   useEffect(() => {
     if (!isDirty || isSubmitSuccessful) return
 
@@ -254,6 +311,15 @@ export function RequestAssessmentPage() {
     trackFormStart(attributionValues)
   }
 
+  // Los pasos se validan con `trigger`, que no vuelve a validar al escribir:
+  // sin esto el aviso rojo sigue ahí con el campo ya relleno.
+  const handleFormChange = (event: FormEvent<HTMLFormElement>) => {
+    handleFormStart()
+
+    const { name } = event.target as HTMLInputElement
+    if (name) clearErrors(name as FieldPath<AssessmentFormValues>)
+  }
+
   const focusFirstStepError = (fields: FieldPath<AssessmentFormValues>[]) => {
     const firstInvalidField = fields.find((field) => getFieldState(field).invalid)
 
@@ -269,7 +335,7 @@ export function RequestAssessmentPage() {
         step: currentFormStep.title,
         stepIndex: currentStep + 1,
       })
-      setCurrentStep((step) => Math.min(step + 1, formSteps.length - 1))
+      goToStep(Math.min(currentStep + 1, formSteps.length - 1))
       return
     }
 
@@ -286,11 +352,11 @@ export function RequestAssessmentPage() {
       step: currentFormStep.title,
       stepIndex: currentStep + 1,
     })
-    setCurrentStep((step) => Math.min(step + 1, formSteps.length - 1))
+    goToStep(Math.min(currentStep + 1, formSteps.length - 1))
   }
 
   const handlePreviousStep = () => {
-    setCurrentStep((step) => Math.max(step - 1, 0))
+    goToStep(Math.max(currentStep - 1, 0))
   }
 
   const handleInvalidSubmit = (
@@ -305,6 +371,21 @@ export function RequestAssessmentPage() {
     setCurrentStep(getStepIndexForField(firstInvalidField))
     scrollAndFocusField(firstInvalidField)
   }
+
+  const symptomsField = register('symptoms', {
+    // «Ninguno relevante» y los síntomas se excluyen entre sí.
+    onChange: (event: { target: HTMLInputElement }) => {
+      const { checked, value } = event.target
+      if (!checked) return
+
+      setValue(
+        'symptoms',
+        value === noSymptomsOption
+          ? [noSymptomsOption]
+          : (getValues('symptoms') ?? []).filter((item) => item !== noSymptomsOption),
+      )
+    },
+  })
 
   const onSubmit = handleSubmit(async (values, event) => {
     const honeypot = event?.target instanceof HTMLFormElement
@@ -434,9 +515,9 @@ export function RequestAssessmentPage() {
         </Section>
       ) : (
 
-	      <Section className="pt-0">
-	        <Container className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(19rem,0.82fr)] lg:items-start">
-	          <div className="grid gap-6">
+              <Section className="pt-0">
+                <Container className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(19rem,0.82fr)] lg:items-start">
+                  <div className="grid gap-6">
             {canUseDevBypass && integrations.requirePaymentBeforeForm && !hasCalComReturn ? (
                 <p className="mt-4 rounded-2xl border border-vetkathia-border bg-vetkathia-surface/70 px-4 py-3 text-sm font-semibold leading-6 text-vetkathia-primary-dark">
                   Modo desarrollo: el cuestionario permite continuar sin una
@@ -445,14 +526,16 @@ export function RequestAssessmentPage() {
               ) : null}
 
             <Card className="border-vetkathia-border/80 bg-white/94 p-3 shadow-soft sm:p-5">
-              <ProcessBar currentStep={currentStep} />
+              <div className="scroll-mt-3 outline-none" ref={progressRef} tabIndex={-1}>
+                <ProcessBar currentStep={currentStep} />
+              </div>
               <div className="mt-5" />
               <form
-	                aria-label="Cuestionario nutricional"
+                        aria-label="Cuestionario nutricional"
                 className="space-y-4 sm:space-y-5"
                 id="formulario-valoracion"
                 noValidate
-                onChangeCapture={handleFormStart}
+                onChangeCapture={handleFormChange}
                 onFocusCapture={handleFormStart}
                 onSubmit={onSubmit}
               >
@@ -484,8 +567,8 @@ export function RequestAssessmentPage() {
                 <input type="hidden" {...register('ttclid')} />
                 <input type="hidden" {...register('msclkid')} />
                 <input type="hidden" {...register('referrer')} />
-	                <input type="hidden" {...register('landing_page')} />
-	                <input type="hidden" {...register('current_path')} />
+                        <input type="hidden" {...register('landing_page')} />
+                        <input type="hidden" {...register('current_path')} />
                 <input
                   type="hidden"
                   {...register('first_touch_landing_page')}
@@ -497,7 +580,7 @@ export function RequestAssessmentPage() {
                   {...register('last_touch_landing_page')}
                 />
                 <input type="hidden" {...register('last_touch_timestamp')} />
-	                <input type="hidden" {...register('selectedPlan')} />
+                        <input type="hidden" {...register('selectedPlan')} />
                 <input
                   type="hidden"
                   value={calendlyScheduled ? 'true' : 'false'}
@@ -507,73 +590,71 @@ export function RequestAssessmentPage() {
                 <input type="hidden" {...register('stripeSessionId')} />
 
                 {currentStep === 0 ? (
+                  <FormSection
+                    description="Para poder responderte. Los campos con * son obligatorios."
+                    icon={UserRound}
+                    title="Tus datos"
+                  >
+                    <div className="grid gap-5 md:grid-cols-2">
+                      <Input
+                        disabled={isSubmitting}
+                        error={errors.name?.message}
+                        label="Nombre"
+                        autoComplete="name"
+                        required
+                        {...register('name')}
+                      />
+                      <Input
+                        disabled={isSubmitting}
+                        error={errors.email?.message}
+                        label="Email"
+                        autoComplete="email"
+                        spellCheck={false}
+                        type="email"
+                        required
+                        {...register('email')}
+                      />
+                      <Input
+                        disabled={isSubmitting}
+                        error={errors.phone?.message}
+                        label="Teléfono"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        type="tel"
+                        required
+                        {...register('phone')}
+                      />
+                      <Input
+                        disabled={isSubmitting}
+                        label="País / ciudad (opcional)"
+                        autoComplete="address-level2"
+                        {...register('cityCountry')}
+                      />
+                    </div>
+                  </FormSection>
+                ) : null}
+
+                {currentStep === 1 ? (
                   <>
                     <FormSection
-                      description="Datos básicos para poder responderte y ubicar el caso."
-                      icon={UserRound}
-                      title="Tus datos"
-                    >
-                      <div className="grid gap-5 md:grid-cols-2">
-                        <Input
-                          autoComplete="name"
-                          disabled={isSubmitting}
-                          error={errors.name?.message}
-                          label="Nombre"
-                          required
-                          {...register('name')}
-                        />
-                        <Input
-                          autoComplete="email"
-                          disabled={isSubmitting}
-                          error={errors.email?.message}
-                          label="Email"
-                          required
-                          spellCheck={false}
-                          type="email"
-                          {...register('email')}
-                        />
-                        <Input
-                          autoComplete="tel"
-                          disabled={isSubmitting}
-                          error={errors.phone?.message}
-                          inputMode="tel"
-                          label="Teléfono"
-                          required
-                          type="tel"
-                          {...register('phone')}
-                        />
-                        <Input
-                          autoComplete="address-level2"
-                          disabled={isSubmitting}
-                          error={errors.cityCountry?.message}
-                          label="País / ciudad (opcional)"
-                          {...register('cityCountry')}
-                        />
-                      </div>
-                    </FormSection>
-
-                    <FormSection
-                      description="Si no tienes un dato exacto, puedes indicar una cifra aproximada."
+                      description="Los campos con * son obligatorios. Si no tienes un dato exacto, puedes indicar una cifra aproximada."
                       icon={PawPrint}
                       title="Datos del animal"
                     >
                       <div className="grid gap-5 md:grid-cols-2">
-                        <Select
+                        <ChoiceGroup
                           disabled={isSubmitting}
                           error={errors.species?.message}
                           label="Especie"
+                          options={speciesOptions}
                           required
                           {...register('species')}
-                        >
-                          <option value="">Selecciona una opción</option>
-                          <option value="perro">Perro</option>
-                          <option value="gato">Gato</option>
-                        </Select>
+                        />
                         <Input
                           disabled={isSubmitting}
                           error={errors.petName?.message}
-                          autoComplete="off"
                           label="Nombre del animal"
+                          autoComplete="off"
                           required
                           {...register('petName')}
                         />
@@ -587,150 +668,334 @@ export function RequestAssessmentPage() {
                         />
                         <Input
                           disabled={isSubmitting}
-                          error={errors.weight?.message}
-                          inputMode="decimal"
-                          label="Peso aproximado (kg)"
-                          placeholder="p. ej. 12,5"
-                          required
-                          {...register('weight')}
+                          label="Fecha de nacimiento, si la sabes"
+                          className="min-w-0 appearance-none"
+                          type="date"
+                          {...register('birthDate')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="Sexo"
+                          options={sexOptions}
+                          {...register('sex')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Está castrado o esterilizado?"
+                          options={yesNoOptions}
+                          {...register('neutered')}
                         />
                         <Input
                           disabled={isSubmitting}
                           label="Raza"
                           {...register('breed')}
                         />
-                        <Select
+                        <Input
                           disabled={isSubmitting}
-                          label="Esterilizado"
-                          {...register('neutered')}
-                        >
-                          <option value="">No especificado</option>
-                          <option value="sí">Sí</option>
-                          <option value="no">No</option>
-                        </Select>
+                          label="Número de microchip (opcional)"
+                          autoComplete="off"
+                          inputMode="numeric"
+                          {...register('microchip')}
+                        />
+                        <Input
+                          disabled={isSubmitting}
+                          error={errors.weight?.message}
+                          label="Peso aproximado (kg)"
+                          inputMode="decimal"
+                          placeholder="p. ej. 12,5"
+                          required
+                          {...register('weight')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Sabes cuál es su peso ideal?"
+                          options={yesNoOptions}
+                          {...register('knowsIdealWeight')}
+                        />
+                        {answers.knowsIdealWeight === 'sí' ? (
+                          <Input
+                            disabled={isSubmitting}
+                            label="Peso ideal (kg)"
+                            inputMode="decimal"
+                            {...register('idealWeight')}
+                          />
+                        ) : null}
+                      </div>
+                    </FormSection>
+
+                    <FormSection
+                      description="Dónde vive, con quién y cuánto se mueve."
+                      icon={House}
+                      title="Su día a día"
+                    >
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Dónde vive?"
+                          options={homeOptions}
+                          wrapperClassName="md:col-span-2"
+                          {...register('home')}
+                        />
+                        {answers.home === 'Otro' ? (
+                          <Input
+                            disabled={isSubmitting}
+                            label="Cuéntame dónde vive"
+                            wrapperClassName="md:col-span-2"
+                            {...register('homeOther')}
+                          />
+                        ) : null}
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Convive con otros animales?"
+                          options={yesNoOptions}
+                          {...register('livesWithAnimals')}
+                        />
+                        {answers.livesWithAnimals === 'sí' ? (
+                          <Input
+                            disabled={isSubmitting}
+                            label="¿Cuáles?"
+                            {...register('otherAnimals')}
+                          />
+                        ) : null}
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Hace actividad física?"
+                          options={yesNoOptions}
+                          wrapperClassName="md:col-span-2"
+                          {...register('activity')}
+                        />
+                        {answers.activity === 'sí' ? (
+                          <>
+                            <Input
+                              disabled={isSubmitting}
+                              label="¿Cuánto tiempo de ejercicio?"
+                              {...register('activityTime')}
+                            />
+                            <Input
+                              disabled={isSubmitting}
+                              label="¿Qué tipo de ejercicio?"
+                              {...register('activityType')}
+                            />
+                          </>
+                        ) : null}
                       </div>
                     </FormSection>
                   </>
                 ) : null}
 
-                {currentStep === 1 ? (
-	                  <FormSection
-	                    description="El objetivo queda asociado al plan elegido. Puedes matizarlo con el motivo principal."
-                    icon={Target}
-                    title="Alimentación y objetivo"
-                  >
-                    <div className="grid gap-5 md:grid-cols-2">
-                      <Select
-                        disabled={isSubmitting}
-                        error={errors.currentFood?.message}
-                        label="Alimentación actual"
-                        required
-                        {...register('currentFood')}
-                      >
-                        <option value="">Selecciona una opción</option>
-                        {currentFoodOptions.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </Select>
-                      <Select
-                        disabled={isSubmitting}
-                        error={errors.mainReason?.message}
-                        label="Motivo principal"
-                        required
-                        {...register('mainReason')}
-                      >
-                        <option value="">Selecciona una opción</option>
-                        {mainReasonOptions.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </Select>
-                      <Select
-                        disabled={isSubmitting}
-                        error={errors.objective?.message}
-                        label="Qué te gustaría conseguir"
-                        required
-                        wrapperClassName="md:col-span-2"
-                        {...register('objective')}
-                      >
-                        <option value="">Selecciona una opción</option>
-                        {objectiveOptions.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
-                  </FormSection>
-                ) : null}
-
                 {currentStep === 2 ? (
-                  <FormSection
-                    description="Campos opcionales. Si no aplica o no tienes esa información, puedes dejarlo vacío."
-                    icon={HeartPulse}
-                    title="Salud y síntomas"
-                  >
-                    <div className="grid gap-5 md:grid-cols-2">
-                      <Textarea
-                        disabled={isSubmitting}
-                        label="Problemas de salud diagnosticados"
-                        rows={4}
-                        {...register('diagnosticConditions')}
-                      />
-                      <Textarea
-                        disabled={isSubmitting}
-                        label="Medicación"
-                        rows={4}
-                        {...register('medication')}
-                      />
-                      <Select
-                        disabled={isSubmitting}
-                        label="Analíticas o análisis recientes"
-                        {...register('recentBloodwork')}
-                      >
-                        <option value="">No especificado</option>
-                        <option value="sí">Sí</option>
-                        <option value="no">No</option>
-                      </Select>
-                    </div>
-                    <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
-                      Si tienes análisis o informes, envíamelos después por email a
-                      hola@vetkathia.com. Aquí no hace falta adjuntarlos.
-                    </p>
-
-                    <fieldset className="mt-6">
-                      <legend className="text-sm font-semibold text-vetkathia-text">
-                        Síntomas
-                      </legend>
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {symptomOptions.map((symptom) => (
-                          <Checkbox
+                  <>
+                    <FormSection
+                      description="Los campos con * son obligatorios."
+                      icon={Soup}
+                      title="Qué come ahora"
+                    >
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          error={errors.currentFood?.message}
+                          label="Alimentación actual"
+                          options={currentFoodOptions}
+                          wrapperClassName="md:col-span-2"
+                          required
+                          {...register('currentFood')}
+                        />
+                        {answers.currentFood === 'Otra' ? (
+                          <Input
                             disabled={isSubmitting}
-                            key={symptom}
-                            label={symptom}
-                            value={symptom}
-                            {...register('symptoms')}
+                            label="¿Qué come?"
+                            wrapperClassName="md:col-span-2"
+                            {...register('currentFoodOther')}
                           />
-                        ))}
+                        ) : null}
+                        <Input
+                          disabled={isSubmitting}
+                          label="¿Qué marca?"
+                          {...register('foodBrand')}
+                        />
+                        <Input
+                          disabled={isSubmitting}
+                          label="¿Cuántas comidas hace al día?"
+                          inputMode="numeric"
+                          {...register('mealsPerDay')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Cuándo le das de comer?"
+                          options={mealTimeOptions}
+                          helpText="Puedes marcar varias."
+                          multiple
+                          wrapperClassName="md:col-span-2"
+                          {...register('mealTimes')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Controlas la cantidad de comida?"
+                          options={yesNoOptions}
+                          {...register('controlsAmount')}
+                        />
+                        {answers.controlsAmount === 'sí' ? (
+                          <ChoiceGroup
+                            disabled={isSubmitting}
+                            label="¿Cómo lo haces?"
+                            options={amountMethodOptions}
+                            {...register('amountMethod')}
+                          />
+                        ) : null}
+                        <Input
+                          disabled={isSubmitting}
+                          label="¿Qué tipo de premios le das?"
+                          wrapperClassName="md:col-span-2"
+                          {...register('treats')}
+                        />
                       </div>
-                    </fieldset>
+                    </FormSection>
 
-                    <Textarea
-                      disabled={isSubmitting}
-                      label="Comentarios adicionales"
-                      rows={5}
-                      wrapperClassName="mt-6"
-                      {...register('additionalComments')}
-                    />
-                  </FormSection>
+                    <FormSection
+                      description="El objetivo queda asociado al plan elegido. Puedes matizarlo con el motivo principal."
+                      icon={Target}
+                      title="Qué buscas"
+                    >
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          error={errors.mainReason?.message}
+                          label="Motivo principal"
+                          options={mainReasonOptions}
+                          wrapperClassName="md:col-span-2"
+                          required
+                          {...register('mainReason')}
+                        />
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          error={errors.objective?.message}
+                          label="Qué te gustaría conseguir"
+                          options={objectiveOptions}
+                          wrapperClassName="md:col-span-2"
+                          required
+                          {...register('objective')}
+                        />
+                      </div>
+                    </FormSection>
+                  </>
                 ) : null}
 
                 {currentStep === 3 ? (
-	                  <FormSection
-	                    description="Revisión legal y aviso veterinario antes de enviar el cuestionario."
+                  <>
+                    <FormSection
+                      description="Campos opcionales. Si no aplica o no tienes esa información, puedes dejarlo vacío."
+                      icon={HeartPulse}
+                      title="Salud"
+                    >
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Tiene patologías diagnosticadas?"
+                          options={yesNoOptions}
+                          wrapperClassName="md:col-span-2"
+                          {...register('hasDiagnosis')}
+                        />
+                        {answers.hasDiagnosis === 'sí' ? (
+                          <Textarea
+                            disabled={isSubmitting}
+                            label="¿Cuáles?"
+                            rows={3}
+                            wrapperClassName="md:col-span-2"
+                            {...register('diagnosticConditions')}
+                          />
+                        ) : null}
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Toma medicación actualmente?"
+                          options={yesNoOptions}
+                          wrapperClassName="md:col-span-2"
+                          {...register('hasMedication')}
+                        />
+                        {answers.hasMedication === 'sí' ? (
+                          <Textarea
+                            disabled={isSubmitting}
+                            label="¿Cuál?"
+                            rows={3}
+                            wrapperClassName="md:col-span-2"
+                            {...register('medication')}
+                          />
+                        ) : null}
+                        <ChoiceGroup
+                          disabled={isSubmitting}
+                          label="¿Le han hecho alguna prueba diagnóstica reciente?"
+                          options={yesNoOptions}
+                          wrapperClassName="md:col-span-2"
+                          {...register('recentBloodwork')}
+                        />
+                        {answers.recentBloodwork === 'sí' ? (
+                          <Textarea
+                            disabled={isSubmitting}
+                            label="¿Cuál?"
+                            rows={3}
+                            wrapperClassName="md:col-span-2"
+                            {...register('recentBloodworkDetails')}
+                          />
+                        ) : null}
+                        <p className="text-sm leading-6 text-vetkathia-muted md:col-span-2">
+                          Si tienes análisis o informes, envíamelos después por email a
+                          hola@vetkathia.com. Aquí no hace falta adjuntarlos.
+                        </p>
+                      </div>
+                    </FormSection>
+
+                    <FormSection
+                      description="Marca solo lo que hayas notado."
+                      icon={ClipboardList}
+                      title="Cambios y síntomas"
+                    >
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <fieldset className="min-w-0 md:col-span-2">
+                          <legend className="text-sm font-semibold text-vetkathia-text">
+                            ¿Has notado algo de esto?
+                          </legend>
+                          <div className="mt-4 grid items-start gap-3 sm:grid-cols-2">
+                            {symptomOptions.map(({ hint, id, label }) => (
+                              <div className="grid gap-2" key={id}>
+                                <Checkbox
+                                  disabled={isSubmitting}
+                                  label={
+                                    <>
+                                      {label}
+                                      {hint ? (
+                                        <span className="block text-vetkathia-muted">{hint}</span>
+                                      ) : null}
+                                    </>
+                                  }
+                                  value={label}
+                                  {...symptomsField}
+                                />
+                                {label !== noSymptomsOption && answers.symptoms?.includes(label) ? (
+                                  <Input
+                                    aria-label={`${label}: cuéntame más`}
+                                    disabled={isSubmitting}
+                                    placeholder="Cuéntame más (opcional)"
+                                    {...register(`symptomDetails.${id}`)}
+                                  />
+                                ) : null}
+                              </div>
+                            ))}
+                          </div>
+                        </fieldset>
+                        <Textarea
+                          disabled={isSubmitting}
+                          label="Comentarios adicionales"
+                          rows={5}
+                          wrapperClassName="md:col-span-2"
+                          {...register('additionalComments')}
+                        />
+                      </div>
+                    </FormSection>
+                  </>
+                ) : null}
+
+                {currentStep === 4 ? (
+                          <FormSection
+                            description="Revisión legal y aviso veterinario antes de enviar el cuestionario."
                     icon={ShieldCheck}
                     title="Consentimientos"
                   >
@@ -755,12 +1020,12 @@ export function RequestAssessmentPage() {
                         <CreditCard
                           className="mt-0.5 h-5 w-5 shrink-0 text-vetkathia-primary-dark"
                           aria-hidden="true"
-	                        />
-	                        <p className="text-sm leading-6 text-vetkathia-muted">
-	                          Este cuestionario corresponde al servicio
+                                />
+                                <p className="text-sm leading-6 text-vetkathia-muted">
+                                  Este cuestionario corresponde al servicio
                             contratado. La información de salud del animal se
                             usará para preparar el servicio contratado.
-	                        </p>
+                                </p>
                       </div>
                     </div>
 
@@ -773,6 +1038,7 @@ export function RequestAssessmentPage() {
                             Acepto la{' '}
                             <Link
                               className="font-semibold text-vetkathia-primary-dark underline-offset-4 hover:underline"
+                              target="_blank"
                               to="/privacidad"
                             >
                               política de privacidad
@@ -854,6 +1120,9 @@ export function RequestAssessmentPage() {
 
                   {currentStep < formSteps.length - 1 ? (
                     <Button
+                      // Claves distintas: si React reutiliza el botón, el clic en
+                      // «Continuar» acaba enviando el formulario.
+                      key="next"
                       className="sm:w-auto"
                       fullWidth
                       onClick={handleNextStep}
@@ -866,6 +1135,7 @@ export function RequestAssessmentPage() {
                     </Button>
                   ) : (
                     <Button
+                      key="submit"
                       className="sm:w-auto"
                       fullWidth
                       disabled={isFormEndpointMissing || isSubmitting}
@@ -873,7 +1143,7 @@ export function RequestAssessmentPage() {
                       size="lg"
                       type="submit"
                     >
-	                      Enviar cuestionario nutricional
+                              Enviar cuestionario nutricional
                     </Button>
                   )}
                 </div>
@@ -891,8 +1161,8 @@ export function RequestAssessmentPage() {
                   <p className="text-sm font-semibold text-vetkathia-primary-dark">
                     Guía del proceso
                   </p>
-	                  <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
-	                    Después de enviar
+                          <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-[-0.03em] leading-tight text-vetkathia-text">
+                            Después de enviar
                   </h2>
                 </div>
               </div>
@@ -917,14 +1187,14 @@ export function RequestAssessmentPage() {
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-vetkathia-border bg-vetkathia-surface text-vetkathia-primary-dark">
                 <CreditCard className="h-5 w-5" aria-hidden="true" />
               </span>
-	              <h2 className="mt-4 font-sans text-xl font-semibold leading-tight text-vetkathia-text">
-	                Valoración inicial reservada
-	              </h2>
-	              <p className="mt-3 leading-7 text-vetkathia-muted">
-	                Estás completando el cuestionario posterior a la reserva de
-	                tu videocita de valoración. Kathia validará manualmente la
-	                reserva antes de revisar el caso.
-	              </p>
+                      <h2 className="mt-4 font-sans text-xl font-semibold leading-tight text-vetkathia-text">
+                        Valoración inicial reservada
+                      </h2>
+                      <p className="mt-3 leading-7 text-vetkathia-muted">
+                        Estás completando el cuestionario posterior a la reserva de
+                        tu videocita de valoración. Kathia validará manualmente la
+                        reserva antes de revisar el caso.
+                      </p>
             </Card>
           </aside>
         </Container>
@@ -957,7 +1227,7 @@ function ProcessBar({ currentStep }: { currentStep: number }) {
           style={{ width: `${((currentStep + 1) / formSteps.length) * 100}%` }}
         />
       </div>
-      <ol className="grid grid-cols-4 gap-1.5">
+      <ol className="grid grid-cols-5 gap-1.5">
         {formSteps.map((step, index) => {
           const isCurrent = index === currentStep
           const isComplete = index < currentStep
@@ -977,7 +1247,7 @@ function ProcessBar({ currentStep }: { currentStep: number }) {
               >
                 {index + 1}
               </span>
-              <span className="text-[0.68rem] font-semibold leading-tight text-vetkathia-muted min-[390px]:text-xs">
+              <span className="sr-only text-xs font-semibold leading-tight text-vetkathia-muted sm:not-sr-only">
                 {step.title}
               </span>
             </li>

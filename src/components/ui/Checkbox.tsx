@@ -34,7 +34,7 @@ export function Checkbox({
           aria-describedby={describedBy}
           aria-invalid={Boolean(error)}
           className={cn(
-            'mt-1 h-6 w-6 rounded border-vetkathia-border text-vetkathia-primary accent-vetkathia-primary',
+            'h-6 w-6 shrink-0 rounded border-vetkathia-border text-vetkathia-primary accent-vetkathia-primary',
             'focus:outline-none focus:ring-4 focus:ring-vetkathia-primary-dark/25',
             'disabled:cursor-not-allowed disabled:opacity-60',
             className,

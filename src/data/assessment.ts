@@ -26,16 +26,49 @@ export const objectiveOptions = [
   'Plan con acompañamiento',
 ]
 
-export const symptomOptions = [
-  'Vómitos',
-  'Diarreas',
-  'Estreñimiento',
-  'Picores',
-  'Dolor o movilidad',
-  'Cambios de apetito',
-  'Cambios de peso',
-  'Más sed u orina',
-  'Ninguno relevante',
+export const yesNoOptions = [
+  { label: 'Sí', value: 'sí' },
+  { label: 'No', value: 'no' },
+]
+
+export const homeOptions = ['Piso', 'Casa', 'Exterior', 'Otro']
+
+export const mealTimeOptions = ['Mañana', 'Mediodía', 'Noche', 'Todo el día']
+
+export const amountMethodOptions = ['Vaso medidor', 'Pesándolo', 'A ojo']
+
+export const noSymptomsOption = 'Ninguno relevante'
+
+// `id` es la clave del detalle en `symptomDetails`; no puede llevar puntos ni espacios.
+export const symptomOptions: { hint?: string; id: string; label: string }[] = [
+  { id: 'peso', label: 'Cambios en el peso' },
+  { id: 'apetito', label: 'Cambios en el apetito' },
+  { id: 'agua', label: 'Cambios en el consumo de agua' },
+  { id: 'comportamiento', label: 'Cambios de comportamiento' },
+  { id: 'sueno', label: 'Cambios en el sueño' },
+  {
+    hint: 'manchas, enrojecimiento, olor',
+    id: 'piel',
+    label: 'Problemas en la piel',
+  },
+  {
+    hint: 'brillo, pérdida, seborrea, olor',
+    id: 'pelaje',
+    label: 'Problemas en el pelaje',
+  },
+  { id: 'picor', label: 'Picor (prurito)' },
+  {
+    hint: 'sarro, mal aliento, gingivitis, caída de dientes',
+    id: 'boca',
+    label: 'Problemas bucales',
+  },
+  { id: 'vomitos', label: 'Vómitos' },
+  { id: 'diarreas', label: 'Diarreas' },
+  { id: 'estrenimiento', label: 'Estreñimiento' },
+  { id: 'flatulencias', label: 'Flatulencias' },
+  { id: 'orina', label: 'Problemas en la orina' },
+  { id: 'movilidad', label: 'Dolor o movilidad' },
+  { id: 'ninguno', label: noSymptomsOption },
 ]
 
 export const nextSteps = [
