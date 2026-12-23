@@ -213,9 +213,9 @@ function HowIWork() {
         <div className="-mx-3 mt-14 overflow-hidden rounded-[2rem] bg-vetkathia-surface sm:mx-0 lg:mt-20 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:rounded-[2.5rem]">
           <img
             alt="Kathia sujetando un cuenco de comida casera junto a un perro"
-            className="aspect-[4/3] w-full object-cover object-[50%_30%] lg:aspect-auto lg:h-full"
+            className="aspect-[4/5] w-full object-cover object-[50%_8%] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
             decoding="async"
-            height="900"
+            height="1125"
             loading="lazy"
             sizes="(min-width: 1024px) 26rem, 100vw"
             src="/images/kathia-perro-480.webp"
