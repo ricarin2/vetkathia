@@ -16,6 +16,10 @@ const internalOnlySectionTitles = new Set(['Datos pendientes de confirmación'])
 
 const contactEmail = 'hola@vetkathia.com'
 
+// Solo en las condiciones: la ley de consumidores exige un teléfono (arts. 21.3 y 97.1.c).
+// El seguimiento sigue siendo solo por email (Ricardo, 23/12/2026).
+const contactPhone = '+34 680 548 718'
+
 const responsible = [
   `Titular de la web y de los servicios: Kathia Sovero Silva Santisteban, veterinaria colegiada n.º 6552476, que presta los servicios a título individual con el nombre comercial VetKathia.`,
   `NIF: 51236112R.`,
@@ -185,7 +189,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       'Condiciones para contratar los servicios online de VetKathia. Al reservar y pagar, las aceptas.',
     sections: [
       {
-        content: responsible,
+        content: `${responsible} Teléfono: ${contactPhone}, para información antes de contratar y reclamaciones. El seguimiento de los planes se hace solo por email.`,
         title: 'Responsable',
       },
       {
@@ -214,17 +218,17 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Si cancelas con al menos 2 días laborables de antelación, te devolvemos el importe completo a la misma tarjeta. Si cancelas más tarde o no te conectas a la cita, y ya no estás en plazo de desistimiento, no se devuelve el precio de la valoración, porque ese hueco queda reservado para ti; si habías pagado un plan, te devolvemos la diferencia. Si algo de lo entregado no se ajusta a lo contratado, dínoslo: lo corregimos o te devolvemos la parte que corresponda. Nada de esto limita los derechos que te da la ley como consumidor.',
+          'Si cancelas con al menos 2 días laborables de antelación, te devolvemos el importe completo a la misma tarjeta. Si cancelas más tarde o no te conectas a la cita, pierdes el importe pagado, también si habías reservado un plan: ese hueco queda reservado solo para ti y Kathia prepara tu caso antes de la videollamada. Hay dos excepciones: que sigas en plazo de desistimiento y lo ejerzas, o que no pudieras avisar ni asistir por una causa de fuerza mayor que puedas justificar. Si algo de lo entregado no se ajusta a lo contratado, dínoslo: lo corregimos o te devolvemos la parte que corresponda. Nada de esto limita los derechos que te da la ley como consumidor.',
         title: 'Política de reembolso',
       },
       {
         content:
-          `Como consumidor tienes derecho a desistir del contrato en 14 días naturales desde el día en que reservas y pagas, sin dar motivos y sin penalización. Si más tarde pagas la diferencia de un plan, ese pago tiene su propio plazo de 14 días. Para desistir basta con que nos lo comuniques antes de que acabe el plazo con una declaración clara, por email a ${contactEmail} o por correo postal a la dirección de arriba. Puedes usar el formulario del apartado siguiente, pero no es obligatorio.\n\nTe devolveremos todo lo pagado en un máximo de 14 días naturales desde que nos lo comuniques, con el mismo medio de pago y sin gastos para ti.\n\nSi quieres que el servicio empiece antes de que acaben los 14 días, te pedimos que lo solicites expresamente al contratar, marcando la casilla correspondiente. En ese caso, si desistes con el servicio ya empezado, pagas solo la parte ya prestada, en proporción al precio total. Si desistes antes de la videollamada, te devolvemos todo. Cuando el servicio se ha prestado por completo, pierdes el derecho de desistimiento: en la Valoración Nutricional, al terminar la videollamada; en el Plan Personalizado, al recibir el menú en PDF; en los planes con seguimiento, al terminar el mes de seguimiento.`,
+          `Como consumidor tienes derecho a desistir del contrato en 14 días naturales desde el día en que reservas y pagas, sin dar motivos y sin penalización. Si más tarde pagas la diferencia de un plan, ese pago tiene su propio plazo de 14 días. Para desistir basta con que nos lo comuniques antes de que acabe el plazo con una declaración clara, por email a ${contactEmail} o por correo postal a la dirección de arriba. Puedes usar el formulario del apartado siguiente, pero no es obligatorio.\n\nTe devolveremos todo lo pagado en un máximo de 14 días naturales desde que nos lo comuniques, con el mismo medio de pago y sin gastos para ti.\n\nSi quieres que el servicio empiece antes de que acaben los 14 días, debes solicitarlo expresamente al contratar, marcando la casilla correspondiente. Si no lo solicitas, la videollamada se hará cuando acabe ese plazo. El servicio empieza cuando Kathia comienza a preparar tu caso con el cuestionario que nos envías; la videollamada y la elaboración del plan también forman parte de él. Si desistes con el servicio ya empezado, pagas la parte ya prestada hasta ese momento, en proporción al precio total, y te devolvemos el resto. Si desistes antes de que empiece, te devolvemos todo. Cuando el servicio se ha prestado por completo, pierdes el derecho de desistimiento: en la Valoración Nutricional, al terminar la videollamada; en el Plan Personalizado, al recibir el menú en PDF; en los planes con seguimiento, al terminar el mes de seguimiento.`,
         title: 'Derecho de desistimiento',
       },
       {
         content:
-          `Copia este texto en un email solo si quieres desistir del contrato:\n\nA la atención de Kathia Sovero Silva Santisteban (VetKathia), Calle Isla de Tavira 12, 9.º B, 28035 Madrid, ${contactEmail}:\nPor la presente le comunico que desisto de mi contrato de prestación del siguiente servicio: (servicio contratado).\nContratado el: (fecha).\nNombre del consumidor: (tu nombre).\nDomicilio del consumidor: (tu dirección).\nFecha: (fecha de hoy).\nFirma: (solo si lo envías en papel).`,
+          `Copia este texto en un email solo si quieres desistir del contrato:\n\nA la atención de Kathia Sovero Silva Santisteban (VetKathia), Calle Isla de Tavira 12, 9.º B, 28035 Madrid, ${contactPhone}, ${contactEmail}:\nPor la presente le comunico que desisto de mi contrato de prestación del siguiente servicio: (servicio contratado).\nContratado el: (fecha).\nNombre del consumidor: (tu nombre).\nDomicilio del consumidor: (tu dirección).\nFecha: (fecha de hoy).\nFirma: (solo si lo envías en papel).`,
         title: 'Modelo de formulario de desistimiento',
       },
       {
@@ -242,7 +246,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
         title: 'No urgencias veterinarias',
       },
       {
-        content: `Si tienes una queja, escríbenos a ${contactEmail} o a la dirección postal de arriba. Te confirmaremos por escrito que la hemos recibido y te responderemos en un máximo de 10 días. Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que te reconozca la ley de tu país de residencia como consumidor.`,
+        content: `Si tienes una queja, escríbenos a ${contactEmail} o a la dirección postal de arriba, o llama al ${contactPhone}. Te confirmaremos por escrito que la hemos recibido y te responderemos en un máximo de 10 días. Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que te reconozca la ley de tu país de residencia como consumidor.`,
         title: 'Reclamaciones y ley aplicable',
       },
     ],
