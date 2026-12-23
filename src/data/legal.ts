@@ -79,7 +79,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
+          'Tratamos los datos que nos das al reservar, al rellenar el cuestionario, al hacer el test gratuito o al escribirnos: nombre, email, teléfono si lo indicas, país, y los datos de tu perro o gato (especie, edad, peso, microchip, dónde vive, con qué animales convive, actividad, alimentación, salud, análisis e informes que quieras compartir). No pedimos datos de salud de personas. Los datos de pago los recoge directamente la pasarela de pago de Cal.com; VetKathia no los ve ni los guarda.',
         title: 'Qué datos tratamos',
       },
       {
