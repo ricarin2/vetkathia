@@ -569,7 +569,7 @@ export function HomePage() {
       <SEOHead
         canonicalPath="/"
         description={`Valoración online de 60 min con Kathia, veterinaria colegiada: ${valuationPrice}. Revisa la alimentación de tu perro o gato, también senior. Planes desde ${cheapestPlan.price}.`}
-        title="Nutrición veterinaria online para perros y gatos | VetKathia"
+        title="Veterinaria nutricionista online para perros y gatos | VetKathia"
       />
       <StructuredData
         data={createHomeStructuredData(
