@@ -124,7 +124,6 @@ export const integrations = {
   siteUrl: import.meta.env.VITE_SITE_URL ?? '',
   stripeConfigured: readBooleanFlag(import.meta.env.VITE_STRIPE_CONFIGURED),
   stripePaymentLinks,
-  youtubeUrl: import.meta.env.VITE_YOUTUBE_URL ?? '',
 }
 
 export function getIntegrationStatus() {

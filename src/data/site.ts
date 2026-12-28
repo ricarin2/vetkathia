@@ -94,14 +94,10 @@ export const siteConfig: {
       href: 'https://www.tiktok.com/@vetkathia',
       label: 'TikTok',
     },
-    ...(integrations.youtubeUrl.trim()
-      ? [
-          {
-            href: integrations.youtubeUrl.trim(),
-            label: 'YouTube' as const,
-          },
-        ]
-      : []),
+    {
+      href: 'https://www.youtube.com/@VetKathia',
+      label: 'YouTube',
+    },
   ],
   reviewProfileUrls: ['https://es.trustpilot.com/review/vetkathia.com'],
   newsletter: {
