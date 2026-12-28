@@ -3,6 +3,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vetkathia.vercel.app"
+        }
+      ],
+      "destination": "https://www.vetkathia.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -42,7 +53,7 @@
       ]
     },
     {
-      "source": "/(contratar|checkout|gracias|solicitar-valoracion|pago-completado|pago-cancelado|spa)",
+      "source": "/(contratar|checkout|gracias|solicitar-valoracion|pago-completado|pago-cancelado|spa|desistir)",
       "headers": [
         {
           "key": "X-Robots-Tag",
