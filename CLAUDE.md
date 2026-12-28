@@ -1,7 +1,7 @@
 # CLAUDE.md — VetKathia
 
 Web de VetKathia: nutrición natural veterinaria 100 % online para perros y gatos (España).
-Live: https://www.vetkathia.com/ (también responde en https://vetkathia.vercel.app) · Repo: `ricarin2/vetkathia`, rama `main`.
+Live: https://www.vetkathia.com/ (https://vetkathia.vercel.app redirige aquí, ver `vercel.json`) · Repo: `ricarin2/vetkathia`, rama `main`.
 
 Lee también `README.md` (setup, variables, estructura) y `DESIGN.md` (sistema visual).
 `AGENTS.md` está desactualizado (pagos, reserva, tono y colores): no lo uses como fuente. El flujo
