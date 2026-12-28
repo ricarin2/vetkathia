@@ -98,6 +98,10 @@ export const siteConfig: {
       href: 'https://www.youtube.com/@VetKathia',
       label: 'YouTube',
     },
+    {
+      href: 'https://www.facebook.com/vetkathia',
+      label: 'Facebook',
+    },
   ],
   reviewProfileUrls: ['https://es.trustpilot.com/review/vetkathia.com'],
   newsletter: {
