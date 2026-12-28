@@ -111,7 +111,7 @@ export const plans: Plan[] = [
       'Todo lo del Plan Personalizado, y además:',
       'Calendario de 14 días para cambiar de comida poco a poco (transición)',
       'Diario para apuntar su apetito y sus heces, que reviso los días 3, 7 y 14',
-      '1 mes de seguimiento solo por email, de lunes a viernes de 10:00 a 19:00',
+      '1 mes de seguimiento solo por email',
       'Hasta 2 cambios del menú si no le sienta bien',
     ],
     key: 'accompaniment',
@@ -201,7 +201,7 @@ export const twoPetsNote =
 /** Límites del mes de seguimiento (decisión de Ricardo, 16/12/2026). */
 export const followUpRules = [
   'El mes empieza el día que recibes el PDF y dura 30 días naturales.',
-  'Respondo en 1 día laborable, de lunes a viernes de 10:00 a 19:00.',
+  'Respondo en 1 día laborable.',
   'Los días 3, 7 y 14 me mandas el diario y una foto de las heces en un solo email.',
   'El resto de días, agrupa tus dudas en un email al día.',
   'Incluye hasta 2 cambios del menú.',
