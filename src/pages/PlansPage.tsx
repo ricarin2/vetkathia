@@ -41,7 +41,7 @@ export function PlansPage() {
     <>
       <SEOHead
         canonicalPath="/planes"
-        description={`Valoración online de 60 min: ${valuationPrice}. Plan con la valoración incluida: ${personalized.price} o ${accompaniment.price} con 1 mes de seguimiento; con patología, ${pathologyMild.price} o ${pathologyComplex.price}. Precio por animal.`}
+        description={`Precios de nutrición veterinaria online por animal: valoración, ${valuationPrice}; planes con valoración incluida, ${personalized.price} y ${accompaniment.price}; con patología, ${pathologyMild.price} o ${pathologyComplex.price}.`}
         title="Precios de nutrición veterinaria online | VetKathia"
       />
       <StructuredData

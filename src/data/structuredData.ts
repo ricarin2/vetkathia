@@ -25,11 +25,11 @@ export const aboutPageDescription = `Soy Kathia Sovero, veterinaria colegiada en
 
 /** Meta description de /casos, igual en el JSON-LD de la página. */
 export const casesPageDescription =
-  'Historias compartidas con permiso por familias que revisaron con Kathia la alimentación de su perro o gato. Cada caso es distinto: no son una garantía de resultado.'
+  'Digestión sensible, control de peso o una gata senior que bebía poco: historias de perros y gatos contadas con permiso. No garantizan resultados.'
 
 /** Meta description de la calculadora de edad, igual en el JSON-LD de la página. */
 export const petAgePageDescription =
-  'Calcula gratis la edad de tu perro (según su peso) o de tu gato en años humanos, con su etapa de vida y qué vigilar en su comida. Basada en estudios, con fuentes.'
+  'Calcula gratis cuántos años humanos tiene tu perro o gato. Con tabla de edades por especie y peso, etapa de vida y consejos con sus fuentes citadas.'
 
 type StructuredDataNode = Record<string, unknown>
 
@@ -399,7 +399,7 @@ export function createFaqPageStructuredData(
       { name: 'FAQ', path: '/faq' },
     ],
     description:
-      'Dudas frecuentes sobre nutrición veterinaria online para perros y gatos: dieta cocinada, BARF, mixta, seniors, transición, pago y límites del servicio.',
+      '¿Es solo BARF? ¿También para gatos? ¿Cuánto tarda el plan? Respuestas sobre la consulta online de nutrición veterinaria: pagos, plazos, citas y límites.',
     faqItems,
     name: 'Preguntas frecuentes sobre nutrición veterinaria online | VetKathia',
     path: '/faq',
