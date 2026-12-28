@@ -366,7 +366,7 @@ export function createHomeStructuredData(
     description:
       'Nutrición veterinaria online para perros y gatos, también senior. Valoración de 60 minutos por videollamada con Kathia, veterinaria nutricionista.',
     faqItems,
-    name: 'Nutrición veterinaria online para perros y gatos | VetKathia',
+    name: 'Veterinaria nutricionista online para perros y gatos | VetKathia',
     path: '/',
   })
 }
