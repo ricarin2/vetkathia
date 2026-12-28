@@ -14,7 +14,7 @@ export function FaqPage() {
     <>
       <SEOHead
         canonicalPath="/faq"
-        description="Dudas frecuentes sobre nutrición veterinaria online para perros y gatos: dieta cocinada, BARF, mixta, seniors, transición, pago y límites del servicio."
+        description="¿Es solo BARF? ¿También para gatos? ¿Cuánto tarda el plan? Respuestas sobre la consulta online de nutrición veterinaria: pagos, plazos, citas y límites."
         title="Preguntas frecuentes sobre nutrición veterinaria online | VetKathia"
       />
       <StructuredData
