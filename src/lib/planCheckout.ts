@@ -1,3 +1,4 @@
+import { pathologyPlans, plans } from '../data/plans'
 import { getIntegrationStatus } from './integrations'
 
 export type PlanKey = 'valuation' | 'personalized' | 'accompaniment'
@@ -24,16 +25,21 @@ export function getPlanKeyFromName(planName: string): PlanKey {
   return planKeysByName[planName] ?? 'valuation'
 }
 
-export function getSelectedPlan(searchPlan: string | null): PlanKey | null {
-  if (
-    searchPlan === 'valuation' ||
-    searchPlan === 'personalized' ||
-    searchPlan === 'accompaniment'
-  ) {
-    return searchPlan
-  }
+/**
+ * Servicios que se pueden haber reservado antes del cuestionario. La clave es la del
+ * enlace de cada evento de Cal.com: /solicitar-valoracion?plan=<clave>&source=calcom.
+ */
+export const bookedServices: { key: string; name: string }[] = [
+  ...plans.map(({ key, name }) => ({ key, name })),
+  ...pathologyPlans.map(({ key, name }) => ({ key, name: `Plan con ${name.toLowerCase()}` })),
+]
 
-  return null
+export function getBookedService(planKey: string | null) {
+  return bookedServices.find(({ key }) => key === planKey) ?? null
+}
+
+export function getBookedServiceKey(serviceName: string) {
+  return bookedServices.find(({ name }) => name === serviceName)?.key ?? ''
 }
 
 export function isCheckoutConfigured() {

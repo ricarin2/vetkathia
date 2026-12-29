@@ -54,7 +54,7 @@ export const assessmentSchema = z.object({
   last_touch_timestamp: z.string().trim().optional(),
   medication: z.string().trim().optional(),
   msclkid: z.string().trim().optional(),
-  objective: requiredText('Selecciona el objetivo del cuestionario.'),
+  objective: requiredText('Selecciona qué has reservado.'),
   petName: requiredText('Indica el nombre del animal.'),
   phone: requiredText('Indica tu teléfono.').min(
     6,

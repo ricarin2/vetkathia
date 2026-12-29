@@ -220,7 +220,8 @@ STRIPE_PRICE_ACCOMPANIMENT=
 - `VITE_CAL_COM_ENABLED` y `VITE_CAL_COM_BOOKING_URL`: activan el único
   evento de Cal.com para la valoración inicial de 60 minutos. El evento debe
   cobrar el precio de la valoración con tarjeta y redirigir a
-  `/solicitar-valoracion?plan=valuation&source=calcom` tras la reserva.
+  `/solicitar-valoracion?plan=valuation&source=calcom` tras la reserva. En los planes, `plan` es
+  `personalized`, `accompaniment`, `pathology-mild` o `pathology-complex`.
 - `VITE_CALENDLY_ENABLED`: activa la agenda online cuando vale `true`.
 - `VITE_CALENDLY_URL_VALUATION`, `VITE_CALENDLY_URL_PERSONALIZED` y
   `VITE_CALENDLY_URL_ACCOMPANIMENT`: URLs públicas de Calendly por plan.

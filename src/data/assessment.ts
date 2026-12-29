@@ -20,12 +20,6 @@ export const mainReasonOptions = [
   'Otro',
 ]
 
-export const objectiveOptions = [
-  'Valoración inicial',
-  'Plan personalizado',
-  'Plan con acompañamiento',
-]
-
 export const yesNoOptions = [
   { label: 'Sí', value: 'sí' },
   { label: 'No', value: 'no' },
@@ -75,7 +69,7 @@ export const nextSteps = [
   'Revisaré la información enviada.',
   'Si falta algún dato importante, te lo pediré.',
   'Prepararé la videollamada con tu caso ya revisado.',
-  'En la videollamada te diré qué cambiar primero y si necesita un plan completo.',
+  'En la videollamada te diré qué cambiar primero y, si solo reservaste la valoración, si necesita un plan.',
   'Si detecto signos que requieren atención clínica presencial, te lo indicaré.',
 ]
 
