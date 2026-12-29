@@ -1,5 +1,13 @@
 export const aboutCredentials = {
-  education: [],
+  // Denominación de la página del programa (raquelpavo.com/posgrado-ncv, 29/12/2026).
+  // 20 ECTS: es un posgrado con título de Experto Universitario, no lo llames «máster».
+  degree: 'Veterinaria por la Universidad Alfonso X el Sabio',
+  postgraduate: {
+    name: 'Posgrado en Nutrición Clínica Veterinaria',
+    title:
+      'Experto Universitario en Nutrición Clínica Veterinaria y Alimentación Natural para Perros y Gatos',
+    university: 'Universidad Europea Miguel de Cervantes',
+  },
   focus: 'Nutrición natural para perros y gatos',
   licenseNumber: '2809556',
   publicExperience: '',

@@ -46,7 +46,7 @@ Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicion
 
 ## Flujo prioritario
 
-`Botón «Reservar valoración» (BookingButton) o «Reservar plan» → Cal.com directo (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=valuation&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → enlace de pago de la diferencia por email (Cal.com o PayPal manual)`
+`Botón «Reservar valoración» (BookingButton) o «Reservar plan» → Cal.com directo (evento 60 min, pago con tarjeta) → /solicitar-valoracion?plan=<valuation|personalized|accompaniment|pathology-mild|pathology-complex>&source=calcom → cuestionario Formspree (≥ 24 h antes) → /gracias → videocita → recomendación manual → enlace de pago de la diferencia por email (Cal.com o PayPal manual)`
 
 Prioridades: 1) que el flujo funcione sin falsos éxitos, 2) conversión, 3) SEO/AEO, 4) analítica,
 5) escalabilidad (CRM, área privada) solo tras validar.

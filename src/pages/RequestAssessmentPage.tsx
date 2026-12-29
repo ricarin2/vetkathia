@@ -34,7 +34,6 @@ import {
   mealTimeOptions,
   nextSteps,
   noSymptomsOption,
-  objectiveOptions,
   symptomOptions,
   yesNoOptions,
 } from '../data/assessment'
@@ -56,7 +55,7 @@ import {
 import { submitAssessment } from '../lib/submitAssessment'
 import { getTrafficAttribution } from '../lib/trafficAttribution'
 import { getIntegrationStatus, integrations } from '../lib/integrations'
-import { getSelectedPlan, planLabels, type PlanKey } from '../lib/planCheckout'
+import { bookedServices, getBookedService, getBookedServiceKey } from '../lib/planCheckout'
 import { SEOHead } from '../components/common/SEOHead'
 import {
   Badge,
@@ -184,14 +183,6 @@ function getCaseSelectorDefaults(searchParams: URLSearchParams) {
   } satisfies Partial<AssessmentFormValues>
 }
 
-function getObjectiveForPlan(plan: PlanKey | null) {
-  if (plan === 'valuation') return 'Valoración inicial'
-  if (plan === 'personalized') return 'Plan personalizado'
-  if (plan === 'accompaniment') return 'Plan con acompañamiento'
-
-  return ''
-}
-
 function getStepIndexForField(field: string) {
   const stepIndex = formSteps.findIndex((step) =>
     step.fields.includes(field as FieldPath<AssessmentFormValues>),
@@ -214,9 +205,12 @@ function scrollAndFocusField(field: string) {
 export function RequestAssessmentPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const queryPlan = getSelectedPlan(searchParams.get('plan'))
-  const selectedPlan = queryPlan ? 'valuation' : null
-  const selectedPlanLabel = selectedPlan ? planLabels[selectedPlan] : ''
+  const bookedService = getBookedService(searchParams.get('plan'))
+  const selectedPlan = bookedService?.key ?? null
+  const selectedPlanLabel = bookedService?.name ?? ''
+  // plan=valuation no se da por hecho: ha sido el enlace común de todos los eventos de
+  // Cal.com, así que la persona marca lo que reservó. Los demás enlaces lo traen marcado.
+  const knownService = selectedPlan === 'valuation' ? '' : selectedPlanLabel
   const canUseDevBypass = import.meta.env.DEV
   const hasCalComReturn = searchParams.get('source') === 'calcom'
   const calendlyScheduled = false
@@ -256,7 +250,7 @@ export function RequestAssessmentPage() {
       ...caseSelectorDefaults,
       calendlyScheduled,
       checkoutPlan: selectedPlan ?? '',
-      objective: getObjectiveForPlan(selectedPlan),
+      objective: knownService,
       selectedPlan: selectedPlan ?? '',
       stripeSessionId: '',
     },
@@ -390,7 +384,12 @@ export function RequestAssessmentPage() {
     },
   })
 
-  const onSubmit = handleSubmit(async (values, event) => {
+  const onSubmit = handleSubmit(async (formValues, event) => {
+    // El plan que cuenta es el que la persona marca, no el del enlace.
+    const values = {
+      ...formValues,
+      selectedPlan: getBookedServiceKey(formValues.objective) || formValues.selectedPlan,
+    }
     const honeypot = event?.target instanceof HTMLFormElement
       ? String(new FormData(event.target).get('_gotcha') ?? '')
       : ''
@@ -411,7 +410,7 @@ export function RequestAssessmentPage() {
         last_touch_landing_page: values.last_touch_landing_page,
         last_touch_timestamp: values.last_touch_timestamp,
         msclkid: values.msclkid,
-        planKey: selectedPlan ?? values.selectedPlan,
+        planKey: values.selectedPlan,
         referrer: values.referrer,
         selectedPlan: values.selectedPlan,
         stripeSessionId: values.stripeSessionId,
@@ -427,7 +426,7 @@ export function RequestAssessmentPage() {
       // El estado de navegación es la prueba de envío: entrar a /gracias
       // directamente no muestra un falso "recibido".
       navigate(
-        `/gracias?questionnaire=sent&plan=${selectedPlan ?? values.selectedPlan}`,
+        `/gracias?questionnaire=sent&plan=${values.selectedPlan}`,
         { state: { questionnaireSent: true } },
       )
     } catch (error) {
@@ -854,7 +853,7 @@ export function RequestAssessmentPage() {
                     </FormSection>
 
                     <FormSection
-                      description="El objetivo queda asociado al plan elegido. Puedes matizarlo con el motivo principal."
+                      description="Lo que has reservado y el motivo principal de la consulta."
                       icon={Target}
                       title="Qué buscas"
                     >
@@ -871,8 +870,8 @@ export function RequestAssessmentPage() {
                         <ChoiceGroup
                           disabled={isSubmitting}
                           error={errors.objective?.message}
-                          label="Qué te gustaría conseguir"
-                          options={objectiveOptions}
+                          label="¿Qué has reservado?"
+                          options={bookedServices.map(({ name }) => name)}
                           wrapperClassName="md:col-span-2"
                           required
                           {...register('objective')}
@@ -1196,12 +1195,12 @@ export function RequestAssessmentPage() {
                 <CreditCard className="h-5 w-5" aria-hidden="true" />
               </span>
                       <h2 className="mt-4 font-sans text-xl font-semibold leading-tight text-vetkathia-text">
-                        Valoración inicial reservada
+                        {knownService ? `Tu reserva: ${knownService}` : 'Tu reserva'}
                       </h2>
                       <p className="mt-3 leading-7 text-vetkathia-muted">
-                        Estás completando el cuestionario posterior a la reserva de
-                        tu videocita de valoración. Kathia validará manualmente la
-                        reserva antes de revisar el caso.
+                        Este cuestionario se rellena después de reservar, para preparar
+                        la videollamada. Kathia comprobará tu reserva antes de revisar
+                        el caso.
                       </p>
             </Card>
           </aside>

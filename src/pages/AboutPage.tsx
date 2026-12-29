@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   BadgeCheck,
+  BookOpen,
   Cat,
   ClipboardList,
   Dog,
@@ -19,6 +20,7 @@ import { Link } from 'react-router'
 import {
   aboutApproach,
   aboutCaseTypes,
+  aboutCredentials,
   aboutLimits,
   aboutTrustPillars,
   kathiaProfile,
@@ -130,11 +132,18 @@ function Hero() {
 /* ---------- 2. Datos verificables ---------- */
 
 function Credentials() {
-  const items: Array<{ icon: LucideIcon; label: string; value: string }> = [
+  const { postgraduate } = aboutCredentials
+  const items: Array<{ detail?: string; icon: LucideIcon; label: string; value: string }> = [
     {
       icon: GraduationCap,
       label: 'Formación',
-      value: 'Veterinaria por la Universidad Alfonso X el Sabio',
+      value: aboutCredentials.degree,
+    },
+    {
+      detail: `${postgraduate.title} · ${postgraduate.university}`,
+      icon: BookOpen,
+      label: 'Formación en nutrición',
+      value: postgraduate.name,
     },
     ...(kathiaProfile.collegiateNumber
       ? [
@@ -163,13 +172,20 @@ function Credentials() {
         <h2 className="text-center text-2xl font-extrabold tracking-[-0.02em] text-vetkathia-text sm:text-3xl lg:text-left" id="datos">
           Quién te atiende
         </h2>
-        <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4 lg:gap-8">
-          {items.map(({ icon, label, value }) => (
+        <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-5 lg:gap-6">
+          {items.map(({ detail, icon, label, value }) => (
             <div className="flex items-start gap-4 lg:flex-col lg:gap-3" key={label}>
               <IconCircle icon={icon} tone="ring" />
               <div>
                 <dt className="text-sm text-vetkathia-muted">{label}</dt>
-                <dd className="font-semibold leading-6 text-vetkathia-text">{value}</dd>
+                <dd className="font-semibold leading-6 text-vetkathia-text">
+                  {value}
+                  {detail ? (
+                    <span className="mt-1 block text-sm font-normal leading-5 text-vetkathia-muted">
+                      {detail}
+                    </span>
+                  ) : null}
+                </dd>
               </div>
             </div>
           ))}

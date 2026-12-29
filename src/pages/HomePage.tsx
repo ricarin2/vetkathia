@@ -17,7 +17,7 @@ import { SEOHead } from '../components/common/SEOHead'
 import { PlanCards } from '../components/sections/PlanCards'
 import { TestimonialsSection } from '../components/sections/TestimonialsSection'
 import { Accordion } from '../components/ui'
-import { aboutTrustPillars, kathiaProfile } from '../data/about'
+import { aboutCredentials, aboutTrustPillars, kathiaProfile } from '../data/about'
 import { homeFaq } from '../data/home'
 import { createHomeStructuredData } from '../data/structuredData'
 import { trackCTAClick, trackFAQOpen, trackViewHome } from '../lib/analytics'
@@ -425,7 +425,11 @@ function Guide() {
   const credentials: { label: string; value: string }[] = [
     {
       label: 'Formación',
-      value: 'Veterinaria por la Universidad Alfonso X el Sabio',
+      value: aboutCredentials.degree,
+    },
+    {
+      label: 'Formación en nutrición',
+      value: `${aboutCredentials.postgraduate.name} · ${aboutCredentials.postgraduate.university}`,
     },
     ...(kathiaProfile.collegiateNumber
       ? [

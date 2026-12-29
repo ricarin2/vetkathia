@@ -14,16 +14,15 @@ export type TestimonialCase = {
   photoSrc?: string
   photoAlt?: string
   hasConsent: boolean
-  consentNotes?: string
 }
 
+// Este archivo se descarga con la web y el repositorio es público: aquí solo van casos con
+// permiso de la familia, sin notas internas ni casos pendientes de permiso.
 export const testimonialCases: TestimonialCase[] = [
   {
     approach:
       'Se revisó la alimentación de partida y se planteó una alternativa nutricional más tolerable para su caso.',
     caseType: 'Digestión sensible',
-    consentNotes:
-      'Permiso aportado por la familia para publicar la historia.',
     context:
       'Su familia buscaba una alternativa porque no toleraba bien distintos piensos.',
     guardianLabel: 'Liz J. · Tutora de Tirma',
@@ -46,8 +45,6 @@ export const testimonialCases: TestimonialCase[] = [
     approach:
       'Se revisó la alimentación previa y se trabajó una dieta cocinada adaptada al caso.',
     caseType: 'Diarreas recurrentes',
-    consentNotes:
-      'Permiso aportado por la familia. Se publica como resumen porque el texto original menciona otro nombre profesional.',
     context:
       'Caso con problemas digestivos asociados a distintos piensos antes de revisar la alimentación.',
     guardianLabel: 'Alberto A. · Tutor de Thunder',
@@ -69,14 +66,12 @@ export const testimonialCases: TestimonialCase[] = [
     approach:
       'Se ofreció orientación nutricional para que la familia pudiera tomar decisiones con más seguridad.',
     caseType: 'Orientación nutricional',
-    consentNotes:
-      'Permiso aportado por la familia. Se publica como resumen porque el texto original menciona otro nombre profesional.',
     context:
       'Familia que buscaba orientación profesional para mejorar la alimentación.',
     guardianLabel: 'Francisco R. · Tutor de Kenzo',
     hasConsent: true,
     homeQuote:
-      'Confiamos en sus conocimientos de nutrición canina y quedamos muy satisfechos.',
+      'Su familia buscaba orientación nutricional y quedó muy satisfecha con el acompañamiento.',
     id: 'kenzo',
     observedChange:
       'Su familia expresó satisfacción con la orientación nutricional recibida.',
@@ -92,8 +87,6 @@ export const testimonialCases: TestimonialCase[] = [
     approach:
       'Se acompañó la aplicación de cambios alimentarios de forma gradual y revisable.',
     caseType: 'Aplicación del cambio',
-    consentNotes:
-      'Permiso aportado por la familia para publicar la historia.',
     context:
       'Perrita en proceso de aplicar cambios en su alimentación.',
     guardianLabel: 'Sara F. · Tutora de Roma',
@@ -113,27 +106,8 @@ export const testimonialCases: TestimonialCase[] = [
   },
   {
     approach:
-      'Se revisó alimentación actual, tolerancia digestiva, rutina y recomendaciones clínicas previas.',
-    caseType: 'Digestión sensible / caso pancreático',
-    consentNotes:
-      'Caso de estructura interna. No publicar hasta contar con permiso explícito de la familia.',
-    context:
-      'Su familia quería adaptar la alimentación con más seguridad por antecedentes digestivos.',
-    guardianLabel: 'Familia de Thor',
-    hasConsent: false,
-    id: 'thor',
-    observedChange:
-      'La familia reportó mejor comprensión del plan y una transición más ordenada.',
-    petName: 'Thor',
-    shortQuote: 'Nos ayudó a entender cómo avanzar sin improvisar.',
-    species: 'perro',
-    ageLabel: 'Senior',
-  },
-  {
-    approach:
       'Se evaluaron su alimentación, sus necesidades nutricionales y sus hábitos de hidratación. Se planteó una transición gradual a una dieta húmeda completa y equilibrada, ajustada a su edad y condición corporal.',
     caseType: 'Senior · hidratación',
-    consentNotes: 'Caso de Kathia. Ricardo confirma permiso de la familia (16/12/2026).',
     context:
       'Gata senior de 12 años que bebía poca agua y había perdido interés por su comida habitual.',
     guardianLabel: 'Resumen de Kathia, con permiso de su familia',
@@ -156,7 +130,6 @@ export const testimonialCases: TestimonialCase[] = [
     approach:
       'Se calcularon sus necesidades energéticas y una ración diaria individual para bajar de peso de forma progresiva, con horarios de comida fijos y seguimiento de su evolución.',
     caseType: 'Control de peso',
-    consentNotes: 'Caso de Kathia. Ricardo confirma permiso de la familia (16/12/2026).',
     context:
       'Gato esterilizado de 6 años con sobrepeso que pedía comida a menudo entre tomas.',
     guardianLabel: 'Resumen de Kathia, con permiso de su familia',

@@ -6,7 +6,7 @@ import { SEOHead } from '../components/common/SEOHead'
 import { Button } from '../components/ui'
 import { trackCTAClick, trackThankYouView } from '../lib/analytics'
 import { integrations } from '../lib/integrations'
-import { getSelectedPlan } from '../lib/planCheckout'
+import { getBookedService } from '../lib/planCheckout'
 import { BookingButton } from '../components/common/BookingButton'
 import { valuationPrice } from '../data/plans'
 
@@ -20,7 +20,7 @@ const nextSteps = [
 export function ThanksPage() {
   const [searchParams] = useSearchParams()
   const location = useLocation()
-  const selectedPlan = getSelectedPlan(searchParams.get('plan'))
+  const selectedPlan = getBookedService(searchParams.get('plan'))?.key
   // Solo se confirma el envío si llegamos desde un envío correcto del cuestionario.
   const wasSent = Boolean(
     (location.state as { questionnaireSent?: boolean } | null)?.questionnaireSent,
@@ -29,7 +29,7 @@ export function ThanksPage() {
   useEffect(() => {
     if (!wasSent) return
     trackThankYouView({
-      planKey: selectedPlan ?? undefined,
+      planKey: selectedPlan,
     })
   }, [selectedPlan, wasSent])
 
@@ -54,7 +54,7 @@ export function ThanksPage() {
                 Cuestionario recibido
               </h1>
               <p className="mt-4 text-[1.05rem] leading-7 text-vetkathia-text/85 sm:text-lg sm:leading-8">
-                Gracias. Con esta información prepararé tu valoración nutricional.
+                Gracias. Con esta información prepararé la videollamada.
               </p>
 
               <h2 className="mt-10 text-xl font-bold text-vetkathia-text">Qué pasa ahora</h2>

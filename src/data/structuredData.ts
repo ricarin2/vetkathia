@@ -191,15 +191,26 @@ const kathiaPersonNode = {
     '@type': 'CollegeOrUniversity',
     name: 'Universidad Alfonso X el Sabio',
   },
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'Colegiación profesional',
-    name: `Veterinaria colegiada n.º ${aboutCredentials.licenseNumber}`,
-    recognizedBy: {
-      '@type': 'Organization',
-      name: 'Colegio Oficial de Veterinarios de Madrid',
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Colegiación profesional',
+      name: `Veterinaria colegiada n.º ${aboutCredentials.licenseNumber}`,
+      recognizedBy: {
+        '@type': 'Organization',
+        name: 'Colegio Oficial de Veterinarios de Madrid',
+      },
     },
-  },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Posgrado',
+      name: `${aboutCredentials.postgraduate.name} (${aboutCredentials.postgraduate.title})`,
+      recognizedBy: {
+        '@type': 'CollegeOrUniversity',
+        name: aboutCredentials.postgraduate.university,
+      },
+    },
+  ],
   description:
     'Veterinaria colegiada dedicada a la nutrición de perros y gatos, también senior. Atiende online por videollamada.',
   hasOccupation: {

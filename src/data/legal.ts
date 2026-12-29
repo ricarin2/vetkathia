@@ -100,7 +100,7 @@ export const legalPages: Record<LegalPageKey, LegalPageContent> = {
       },
       {
         content:
-          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Para tramitar tu desistimiento, la base es cumplir una obligación legal (art. 6.1.c). Si nos escribes sin contratar o haces el test gratuito, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para los consejos y novedades por email, la base es el consentimiento que das al marcar la casilla del test, separado del anterior y opcional (art. 6.1.a RGPD y art. 21 de la Ley 34/2002, LSSI). Para conservar datos ante posibles reclamaciones para saber por qué vía nos conocen nuestros clientes y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f): defendernos ante una reclamación y mejorar el servicio.',
+          'La base legal es la ejecución del servicio que contratas o que pides antes de contratar (art. 6.1.b RGPD). Para tramitar tu desistimiento, la base es cumplir una obligación legal (art. 6.1.c). Si nos escribes sin contratar o haces el test gratuito, la base es tu consentimiento (art. 6.1.a), que puedes retirar cuando quieras. Para los consejos y novedades por email, la base es el consentimiento que das al marcar la casilla del test, separado del anterior y opcional (art. 6.1.a RGPD y art. 21 de la Ley 34/2002, LSSI). Para conservar datos ante posibles reclamaciones, para saber por qué vía nos conocen nuestros clientes y para invitarte a opinar sobre el servicio que has recibido, la base es el interés legítimo (art. 6.1.f): defendernos ante una reclamación y mejorar el servicio.',
         title: 'Base jurídica',
       },
       {
