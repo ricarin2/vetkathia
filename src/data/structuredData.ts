@@ -1,4 +1,5 @@
 import { aboutCredentials } from './about'
+import { type Guide, guidesPageDescription, guidesReviewed } from './guides'
 import { pathologyIncludes, pathologyPlans, plans, valuationPrice } from './plans'
 import { siteConfig } from './site'
 
@@ -469,6 +470,49 @@ export function createPetAgePageStructuredData() {
     name: 'Calculadora de edad de perros y gatos en años humanos | VetKathia',
     path: '/calculadora-edad-perro-gato',
   })
+}
+
+export function createGuidesPageStructuredData() {
+  return createPageGraph({
+    breadcrumb: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Guías', path: '/guias' },
+    ],
+    description: guidesPageDescription,
+    name: 'Guías de alimentación para perros | VetKathia',
+    path: '/guias',
+  })
+}
+
+export function createGuidePageStructuredData(guide: Guide) {
+  const articleId = fragmentUrl(guide.path, 'article')
+  const page = createPageGraph({
+    breadcrumb: [
+      { name: 'Inicio', path: '/' },
+      { name: 'Guías', path: '/guias' },
+      { name: guide.heading, path: guide.path },
+    ],
+    description: guide.description,
+    name: guide.seoTitle,
+    path: guide.path,
+    primaryEntityId: articleId,
+  })
+
+  return createGraph([
+    ...page['@graph'],
+    {
+      '@id': articleId,
+      '@type': 'Article',
+      author: { '@id': ids.kathia },
+      dateModified: guidesReviewed.iso,
+      description: guide.description,
+      headline: guide.heading,
+      image: absoluteUrl('/images/og-vetkathia.jpg'),
+      inLanguage: 'es',
+      mainEntityOfPage: { '@id': fragmentUrl(guide.path, 'webpage') },
+      publisher: { '@id': ids.vetkathia },
+    },
+  ])
 }
 
 export function createBreadcrumbStructuredData(items: BreadcrumbItem[]) {
