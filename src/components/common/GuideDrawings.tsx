@@ -165,32 +165,56 @@ export function GuideIcon({ name }: { name: string }) {
   )
 }
 
+const kibble = [[17, 17], [24, 13], [31, 12], [38, 14], [45, 12], [52, 17], [21, 20], [28, 18], [35, 19], [42, 18], [49, 20]]
+const cooked = [[18, 17, '#c96f5e'], [25, 13, '#ee8d3d'], [32, 15, '#c96f5e'], [39, 12, '#7da65a'], [46, 15, '#ee8d3d'], [52, 18, '#c96f5e'], [28, 19, '#7da65a'], [42, 19, '#c96f5e']] as const
+
+function Bowl({ food, size, title }: { food: 'cooked' | 'kibble'; size: 'l' | 'm' | 's'; title: string }) {
+  const width = { l: 'w-24', m: 'w-[4.75rem]', s: 'w-14' }[size]
+  return (
+    <div className="flex w-28 flex-col items-center justify-end text-center">
+      <svg aria-hidden="true" className={width} fill="none" viewBox="0 0 70 46">
+        {food === 'kibble'
+          ? kibble.map(([x, y]) => (
+              <circle cx={x} cy={y} fill="#b07b48" key={`${x}-${y}`} r="4.6" stroke={ink} strokeWidth="1.2" />
+            ))
+          : cooked.map(([x, y, fill]) => (
+              <rect fill={fill} height="9" key={`${x}-${y}`} rx="2.5" stroke={ink} strokeWidth="1.2" width="10" x={x - 5} y={y - 5} />
+            ))}
+        <path {...line} d="M5 21h60l-7 22H12Z" fill={food === 'kibble' ? '#e8ddd6' : '#f2c4cf'} />
+      </svg>
+      <span className="mt-1.5 text-sm leading-5">{title}</span>
+    </div>
+  )
+}
+
+/** Tres momentos del cambio, con las dos comidas en cuencos distintos. */
 function TransitionFigure() {
   return (
     <figure className="mt-6">
-      <svg
-        aria-label="Durante unos 21 días, el pienso baja poco a poco y la comida natural sube al mismo ritmo."
-        className="w-full"
-        role="img"
-        viewBox="0 0 340 176"
-      >
-        <rect fill="#d3ab7d" height="130" width="340" />
-        <path d="M0 130 C90 118 240 24 340 0 V130Z" fill="#8fb36b" />
-        <path d="M0 130 C90 118 240 24 340 0" fill="none" stroke="#fff" strokeWidth="3" />
-        <text fill={ink} fontSize="17" fontWeight="700" x="18" y="40">
-          Pienso
-        </text>
-        <text fill={ink} fontSize="17" fontWeight="700" textAnchor="end" x="322" y="108">
-          Comida natural
-        </text>
-        <g fill={ink} fontSize="13">
-          <text x="0" y="152">Día 1</text>
-          <text textAnchor="middle" x="170" y="152">Poco a poco</text>
-          <text textAnchor="end" x="340" y="152">Día 21</text>
-        </g>
-      </svg>
-      <figcaption className="text-sm leading-6 text-vetkathia-muted">
-        Esquema orientativo. El ritmo lo marcan las heces de tu perro.
+      <ol className="divide-y divide-vetkathia-border border-y border-vetkathia-border">
+        <li className="py-4 sm:flex sm:items-center sm:justify-between">
+          <p className="font-bold text-vetkathia-text">Al empezar</p>
+          <div className="mt-2 flex justify-center gap-8 sm:mt-0">
+            <Bowl food="kibble" size="l" title="Mucho pienso" />
+            <Bowl food="cooked" size="s" title="Poca comida natural" />
+          </div>
+        </li>
+        <li className="py-4 sm:flex sm:items-center sm:justify-between">
+          <p className="font-bold text-vetkathia-text">Durante el cambio</p>
+          <div className="mt-2 flex justify-center gap-8 sm:mt-0">
+            <Bowl food="kibble" size="m" title="Cada vez menos" />
+            <Bowl food="cooked" size="m" title="Cada vez más" />
+          </div>
+        </li>
+        <li className="py-4 sm:flex sm:items-center sm:justify-between">
+          <p className="font-bold text-vetkathia-text">Hacia el día 21</p>
+          <div className="mt-2 flex justify-center sm:mt-0 sm:w-64">
+            <Bowl food="cooked" size="l" title="Solo comida natural" />
+          </div>
+        </li>
+      </ol>
+      <figcaption className="mt-3 text-sm leading-6 text-vetkathia-muted">
+        Cada cuenco es una toma distinta: no los mezcles.
       </figcaption>
     </figure>
   )

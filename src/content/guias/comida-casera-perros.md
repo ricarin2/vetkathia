@@ -6,22 +6,20 @@ La comida casera para perros debe llevar **proteína animal, vísceras, grasas, 
 
 ## ¿Es buena la comida casera para perros?
 
-Puede serlo, si está bien formulada. El problema es que la mayoría de las recetas no lo están:
+Sí, cuando la receta es completa y está calculada para tu perro. La mayoría de las que circulan no lo son:
 
-- La Universidad de California en Davis analizó [200 recetas de libros y webs](https://www.ucdavis.edu/news/homemade-dog-food-recipes-can-be-risky-business-study-finds). Al 95 % le faltaba al menos un nutriente esencial.
-- En una encuesta a [1.726 dueños que cocinaban para su perro](https://vetmed.tamu.edu/news/press-releases/homemade-dog-diets/), solo el 6 % de las dietas podía ser completa. Es una estimación, porque no se conocían las cantidades exactas.
+- Al 95 % de [200 recetas de libros y webs](https://www.ucdavis.edu/news/homemade-dog-food-recipes-can-be-risky-business-study-finds) le faltaba al menos un nutriente esencial.
+- Solo el 6 % de las dietas que cocinaban [1.726 dueños](https://vetmed.tamu.edu/news/press-releases/homemade-dog-diets/) podía ser completa.
 
 ## ¿Qué debe llevar la comida casera para perros?
 
 - :carne: **Proteína animal, sobre todo carne muscular.** Aporta los aminoácidos que necesita. Sola no basta: tiene mucho fósforo y poco calcio.
-- :visceras: **Vísceras.** Ayudan a aportar minerales como el zinc y el cobre. Al 69 % de las recetas analizadas le faltaba zinc.
+- :visceras: **Vísceras.** Aportan minerales como el zinc y el cobre. Al [69 % de las recetas](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) le falta zinc.
 - :grasas: **Grasas.** Dan energía y ácidos grasos esenciales. No cambies un aceite por otro.
 - :vegetales: **Vegetales.** Dan hidratos de carbono y fibra. No tiene que ser arroz.
 - :calcio: **Calcio.** Mantiene los huesos y equilibra el fósforo de la carne.
-- :yodo: **Yodo.** Lo necesita la tiroides.
+- :yodo: **Yodo.** Lo necesita [la tiroides](https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals) para funcionar.
 - :vitaminas: **Otras vitaminas y minerales.** Completan la receta. No uses un multivitamínico de personas.
-
-El dato del zinc es del [estudio de Davis](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) y la función de cada nutriente, del [Manual Veterinario de Merck](https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals).
 
 ## ¿Qué cantidad de comida casera necesita mi perro?
 
@@ -40,15 +38,15 @@ Estos son los más peligrosos y lo que pueden causarle:
 - :macadamia: **Nueces de macadamia.** Debilidad, vómitos y temblores.
 - :alcohol: **Alcohol y masa de pan cruda.** Intoxicación por alcohol.
 
-La lista resume una [revisión científica](https://pmc.ncbi.nlm.nih.gov/articles/PMC4801869/) y no incluye todos los alimentos peligrosos.
+Hay [más alimentos peligrosos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4801869/). Ante la duda, no se lo des.
 
 > **¿Ha comido alguno?** Llama ya a tu veterinario o a urgencias, aunque parezca estar bien. Algunos síntomas tardan un día o más en aparecer.
 
 ## ¿Comida cocinada o BARF: cuál es mejor?
 
-La cocinada es la opción más prudente. La comida cruda puede llevar bacterias peligrosas para tu perro y para tu familia: un [estudio de 35 productos crudos congelados](https://research-portal.uu.nl/ws/files/61526099/Zoonotic.pdf) encontró *Listeria monocytogenes* en el 54 % y *Salmonella* en el 20 %.
+La cocinada es la opción más prudente. La comida cruda puede llevar bacterias peligrosas para tu perro y para tu familia: había *Listeria monocytogenes* en el 54 % y *Salmonella* en el 20 % de [35 productos crudos congelados](https://research-portal.uu.nl/ws/files/61526099/Zoonotic.pdf).
 
-La asociación mundial de veterinarios de pequeños animales ([WSAVA](https://wsava.org/wp-content/uploads/2020/05/WSAVA-Global-Nutrition-Committee-Statement-on-Risks-of-Raw-Meat.pdf)) no recomienda las dietas crudas. Algunos estudios cortos ven que se digieren bien, pero [no se ha demostrado](https://link.springer.com/article/10.1007/s44338-026-00249-0) que a largo plazo sean mejores que una dieta convencional completa.
+La [asociación mundial de veterinarios de pequeños animales](https://wsava.org/wp-content/uploads/2020/05/WSAVA-Global-Nutrition-Committee-Statement-on-Risks-of-Raw-Meat.pdf) desaconseja las dietas crudas. Se digieren bien, pero [no tienen ventajas demostradas a largo plazo](https://link.springer.com/article/10.1007/s44338-026-00249-0) frente a una dieta convencional completa.
 
 ### ¿Y si quiero darle BARF?
 
@@ -63,38 +61,36 @@ Háblalo antes con un veterinario. No todos los perros la toleran, y también ne
 
 ## Errores comunes con la comida casera
 
-1. **Copiar una receta de internet.** En el estudio de Davis, el 92 % tenía instrucciones vagas o incompletas.
+1. **Copiar una receta de internet.** El [92 %](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) da instrucciones vagas o incompletas.
 2. **Cambiar ingredientes sobre la marcha.** Si algo no te encaja, pide que te ajusten la receta.
 3. **Quitar los suplementos.** La comida cocinada no lleva huesos, así que hay que añadir el calcio.
-4. **Creer que variando se compensa.** Al combinar 7 recetas distintas, seguía faltando zinc.
+4. **Creer que variando se compensa.** Aunque alternes varias recetas incompletas, sigue faltando zinc.
 5. **Dar huesos enteros.** Pueden romperle un diente, [atascarse o perforar el aparato digestivo](https://www.merckvetmanual.com/digestive-system/diseases-of-the-esophagus-in-small-animals/esophageal-foreign-bodies-in-small-animals?client=vin).
 6. **Pasarse con los premios.** No deberían superar el [10 % de sus calorías](http://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf) del día.
-7. **No revisar la dieta.** Llévalo al veterinario al menos cada 6 meses y actualiza la receta una vez al año.
+7. **No revisar la dieta.** Llévalo al veterinario [al menos cada 6 meses](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf) y actualiza la receta una vez al año.
 
 ## ¿Cómo se prepara y cuánto dura en la nevera?
 
-Dura 2 o 3 días en la nevera y hasta 3 semanas en el congelador.
+Dura [2 o 3 días en la nevera y hasta 3 semanas en el congelador](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf).
 
 1. Pesa cada ingrediente como indique la receta: crudo o cocinado.
 2. Guárdala en un recipiente hermético.
 3. Congela lo que no vayas a usar en 2 o 3 días. Si lleva mucho aceite de pescado, dura menos.
 4. Añade los suplementos al servir, con la comida ya templada. El calor puede estropearlos.
 
-Son las pautas de la [Universidad de California en Davis](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf).
-
 ## Preguntas frecuentes
 
 ### ¿Puede un perro comer pollo con arroz todos los días?
 
-No como dieta habitual. Le faltan nutrientes. Las dietas blandas de este tipo [no están equilibradas](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea) y no deben mantenerse a largo plazo.
+No. Le faltan nutrientes. Sirve como dieta blanda durante unos días, pero [no está equilibrado](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea) para mantenerlo a largo plazo.
 
 ### ¿Es malo el arroz para los perros?
 
-No. Cocido, lo digieren bien: en un [estudio con 8 perros](https://pmc.ncbi.nlm.nih.gov/articles/PMC10212094/) aprovecharon el 99 % de su almidón. Pero no es imprescindible. En nuestros menús no usamos arroz ni harinas, sino vegetales que aportan a la vez hidratos de carbono y fibra.
+No. Cocido, lo digieren [casi por completo](https://pmc.ncbi.nlm.nih.gov/articles/PMC10212094/). Pero no es imprescindible: los vegetales aportan a la vez hidratos de carbono y fibra. Por eso nuestros menús no llevan arroz ni harinas.
 
 ### ¿Es mejor la comida casera que el pienso?
 
-No siempre. No está demostrado que un perro sano viva más por comer casero. Importa más que su dieta sea completa, que le siente bien y que puedas mantenerla.
+Depende de la receta. Un pienso completo es mejor que una dieta casera a la que le faltan nutrientes. Elige la opción que sea completa, que le siente bien y que puedas mantener.
 
 ### ¿Qué suplementos necesita la comida casera?
 

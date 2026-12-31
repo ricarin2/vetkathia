@@ -10,6 +10,7 @@ import { aboutCredentials } from '../data/about'
 import { guideImage, guideList, guides, guidesUpdated, type GuideSlug } from '../data/guides'
 import { valuationPrice } from '../data/plans'
 import { createGuidePageStructuredData } from '../data/structuredData'
+import { useActiveSection } from '../hooks/useActiveSection'
 import { trackCTAClick } from '../lib/analytics'
 import { parseMarkdown, slugify, toFaqItems, toPlainText } from '../lib/markdown'
 
@@ -54,15 +55,19 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
   const [nextStep, sources] = sections.slice(-2)
   const faqItems = toFaqItems(body.find((section) => section.title === faqTitle)?.blocks ?? [])
 
+  const { activeId, selectSection } = useActiveSection(slug)
+
   const tableOfContents = (
-    <ul className="mt-1 divide-y divide-vetkathia-border">
-      {body.map((section) => (
-        <li key={section.id}>
+    <ul className="mt-1">
+      {body.map(({ id, title }) => (
+        <li key={id}>
           <a
-            className="flex min-h-11 items-center py-2 leading-6 text-vetkathia-text hover:text-vetkathia-primary-dark hover:underline hover:underline-offset-4"
-            href={`#${section.id}`}
+            aria-current={activeId === id ? 'location' : undefined}
+            className="flex min-h-11 items-center border-l-[3px] border-vetkathia-border py-2 pl-3 leading-6 text-vetkathia-text hover:text-vetkathia-primary-dark aria-[current]:border-vetkathia-primary-dark aria-[current]:font-bold aria-[current]:text-vetkathia-primary-dark"
+            href={`#${id}`}
+            onClick={() => selectSection(id)}
           >
-            {section.title}
+            {title}
           </a>
         </li>
       ))}
@@ -109,13 +114,13 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
             </Link>
             , veterinaria · <time dateTime={guidesUpdated.iso}>{guidesUpdated.label}</time>
           </p>
-          <div className="-mx-5 mt-5 sm:mx-0">
+          <div className="mt-5 sm:max-w-md">
           <img
             alt={guide.imageAlt}
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-[3/2] w-full object-cover"
             fetchPriority="high"
-            height="750"
-            sizes="(min-width: 640px) 672px, 100vw"
+            height="800"
+            sizes="(min-width: 640px) 448px, 100vw"
             src={guideImage(slug, 1200)}
             srcSet={`${guideImage(slug, 640)} 640w, ${guideImage(slug, 1200)} 1200w`}
             width="1200"
@@ -140,7 +145,7 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
           </details>
 
           {body.map((section) => (
-            <section aria-labelledby={section.id} key={section.id}>
+            <section aria-labelledby={section.id} data-guide-section={section.id} key={section.id}>
               <h2 className={h2Class} id={section.id}>
                 {section.title}
               </h2>
@@ -187,8 +192,8 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
               {aboutCredentials.postgraduate.name} ({aboutCredentials.postgraduate.university}).
             </p>
             <p className="mt-3 text-vetkathia-text/90">
-              Los datos vienen de los estudios y guías que enlazamos. {guide.criteria} son
-              recomendaciones profesionales suyas, no resultados de un estudio.
+              Los datos llevan el enlace a su estudio o guía veterinaria. {guide.criteria} son la
+              pauta profesional de Kathia.
             </p>
             <p className="mt-3 text-vetkathia-text/90">
               Esta guía es informativa. No sustituye a tu veterinario habitual ni sirve para
@@ -214,8 +219,8 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
                   <Link className="group block" to={item.path}>
                     <img
                       alt=""
-                      className="aspect-[16/10] w-full object-cover"
-                      height="400"
+                      className="aspect-[3/2] w-full object-cover"
+                      height="427"
                       loading="lazy"
                       src={guideImage(item.slug, 640)}
                       width="640"

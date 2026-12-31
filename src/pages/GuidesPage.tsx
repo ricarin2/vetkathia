@@ -30,8 +30,8 @@ export function GuidesPage() {
                 <Link className="group block sm:flex sm:items-center sm:gap-6" to={guide.path}>
                   <img
                     alt=""
-                    className="aspect-[16/10] w-full object-cover sm:w-64 sm:shrink-0"
-                    height="400"
+                    className="aspect-[3/2] w-full object-cover sm:w-64 sm:shrink-0"
+                    height="427"
                     src={guideImage(guide.slug, 640)}
                     width="640"
                   />

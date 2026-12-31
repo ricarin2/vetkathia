@@ -76,7 +76,7 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
   (23/12/2026) pide que todo salga de estudios o guías citadas, nada inventado: no cambies cifras ni consejos sin su fuente.
 - **Guías** (`/guias`, `src/data/guides.ts`): el texto de cada una está en `src/content/guias/*.md`, con sus fuentes. Lo revisan Kathia y Ricardo:
   no cambies datos ni consejos sin fuente o sin su visto bueno, y lo que es criterio de Kathia se dice en «Quién firma esta guía» (`criteria`), nunca como demostrado.
-  Tono (Ricardo, 31/12/2026): hablan al lector de tú, sin «Kathia prefiere», «en consulta» ni comentarios sobre la búsqueda de estudios. Títulos en
+  Tono (Ricardo, 31/12/2026): hablan al lector de tú, sin «Kathia prefiere», «en consulta», «según», «suele decirse» ni comentarios sobre la búsqueda de estudios: afirmación directa con el enlace a su fuente, y si la fuente no da para afirmarlo, no se escribe. Títulos en
   forma de pregunta, respuesta corta al principio de cada apartado y móvil primero. Fondo blanco, foto de cabecera (`public/images/guias/`) y dibujos propios
   (`GuideDrawings.tsx`; en el texto, `- :nombre:` y `!figura:nombre`), sin tarjetas con sombra.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
