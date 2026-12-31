@@ -1,5 +1,5 @@
 import { aboutCredentials } from './about'
-import { type Guide, guidesPageDescription, guidesUpdated } from './guides'
+import { type Guide, guideImage, guidesPageDescription, guidesUpdated } from './guides'
 import { pathologyIncludes, pathologyPlans, plans, valuationPrice } from './plans'
 import { siteConfig } from './site'
 
@@ -508,7 +508,7 @@ export function createGuidePageStructuredData(guide: Guide, faqItems: FaqStructu
       dateModified: guidesUpdated.iso,
       description: guide.description,
       headline: guide.heading,
-      image: absoluteUrl('/images/og-vetkathia.jpg'),
+      image: absoluteUrl(guideImage(guide.slug, 1200)),
       inLanguage: 'es',
       mainEntityOfPage: { '@id': fragmentUrl(guide.path, 'webpage') },
       publisher: { '@id': ids.vetkathia },

@@ -1,12 +1,14 @@
 Para cambiar a tu perro de pienso a comida natural, hazlo poco a poco durante unos **21 días**. Ve quitando pienso y añadiendo comida cocinada, en tomas separadas. Si quieres darle BARF, pasa antes por 1 o 2 semanas de comida cocinada.
 
-- **Si sus heces siguen firmes,** continúa.
-- **Si se ablandan,** no avances y dale comida cocinada fácil de digerir.
-- **Si hay sangre, vómitos o está decaído,** llama al veterinario.
+- :firme: **Heces firmes.** Sigue con el cambio.
+- :blanda: **Heces blandas.** No avances y dale comida cocinada fácil de digerir.
+- :alerta: **Sangre, vómitos o decaimiento.** Llama al veterinario.
 
 ## ¿Cuánto dura el cambio de pienso a comida natural?
 
 Unos 21 días. Algunos perros necesitan más tiempo, sobre todo si llevan toda la vida comiendo pienso.
+
+!figura:transicion
 
 | Cambio | Cuánto tarda | Cómo se hace |
 | --- | --- | --- |

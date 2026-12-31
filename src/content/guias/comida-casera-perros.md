@@ -13,17 +13,15 @@ Puede serlo, si está bien formulada. El problema es que la mayoría de las rece
 
 ## ¿Qué debe llevar la comida casera para perros?
 
-| Qué lleva | Para qué sirve | El fallo más común |
-| --- | --- | --- |
-| Proteína animal, sobre todo carne muscular | Aporta los aminoácidos que necesita | Dar solo carne: tiene mucho fósforo y poco calcio |
-| Vísceras | Ayudan a aportar minerales como el zinc y el cobre | No ponerlas. Al 69 % de las recetas le faltaba zinc |
-| Grasas | Dan energía y ácidos grasos esenciales | Cambiar un aceite por otro |
-| Vegetales | Dan hidratos de carbono y fibra | Pensar que tiene que ser arroz |
-| Calcio | Mantiene los huesos y equilibra el fósforo de la carne | Quitar el suplemento |
-| Yodo | Lo necesita la tiroides | Olvidarlo |
-| Otras vitaminas y minerales | Completan la receta | Usar un multivitamínico de personas |
+- :carne: **Proteína animal, sobre todo carne muscular.** Aporta los aminoácidos que necesita. Sola no basta: tiene mucho fósforo y poco calcio.
+- :visceras: **Vísceras.** Ayudan a aportar minerales como el zinc y el cobre. Al 69 % de las recetas analizadas le faltaba zinc.
+- :grasas: **Grasas.** Dan energía y ácidos grasos esenciales. No cambies un aceite por otro.
+- :vegetales: **Vegetales.** Dan hidratos de carbono y fibra. No tiene que ser arroz.
+- :calcio: **Calcio.** Mantiene los huesos y equilibra el fósforo de la carne.
+- :yodo: **Yodo.** Lo necesita la tiroides.
+- :vitaminas: **Otras vitaminas y minerales.** Completan la receta. No uses un multivitamínico de personas.
 
-Los porcentajes son del [estudio de Davis](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) y la función de cada nutriente, del [Manual Veterinario de Merck](https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals).
+El dato del zinc es del [estudio de Davis](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) y la función de cada nutriente, del [Manual Veterinario de Merck](https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals).
 
 ## ¿Qué cantidad de comida casera necesita mi perro?
 
@@ -33,14 +31,14 @@ Una buena receta indica los **gramos de cada ingrediente** y la **dosis de cada 
 
 ## ¿Qué alimentos no puede comer un perro?
 
-| Alimento | Qué puede causar |
-| --- | --- |
-| Cebolla, ajo, puerro y cebollino, también cocinados | Anemia |
-| Uvas y pasas, en cualquier cantidad | Fallo renal agudo |
-| Xilitol (chicles y productos sin azúcar) | Bajada grave de azúcar y daño en el hígado |
-| Chocolate y cacao | Vómitos, problemas de corazón y convulsiones |
-| Nueces de macadamia | Debilidad, vómitos y temblores |
-| Alcohol y masa de pan cruda | Intoxicación por alcohol |
+Estos son los más peligrosos y lo que pueden causarle:
+
+- :cebolla: **Cebolla, ajo, puerro y cebollino, también cocinados.** Anemia.
+- :uvas: **Uvas y pasas, en cualquier cantidad.** Fallo renal agudo.
+- :xilitol: **Xilitol, en chicles y productos sin azúcar.** Bajada grave de azúcar y daño en el hígado.
+- :chocolate: **Chocolate y cacao.** Vómitos, problemas de corazón y convulsiones.
+- :macadamia: **Nueces de macadamia.** Debilidad, vómitos y temblores.
+- :alcohol: **Alcohol y masa de pan cruda.** Intoxicación por alcohol.
 
 La lista resume una [revisión científica](https://pmc.ncbi.nlm.nih.gov/articles/PMC4801869/) y no incluye todos los alimentos peligrosos.
 

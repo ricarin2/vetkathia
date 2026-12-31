@@ -11,6 +11,7 @@ export type Guide = {
   /** Meta description, igual en el JSON-LD. */
   description: string
   heading: string
+  imageAlt: string
   path: string
   seoTitle: string
   slug: GuideSlug
@@ -27,6 +28,7 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Cambia de pienso a comida natural en unos 21 días: calendario, pasos, qué hacer si tu perro tiene heces blandas o diarrea y cuándo ir al veterinario.',
     heading: 'Cómo cambiar de pienso a comida natural a tu perro',
+    imageAlt: 'Kathia con un yorkshire en brazos y un cuenco de comida natural en la mano',
     path: '/guias/pienso-a-comida-natural',
     seoTitle: 'Cambiar de pienso a comida natural: guía para perros',
     slug: 'pienso-a-comida-natural',
@@ -37,6 +39,7 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Qué debe comer un perro senior, cuánta proteína necesita, si le conviene un pienso senior, qué suplementos funcionan y qué hacer si no quiere comer.',
     heading: 'Qué debe comer un perro senior',
+    imageAlt: 'Perro de pelo dorado mirando a cámara',
     path: '/guias/alimentar-perro-senior',
     seoTitle: 'Qué debe comer un perro senior: guía veterinaria',
     slug: 'alimentar-perro-senior',
@@ -48,12 +51,16 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Qué debe llevar la comida casera para perros, qué suplementos necesita, alimentos prohibidos, cocinada o BARF y cuánto dura en la nevera.',
     heading: 'Comida casera para perros: qué debe llevar y qué evitar',
+    imageAlt: 'Cuenco de comida casera con carne y verduras junto a un perro',
     path: '/guias/comida-casera-perros',
     seoTitle: 'Comida casera para perros: qué debe llevar | VetKathia',
     slug: 'comida-casera-perros',
     summary: 'Ingredientes, suplementos, alimentos prohibidos y si es mejor cocinada o BARF.',
   },
 }
+
+export const guideImage = (slug: GuideSlug, width: 640 | 1200) =>
+  `/images/guias/${slug}-${width}.webp`
 
 export const guideList = Object.values(guides)
 

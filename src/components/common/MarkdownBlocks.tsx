@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { slugify } from '../../lib/markdown'
+import { GuideFigure, GuideIcon } from './GuideDrawings'
 
 /*
  * Intérprete mínimo para las guías de src/content/guias. Solo admite lo que
  * usan esos textos: títulos (## y ###), párrafos, listas de un nivel, tablas,
- * avisos (>), negrita, cursiva y enlaces. No interpreta HTML.
+ * avisos (>), listas con dibujo (- :nombre:), dibujos (!figura:nombre), negrita, cursiva y enlaces. No interpreta HTML.
  */
 const linkClass =
-  'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text'
+  'text-vetkathia-primary-dark underline decoration-1 underline-offset-[3px] hover:text-vetkathia-text'
 
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = []
@@ -96,40 +97,79 @@ function MarkdownTable({ block }: { block: string }) {
   )
 }
 
+/** Lista con dibujo: `- :nombre: **Título.** Texto`. */
+function IconList({ lines }: { lines: string[] }) {
+  return (
+    <ul className="mt-5 divide-y divide-vetkathia-border border-y border-vetkathia-border">
+      {lines.map((item) => {
+        const [, icon, title, text] = item.match(/^- :(\w+): \*\*(.+?)\*\* (.+)$/) ?? []
+        return (
+          <li className="flex items-center gap-4 py-3.5" key={item}>
+            <GuideIcon name={icon} />
+            <div className="leading-7">
+              <strong className="block leading-6 text-vetkathia-text">{title.replace(/\.$/, '')}</strong>
+              {renderInline(text)}
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** Pasos unidos por una línea, para seguir el orden de un vistazo. */
+function StepList({ lines }: { lines: string[] }) {
+  return (
+    <ol className="mt-6">
+      {lines.map((item, index) => (
+        <li className="relative flex gap-4 pb-6 last:pb-0 [&:last-child>span:first-child]:hidden" key={item}>
+          <span aria-hidden="true" className="absolute bottom-0 left-[1.0625rem] top-9 w-0.5 bg-vetkathia-border" />
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-vetkathia-text text-base font-bold text-white"
+          >
+            {index + 1}
+          </span>
+          <div className="pt-1 leading-7">{renderInline(item.replace(/^\d+\. /, ''))}</div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function MarkdownBlock({ block }: { block: string }) {
+  const lines = block.split('\n')
+
+  if (block.startsWith('!figura:')) return <GuideFigure name={block.slice(8)} />
   if (block.startsWith('### ')) {
     const title = block.slice(4)
     return (
-      <h3 className="mt-8 text-xl font-bold leading-snug text-vetkathia-text" id={slugify(title)}>
+      <h3 className="mt-9 text-xl font-bold leading-snug text-vetkathia-text" id={slugify(title)}>
         {renderInline(title)}
       </h3>
     )
   }
   if (block.startsWith('> '))
     return (
-      <p className="mt-6 rounded-2xl border border-vetkathia-accent bg-white px-5 py-4 leading-7 text-vetkathia-text">
+      <p className="-mx-5 mt-7 bg-vetkathia-surface px-5 py-5 leading-7 text-vetkathia-text sm:mx-0 sm:px-6">
         {renderInline(block.slice(2))}
       </p>
     )
   if (block.startsWith('|')) return <MarkdownTable block={block} />
-
-  if (/^(- |\d+\. )/.test(block)) {
-    const ordered = /^\d/.test(block)
-    const List = ordered ? 'ol' : 'ul'
+  if (block.startsWith('- :')) return <IconList lines={lines} />
+  if (/^\d+\. /.test(block)) return <StepList lines={lines} />
+  if (block.startsWith('- '))
     return (
-      <List
-        className={`mt-4 space-y-2.5 pl-6 leading-7 text-vetkathia-text/90 marker:text-vetkathia-primary-dark ${ordered ? 'list-decimal marker:font-bold' : 'list-disc'}`}
-      >
-        {block.split('\n').map((line) => (
-          <li className="pl-1" key={line}>
-            {renderInline(line.replace(/^(- |\d+\. )/, ''))}
+      <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 marker:text-vetkathia-muted">
+        {lines.map((item) => (
+          <li className="pl-1" key={item}>
+            {renderInline(item.slice(2))}
           </li>
         ))}
-      </List>
+      </ul>
     )
-  }
 
-  return <p className="mt-4 leading-7 text-vetkathia-text/90">{renderInline(block)}</p>
+  return <p className="mt-5 leading-[1.7]">{renderInline(block)}</p>
 }
 
 export function MarkdownBlocks({ blocks }: { blocks: string[] }) {

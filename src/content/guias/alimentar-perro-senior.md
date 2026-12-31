@@ -14,11 +14,9 @@ Puedes ver cuándo le toca al tuyo con la [calculadora de edad](/calculadora-eda
 
 Lo necesario para mantenerse en su peso, sin perder músculo. Suele decirse que los perros mayores gastan menos energía, pero [los estudios no son unánimes](https://pmc.ncbi.nlm.nih.gov/articles/PMC4196927/). No le bajes la ración solo porque ha cumplido años.
 
-Fíjate en su cuerpo:
+Fíjate en su cuerpo desde arriba y tócale las costillas:
 
-- **Bien:** le notas las costillas al tocarlo, sin que se le marquen mucho.
-- **Le sobra peso:** te cuesta notarle las costillas. Pide a tu veterinario un plan para adelgazar.
-- **Le falta peso o músculo:** no esperes, pide cita.
+!figura:cuerpo
 
 Mantenerlo delgado, sin que le falte peso, compensa. En un [estudio con 48 labradores](https://www.cambridge.org/core/product/3DDCC1DDF5A7D85518684AA687FBA63E/core-reader), los que comieron un 25 % menos desde cachorros vivieron una mediana de 13 años, frente a 11,2 del resto. También tuvieron menos artrosis de cadera.
 
@@ -78,12 +76,12 @@ Los datos salen de una [revisión de 72 ensayos](https://pmc.ncbi.nlm.nih.gov/ar
 
 ## ¿Qué debo vigilar en casa?
 
-- **Peso:** siempre en la misma báscula.
-- **Músculo:** pide a tu veterinario que te enseñe a comprobarlo.
-- **Apetito:** cuánto come y con qué ganas.
-- **Agua:** si bebe más de lo habitual.
-- **Heces:** si cambian de aspecto o de frecuencia.
-- **Comportamiento:** si está más apagado, inquieto o distinto.
+- :peso: **Peso.** Siempre en la misma báscula.
+- :musculo: **Músculo.** Pide a tu veterinario que te enseñe a comprobarlo.
+- :cuenco: **Apetito.** Cuánto come y con qué ganas.
+- :agua: **Agua.** Si bebe más de lo habitual.
+- :firme: **Heces.** Si cambian de aspecto o de frecuencia.
+- :animo: **Comportamiento.** Si está más apagado, inquieto o distinto.
 
 Llévalo a revisión una o dos veces al año. Si adelgaza sin motivo, bebe mucho más o deja de comer, no esperes a la siguiente.
 

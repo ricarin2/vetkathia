@@ -26,7 +26,7 @@ export function toFaqItems(blocks: string[]) {
 
 /** Separa la introducción y las secciones de segundo nivel. */
 export function parseMarkdown(source: string) {
-  const [intro, ...rest] = source.trim().split(/^## /m)
+  const [intro, ...rest] = source.trim().replace(/(\d) %/g, '$1\u00a0%').split(/^## /m)
   const toBlocks = (text: string) => text.trim().split(/\n{2,}/).filter(Boolean)
 
   return {

@@ -7,14 +7,14 @@ import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Button } from '../components/ui/button'
 import { aboutCredentials } from '../data/about'
-import { guideList, guides, guidesUpdated, type GuideSlug } from '../data/guides'
+import { guideImage, guideList, guides, guidesUpdated, type GuideSlug } from '../data/guides'
 import { valuationPrice } from '../data/plans'
 import { createGuidePageStructuredData } from '../data/structuredData'
 import { trackCTAClick } from '../lib/analytics'
 import { parseMarkdown, slugify, toFaqItems, toPlainText } from '../lib/markdown'
 
 const h2Class =
-  'mt-12 text-[1.625rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl'
+  'mt-14 text-[1.625rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl'
 const linkClass =
   'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text'
 
@@ -87,56 +87,54 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
         )}
       />
 
-      <article className="px-5 pb-16 pt-6 sm:px-8 sm:pt-10 lg:px-10 lg:pb-24">
+      <article className="bg-white px-5 pb-16 pt-4 sm:px-8 sm:pt-8 lg:px-10 lg:pb-24">
         <div className="mx-auto max-w-2xl lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between lg:gap-12">
-          <div className="min-w-0 text-[1.0625rem]">
-          <Link className={`inline-flex min-h-11 items-center ${linkClass}`} to="/guias">
-            Todas las guías
-          </Link>
-          <h1 className="mt-2 font-sans text-[2.125rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-vetkathia-text sm:text-5xl">
+          <div className="min-w-0 text-[1.0625rem] text-vetkathia-text/90 sm:text-lg">
+          <nav aria-label="Ruta de la página" className="text-sm text-vetkathia-muted">
+            <Link className="inline-flex min-h-11 items-center hover:underline" to="/">
+              Inicio
+            </Link>
+            <span aria-hidden="true" className="mx-2">›</span>
+            <Link className="inline-flex min-h-11 items-center hover:underline" to="/guias">
+              Guías de alimentación
+            </Link>
+          </nav>
+          <h1 className="font-sans text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-vetkathia-text sm:text-[2.75rem]">
             {guide.heading}
           </h1>
-
-          <div className="mt-5 flex items-center gap-3">
-            <img
-              alt=""
-              className="aspect-square w-11 shrink-0 rounded-full object-cover object-top"
-              height="44"
-              src="/images/kathia-vet-192.webp"
-              width="44"
-            />
-            <p className="text-sm leading-5 text-vetkathia-muted">
-              Por{' '}
-              <Link className={linkClass} to="/sobre-mi">
-                Kathia Sovero
-              </Link>
-              , veterinaria
-              <br />
-              Actualizada el <time dateTime={guidesUpdated.iso}>{guidesUpdated.label}</time>
-            </p>
+          <p className="mt-3 text-sm leading-6 text-vetkathia-muted">
+            Por{' '}
+            <Link className={linkClass} to="/sobre-mi">
+              Kathia Sovero
+            </Link>
+            , veterinaria · <time dateTime={guidesUpdated.iso}>{guidesUpdated.label}</time>
+          </p>
+          <div className="-mx-5 mt-5 sm:mx-0">
+          <img
+            alt={guide.imageAlt}
+            className="aspect-[16/10] w-full object-cover"
+            fetchPriority="high"
+            height="750"
+            sizes="(min-width: 640px) 672px, 100vw"
+            src={guideImage(slug, 1200)}
+            srcSet={`${guideImage(slug, 640)} 640w, ${guideImage(slug, 1200)} 1200w`}
+            width="1200"
+          />
           </div>
 
-          <section
-            aria-labelledby="respuesta-rapida"
-            className="mt-6 rounded-2xl bg-white p-5 shadow-card sm:p-6"
-          >
-            <h2 className="text-lg font-extrabold text-vetkathia-text" id="respuesta-rapida">
-              Respuesta rápida
-            </h2>
-            <div className="[&>p:first-child]:mt-2">
-              <MarkdownBlocks blocks={intro} />
-            </div>
+          <section aria-label="Respuesta rápida" className="mt-6 [&>p:first-child]:mt-0 [&>p:first-child]:text-xl [&>p:first-child]:leading-[1.55] [&>p:first-child]:text-vetkathia-text">
+            <MarkdownBlocks blocks={intro} />
           </section>
 
-          <details className="group mt-4 rounded-2xl border border-vetkathia-border px-5 lg:hidden">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold text-vetkathia-text [&::-webkit-details-marker]:hidden">
-              Qué encontrarás en esta guía
+          <details className="group mt-6 border-y border-vetkathia-border lg:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-bold text-vetkathia-text [&::-webkit-details-marker]:hidden">
+              Índice
               <ChevronDown
                 aria-hidden="true"
-                className="size-5 shrink-0 text-vetkathia-primary-dark transition-transform group-open:rotate-180"
+                className="size-5 shrink-0 transition-transform group-open:rotate-180"
               />
             </summary>
-            <nav aria-label="Índice de la guía" className="pb-2">
+            <nav aria-label="Índice de la guía" className="pb-3">
               {tableOfContents}
             </nav>
           </details>
@@ -156,7 +154,7 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
 
           <section
             aria-labelledby={nextStep.id}
-            className="mt-14 rounded-[1.75rem] bg-white p-6 shadow-card sm:p-8"
+            className="-mx-5 mt-14 bg-vetkathia-surface px-5 py-8 sm:mx-0 sm:p-8"
           >
             <h2
               className="text-2xl font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text"
@@ -198,7 +196,7 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
             </p>
           </section>
 
-          <details className="mt-8 rounded-2xl border border-vetkathia-border bg-white/60 px-5 py-4">
+          <details className="mt-8 border-y border-vetkathia-border py-4">
             <summary className="cursor-pointer font-semibold text-vetkathia-text">
               Fuentes de esta guía
             </summary>
@@ -207,16 +205,25 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
             </div>
           </details>
 
-          <h2 className={h2Class}>Otras guías</h2>
-          <ul className="mt-4 divide-y divide-vetkathia-border border-y border-vetkathia-border">
+          <h2 className={h2Class}>Sigue leyendo</h2>
+          <ul className="mt-5 grid gap-6 sm:grid-cols-2">
             {guideList
               .filter((item) => item.slug !== slug)
               .map((item) => (
-                <li className="py-4" key={item.slug}>
-                  <Link className={`text-lg leading-7 ${linkClass}`} to={item.path}>
-                    {item.heading}
+                <li key={item.slug}>
+                  <Link className="group block" to={item.path}>
+                    <img
+                      alt=""
+                      className="aspect-[16/10] w-full object-cover"
+                      height="400"
+                      loading="lazy"
+                      src={guideImage(item.slug, 640)}
+                      width="640"
+                    />
+                    <span className="mt-3 block text-lg font-bold leading-snug text-vetkathia-text group-hover:underline">
+                      {item.heading}
+                    </span>
                   </Link>
-                  <p className="mt-1 leading-7 text-vetkathia-muted">{item.summary}</p>
                 </li>
               ))}
           </ul>
