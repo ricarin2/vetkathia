@@ -6,7 +6,7 @@ import { slugify } from '../../lib/markdown'
 /*
  * Intérprete mínimo para las guías de src/content/guias. Solo admite lo que
  * usan esos textos: títulos (## y ###), párrafos, listas de un nivel, tablas,
- * negrita, cursiva y enlaces. No interpreta HTML.
+ * avisos (>), negrita, cursiva y enlaces. No interpreta HTML.
  */
 const linkClass =
   'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-2 hover:text-vetkathia-text'
@@ -78,11 +78,11 @@ function MarkdownTable({ block }: { block: string }) {
                 </th>
               ) : (
                 <td
-                  className="mt-1.5 block text-vetkathia-text/85 sm:table-cell sm:py-3 sm:pr-4 sm:align-top"
+                  className="mt-1.5 block text-vetkathia-text/90 sm:table-cell sm:py-3 sm:pr-4 sm:align-top"
                   key={head[index]}
                   role="cell"
                 >
-                  <span aria-hidden="true" className="block text-sm text-vetkathia-muted sm:hidden">
+                  <span aria-hidden="true" className={head.length > 2 ? 'block text-sm text-vetkathia-muted sm:hidden' : 'hidden'}>
                     {head[index]}
                   </span>
                   {renderInline(cell)}
@@ -105,6 +105,12 @@ function MarkdownBlock({ block }: { block: string }) {
       </h3>
     )
   }
+  if (block.startsWith('> '))
+    return (
+      <p className="mt-6 rounded-2xl border border-vetkathia-accent bg-white px-5 py-4 leading-7 text-vetkathia-text">
+        {renderInline(block.slice(2))}
+      </p>
+    )
   if (block.startsWith('|')) return <MarkdownTable block={block} />
 
   if (/^(- |\d+\. )/.test(block)) {
@@ -112,7 +118,7 @@ function MarkdownBlock({ block }: { block: string }) {
     const List = ordered ? 'ol' : 'ul'
     return (
       <List
-        className={`mt-4 space-y-2.5 pl-6 leading-7 text-vetkathia-text/85 marker:text-vetkathia-primary-dark ${ordered ? 'list-decimal marker:font-bold' : 'list-disc'}`}
+        className={`mt-4 space-y-2.5 pl-6 leading-7 text-vetkathia-text/90 marker:text-vetkathia-primary-dark ${ordered ? 'list-decimal marker:font-bold' : 'list-disc'}`}
       >
         {block.split('\n').map((line) => (
           <li className="pl-1" key={line}>
@@ -123,7 +129,7 @@ function MarkdownBlock({ block }: { block: string }) {
     )
   }
 
-  return <p className="mt-4 leading-7 text-vetkathia-text/85">{renderInline(block)}</p>
+  return <p className="mt-4 leading-7 text-vetkathia-text/90">{renderInline(block)}</p>
 }
 
 export function MarkdownBlocks({ blocks }: { blocks: string[] }) {

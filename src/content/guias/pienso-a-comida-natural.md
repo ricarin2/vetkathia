@@ -1,111 +1,99 @@
-Haz el cambio poco a poco. Del pienso a la comida natural, calcula unos 21 días, sobre todo si quieres llegar a una dieta cruda (BARF). De comida cocinada a BARF, unos 14 días. Si se le ablandan las heces, no sigas avanzando: dale una dieta cocinada muy digestible hasta que se recupere.
+Para cambiar a tu perro de pienso a comida natural, hazlo poco a poco durante unos **21 días**. Ve quitando pienso y añadiendo comida cocinada, en tomas separadas. Si quieres darle BARF, pasa antes por 1 o 2 semanas de comida cocinada.
 
-Ningún calendario garantiza que no haya diarrea, pero ir despacio es lo que recomiendan las guías veterinarias.
+- **Si sus heces siguen firmes,** continúa.
+- **Si se ablandan,** no avances y dale comida cocinada fácil de digerir.
+- **Si hay sangre, vómitos o está decaído,** llama al veterinario.
 
-## Por qué un cambio brusco puede sentarle mal
+## ¿Cuánto dura el cambio de pienso a comida natural?
 
-Las bacterias de su intestino se adaptan a lo que come. Cuando la comida cambia de golpe, ellas también cambian, y las heces pueden ablandarse mientras tanto.
+Unos 21 días. Algunos perros necesitan más tiempo, sobre todo si llevan toda la vida comiendo pienso.
 
-- En un estudio con 12 perros, el cambio de un día para otro ablandó las heces. Sus bacterias intestinales tardaron unos 6 días en estabilizarse ([Lin y col., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9341101/)).
-- En otro con 24 perros, pasar de golpe de pienso a comida húmeda dio heces más blandas y con más agua ([Maturana y col., 2025](https://academic.oup.com/jas/article/8141085)).
-- No les pasa a todos. En un tercer estudio, con 12 perras, el cambio brusco no alteró la consistencia de las heces ([Oba y col., 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12312679/)).
-
-## ¿De verdad funciona mejor ir despacio?
-
-Todo apunta a que sí, aunque hay pocos estudios. El que lo comparó directamente se hizo con 13 cachorros de 6 meses. Los que cambiaron en una semana tuvieron heces más firmes que los que cambiaron de golpe. Hubo diarrea en el grupo del cambio brusco y ninguna en el gradual, pero eran tan pocos perros que esa última diferencia pudo deberse al azar ([Liao y col., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135323/)).
-
-Además, pasaban de un pienso a otro, no a comida natural. No hemos encontrado ningún ensayo que compare calendarios para ese cambio concreto.
-
-En consulta, Kathia prefiere ir despacio. Así las bacterias del intestino tienen tiempo de adaptarse y hay menos riesgo de disbiosis, que es el desequilibrio de esas bacterias.
-
-## Calendario orientativo
-
-Son los plazos con los que trabaja Kathia. Algunos perros necesitan más tiempo.
-
-| Cambio | Tiempo aproximado | Cómo se hace |
+| Cambio | Cuánto tarda | Cómo se hace |
 | --- | --- | --- |
-| De pienso a comida cocinada | 21 días | Se quita pienso poco a poco y se añade comida cocinada, en tomas separadas |
-| De pienso a BARF | 21 días o más | Primero, 1 o 2 semanas de comida cocinada. Después se introduce la cruda poco a poco |
-| De comida cocinada a BARF | 14 días | Se introduce la cruda poco a poco, vigilando las heces |
+| De pienso a comida cocinada | Unos 21 días | Menos pienso y más comida cocinada, poco a poco |
+| De pienso a BARF | 21 días o más | 1 o 2 semanas de comida cocinada y después la cruda, poco a poco |
+| De comida cocinada a BARF | Unos 14 días | Se introduce la cruda poco a poco |
 
-Las vísceras se dejan para el final, porque a muchos perros les cuesta más adaptarse a ellas.
+En otras webs leerás que bastan entre 7 y 10 días. Es lo habitual en guías veterinarias como la de la [Universidad de Guelph](https://ovcpetnutrition.uoguelph.ca/2025/05/21/tummy-troubles-a-guide-to-managing-acute-diarrhea-in-dogs) o la de [California en Davis](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf). Aquí te proponemos uno más prudente, porque pasar de pienso a comida natural es un cambio mayor que pasar de un pienso a otro.
 
-Estos plazos salen de su experiencia clínica y son más largos que los de las guías generales. La [AAHA](https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/nutritionalresources/petparent/aaha-tips-and-timelines.pdf), la asociación de hospitales veterinarios de Estados Unidos, habla de unos 7 días. La [Universidad de California en Davis](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf) pide 7 como mínimo y la [Universidad de Guelph](https://ovcpetnutrition.uoguelph.ca/2025/05/21/tummy-troubles-a-guide-to-managing-acute-diarrhea-in-dogs) propone 10.
+## Cómo hacer el cambio paso a paso
 
-## Antes de empezar
+1. **Consulta antes con un veterinario** si es un cachorro, está enfermo o toma medicación.
+2. **Prepara una receta completa.** No basta con carne y verduras: mira [qué debe llevar la comida casera](/guias/comida-casera-perros).
+3. **Pésalo** y apunta cómo son sus heces antes de empezar.
+4. **Quita un poco de pienso y añade un poco de comida cocinada.** Dalos en tomas distintas: por ejemplo, pienso por la mañana y cocinada por la noche.
+5. **Sube la cantidad solo si las heces siguen firmes.** Si dudas, espera unos días más.
+6. **Deja las vísceras para el final.** A muchos perros les cuesta más adaptarse a ellas.
+7. **No estrenes nada más a la vez.** Si cambias también los premios, no sabrás qué le ha sentado mal.
 
-1. **Consulta primero si está enfermo, toma medicación o es un cachorro.** En esos casos el cambio necesita una pauta propia.
-2. **Asegúrate de que la comida nueva es completa.** La comida casera sin una receta bien formulada suele quedarse corta en nutrientes. Lo explicamos en la [guía de comida casera](/guias/comida-casera-perros).
-3. **No cambies gramo por gramo.** El pienso lleva muy poca agua y la comida cocinada, mucha: alrededor de un 9 % y un 69 % en los productos de [un estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/). Con el mismo peso, la comida fresca suele aportar menos calorías.
-4. **Cambia una sola cosa cada vez.** Si a la vez estrenas premios o suplementos, no sabrás qué le ha sentado mal.
-5. **Apunta cada día** cómo son sus heces, si come con ganas y si vomita. Pésalo al empezar y al terminar.
+> **No sustituyas el pienso gramo por gramo.** El pienso lleva alrededor de un 9 % de agua y la comida cocinada, cerca de un 69 %, según [un estudio que comparó varios productos](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/). Con el mismo peso, la comida fresca suele darle menos calorías.
 
-## Qué es normal al pasar a comida natural
+## ¿Por qué le da diarrea al cambiar de comida?
 
-Puede que haga menos cantidad de heces. En un estudio con 12 perros, los que comían pienso hicieron entre 2 y 2,9 veces más heces que con comida cocinada, con la misma consistencia ([Do y col., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/)). Lo pagó la marca que fabrica esas comidas cocinadas.
+Porque las bacterias de su intestino están acostumbradas a lo que come. Si la comida cambia de golpe, necesitan unos días para adaptarse.
 
-## Si se le ablandan las heces
+En un [estudio con 12 perros](https://pmc.ncbi.nlm.nih.gov/articles/PMC9341101/), el cambio de un día para otro ablandó las heces, y las bacterias tardaron unos 6 días en estabilizarse. No les pasa a todos, y ningún calendario garantiza que no ocurra, pero ir despacio es lo que aconsejan las guías veterinarias.
 
-1. No sigas avanzando con la comida nueva.
-2. Dale una dieta cocinada de alta digestibilidad, es decir, muy fácil de digerir. Mantenla el tiempo que necesite, aunque el cambio se alargue. Si va a durar semanas, tiene que ser una receta completa pautada por su veterinario.
-3. Cuando esté estable, introduce poco a poco los alimentos y las proteínas nuevas. Deja las vísceras para el final.
-4. Ten siempre agua limpia a su alcance y deja los premios para más adelante.
-5. No le des antidiarreicos de personas si no te lo indica tu veterinario.
+## ¿Qué hago si se le ablandan las heces?
 
-Es la pauta de Kathia. La [Universidad de Cornell](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea) también aconseja una dieta fácil de digerir, y recuerda que las dietas blandas caseras no están equilibradas para usarlas a largo plazo.
+No sigas avanzando. No tienes que volver al pienso: dale comida cocinada muy fácil de digerir hasta que se recupere.
 
-### ¿Hay que dejarlo en ayunas?
+1. Deja de introducir alimentos nuevos.
+2. Quita los premios y ten siempre agua limpia a su alcance.
+3. Cuando las heces vuelvan a ser firmes, retoma el cambio más despacio.
+4. No le des antidiarreicos de personas si no te lo indica tu veterinario.
 
-Si la diarrea es fuerte, Kathia recomienda entre 12 y 24 horas sin comer, para que el intestino descanse. Siempre con agua a su alcance. La [Universidad de Cornell](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea) propone lo mismo.
+Si necesita esa comida suave durante semanas, pide a un veterinario una receta completa. Las dietas blandas caseras [no están equilibradas](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea) para usarlas mucho tiempo.
 
-No todos los veterinarios coinciden. Una [guía clínica](https://todaysveterinarypractice.com/gastroenterology/gi-intervention-approach-to-diagnosis-and-therapy-of-the-patient-with-acute-diarrhea/) no pasa de 12 horas y prefiere volver pronto a comidas pequeñas. No alargues el ayuno más de 24 horas. Si es un cachorro, está enfermo o además vomita, no lo decidas tú: llama a tu veterinario.
+### ¿Tengo que dejarlo en ayunas?
 
-## Cuándo llamar al veterinario
+Solo si la diarrea es fuerte y es un perro adulto sano. En ese caso, déjalo entre 12 y 24 horas sin comer, siempre con agua. Es también lo que propone la [Universidad de Cornell](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea). Algunos veterinarios prefieren [no pasar de 12 horas](https://todaysveterinarypractice.com/gastroenterology/gi-intervention-approach-to-diagnosis-and-therapy-of-the-patient-with-acute-diarrhea/), así que, si tienes dudas, llama al tuyo.
 
-Llama a tu veterinario si la diarrea dura más de uno o dos días. No esperes si ves algo de esto:
+No dejes en ayunas a un cachorro ni a un perro enfermo o que vomita sin hablar antes con tu veterinario.
+
+## ¿Cuándo debo llamar al veterinario?
+
+Si la diarrea dura más de uno o dos días. Llama sin esperar si ves algo de esto:
 
 - Sangre en las heces.
 - Heces negras y pegajosas: pueden indicar una hemorragia interna y son una urgencia.
 - Vómitos además de la diarrea.
 - Está decaído o no quiere comer.
 
-## ¿Y si tienes un gato?
+## ¿Qué cambios son normales?
 
-Este calendario es para perros. En gatos, la [AAHA](https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/nutritionalresources/petparent/aaha-tips-and-timelines.pdf) habla de hasta 40 días, y de uno o dos meses si está muy acostumbrado a una textura. Comprueba cada día que come lo suficiente.
+Es normal que haga menos cantidad de heces. En un [estudio con 12 perros](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/), con pienso hicieron entre 2 y 2,9 veces más heces que con comida cocinada, con la misma consistencia. Lo pagó una marca de comida cocinada.
 
 ## Preguntas frecuentes
 
-### ¿Se pueden mezclar pienso y comida natural?
+### ¿Se puede mezclar pienso con comida natural?
 
-En la misma toma, Kathia lo desaconseja. Tampoco mezcla la comida cocinada con la cruda. Durante el cambio las da por separado: por ejemplo, pienso por la mañana y comida cocinada por la noche.
+Mejor no en la misma toma. Durante el cambio, dale una comida de pienso y otra de comida natural. Tampoco mezcles la cocinada con la cruda. Es una recomendación prudente para cuidar su digestión, aunque no está demostrado que mezclarlas le siente mal a todos los perros.
 
-Su motivo es que cada comida se digiere a un ritmo distinto y juntarlas puede alterar el intestino. Es un criterio clínico: no hemos encontrado estudios que lo hayan comprobado, y algunas guías veterinarias sí las mezclan durante el cambio.
+### ¿Puedo cambiarle la comida de golpe?
 
-### ¿Tengo que quitarle el pienso del todo?
+No es lo recomendable. [Algunos perros lo toleran](https://pmc.ncbi.nlm.nih.gov/articles/PMC12312679/), pero en otros las heces se ablandan. Solo compensa hacerlo rápido si te lo pide tu veterinario.
 
-De golpe, no. Con una transición bien hecha, el pienso se va quitando poco a poco mientras aumenta la comida natural.
+### ¿Puedo pasar directamente del pienso a la dieta BARF?
 
-### ¿Ayuda darle un probiótico, un prebiótico o un posbiótico?
+Es mejor que no. Empieza con 1 o 2 semanas de comida cocinada e introduce después la cruda poco a poco. Antes de decidirte, lee [las diferencias entre cocinada y cruda](/guias/comida-casera-perros#comida-cocinada-o-barf-cual-es-mejor).
 
-Kathia prefiere los prebióticos y los posbióticos para cuidar la microbiota. Los probióticos son bacterias vivas; los prebióticos, fibras que alimentan a las bacterias buenas; y los posbióticos, bacterias inactivadas o sustancias que producen.
+### ¿Le ayuda tomar probióticos durante el cambio?
 
-Los estudios todavía no permiten elegir un ganador:
+No son imprescindibles. Si quieres apoyar su intestino, te recomendamos empezar por prebióticos (fibras que alimentan a las bacterias buenas) o posbióticos (bacterias inactivadas o sustancias que producen). Los estudios aún no señalan un ganador, y en perros sanos una [revisión de 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299376/) no vio que los posbióticos cambiaran las heces. Pregunta a tu veterinario cuál encaja con tu perro.
 
-- **Posbióticos:** una [revisión de 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299376/) no encontró diferencias en las heces de perros sanos. En un [ensayo de 2026](https://www.mdpi.com/2813-9372/3/2/19) con 20 perros de heces blandas, uno concreto las mejoró un poco. Lo pagó el fabricante.
-- **Probiótico con prebióticos y arcillas:** en 148 perros con diarrea aguda, una pasta la acortó de 47 a 32 horas ([Nixon y col., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6524086)). También la pagó el fabricante.
+### ¿Sirve este calendario para un gato?
 
-Cada producto es distinto. Pregunta a tu veterinario cuál encaja con tu perro.
+No. Los gatos suelen necesitar más tiempo: hasta 40 días, y uno o dos meses si están muy acostumbrados a una textura, según la [AAHA](https://www.aaha.org/wp-content/uploads/globalassets/05-pet-health-resources/nutritionalresources/petparent/aaha-tips-and-timelines.pdf), la asociación de hospitales veterinarios de Estados Unidos. Comprueba cada día que come lo suficiente.
 
 ## ¿No sabes por dónde empezar?
 
-Haz el [test gratuito de alimentación](/test-alimentacion) y verás qué conviene revisar. Si prefieres hablarlo, en la [Valoración Nutricional](/planes) vemos por videollamada qué come y qué cambiar primero. Con el Plan con Acompañamiento, Kathia te guía durante los primeros 14 días del cambio. Si el tuyo necesita más, continúas con las pautas de tu plan.
+Haz el test gratuito y verás qué conviene revisar en su alimentación. Si quieres que te guiemos, el [Plan con Acompañamiento](/planes) incluye los primeros 14 días del cambio y las pautas para terminarlo.
 
 ## Fuentes
 
 - Lin C.Y. y col. [Cambio brusco de dieta y microbiota fecal en perros adultos](https://pmc.ncbi.nlm.nih.gov/articles/PMC9341101/). *Anim Microbiome*. 2022;4:46. Financiado en parte por NomNomNow, marca de comida fresca.
-- Maturana M. y col. [Cambio brusco de pienso a comida húmeda](https://academic.oup.com/jas/article/8141085). *J Anim Sci*. 2025;103:skaf143.
 - Oba P.M. y col. [Cambio brusco de dieta y *Bacillus subtilis*](https://pmc.ncbi.nlm.nih.gov/articles/PMC12312679/). *Front Vet Sci*. 2025;12:1617072. Financiado por Kerry Group.
-- Liao P. y col. [Cambio brusco frente a gradual en cachorros](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135323/). *Animals*. 2023;13(8):1300.
 - Do S. y col. [Pienso, comida fresca y comida cocinada en perros](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/). *J Anim Sci*. 2021;99(2):skab028. Financiado por JustFoodForDogs.
 - Universidad de Guelph. [Guía sobre la diarrea aguda en perros](https://ovcpetnutrition.uoguelph.ca/2025/05/21/tummy-troubles-a-guide-to-managing-acute-diarrhea-in-dogs). 2025.
 - Universidad de Cornell. [Diarrea en perros](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea).
@@ -113,5 +101,3 @@ Haz el [test gratuito de alimentación](/test-alimentacion) y verás qué convie
 - Universidad de California en Davis. [Preguntas frecuentes del servicio de nutrición](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf). 2023.
 - Today’s Veterinary Practice. [Diagnóstico y tratamiento de la diarrea aguda](https://todaysveterinarypractice.com/gastroenterology/gi-intervention-approach-to-diagnosis-and-therapy-of-the-patient-with-acute-diarrhea/).
 - [Efectos de los posbióticos en la salud del perro: revisión sistemática y metaanálisis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299376/). 2025.
-- Sordillo y col. [Un posbiótico y la consistencia de las heces en perros](https://www.mdpi.com/2813-9372/3/2/19). *Pets*. 2026;3(2):19. Financiado por Kingdom, el fabricante.
-- Nixon S.L. y col. [Pasta con probiótico y prebióticos en la diarrea aguda](https://pmc.ncbi.nlm.nih.gov/articles/PMC6524086). *J Vet Intern Med*. 2019;33(3):1286-1294. Financiado por ADM Protexin, el fabricante.

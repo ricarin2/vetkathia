@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { BookingButton } from '../components/common/BookingButton'
@@ -6,16 +7,44 @@ import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Button } from '../components/ui/button'
 import { aboutCredentials } from '../data/about'
-import { guideList, guides, guidesReviewed, type GuideSlug } from '../data/guides'
+import { guideList, guides, guidesUpdated, type GuideSlug } from '../data/guides'
 import { valuationPrice } from '../data/plans'
 import { createGuidePageStructuredData } from '../data/structuredData'
 import { trackCTAClick } from '../lib/analytics'
-import { parseMarkdown } from '../lib/markdown'
+import { parseMarkdown, slugify, toFaqItems, toPlainText } from '../lib/markdown'
 
 const h2Class =
-  'mt-12 text-2xl font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl'
+  'mt-12 text-[1.625rem] font-extrabold leading-tight tracking-[-0.02em] text-vetkathia-text sm:text-3xl'
 const linkClass =
   'font-semibold text-vetkathia-primary-dark underline decoration-1 underline-offset-4 hover:text-vetkathia-text'
+
+const faqTitle = 'Preguntas frecuentes'
+
+function FaqList({ items }: { items: ReturnType<typeof toFaqItems> }) {
+  return (
+    <div className="mt-4 divide-y divide-vetkathia-border border-y border-vetkathia-border">
+      {items.map(({ blocks, question }) => (
+        <details className="group" key={question}>
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
+            <h3
+              className="text-lg font-bold leading-snug text-vetkathia-text"
+              id={slugify(question)}
+            >
+              {question}
+            </h3>
+            <ChevronDown
+              aria-hidden="true"
+              className="size-5 shrink-0 text-vetkathia-primary-dark transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <div className="pb-5 [&>p:first-child]:mt-0">
+            <MarkdownBlocks blocks={blocks} />
+          </div>
+        </details>
+      ))}
+    </div>
+  )
+}
 
 /** El texto llega de src/content/guias. Las dos últimas secciones son la llamada a la acción y las fuentes. */
 export function GuidePage({ content, slug }: { content: string; slug: GuideSlug }) {
@@ -23,6 +52,22 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
   const { intro, sections } = parseMarkdown(content)
   const body = sections.slice(0, -2)
   const [nextStep, sources] = sections.slice(-2)
+  const faqItems = toFaqItems(body.find((section) => section.title === faqTitle)?.blocks ?? [])
+
+  const tableOfContents = (
+    <ul className="mt-1 divide-y divide-vetkathia-border">
+      {body.map((section) => (
+        <li key={section.id}>
+          <a
+            className="flex min-h-11 items-center py-2 leading-6 text-vetkathia-text hover:text-vetkathia-primary-dark hover:underline hover:underline-offset-4"
+            href={`#${section.id}`}
+          >
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
     <>
@@ -32,10 +77,19 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
         ogType="article"
         title={guide.seoTitle}
       />
-      <StructuredData data={createGuidePageStructuredData(guide)} />
+      <StructuredData
+        data={createGuidePageStructuredData(
+          guide,
+          faqItems.map(({ blocks, question }) => ({
+            answer: blocks.map(toPlainText).join(' '),
+            question,
+          })),
+        )}
+      />
 
       <article className="px-5 pb-16 pt-6 sm:px-8 sm:pt-10 lg:px-10 lg:pb-24">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-2xl lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between lg:gap-12">
+          <div className="min-w-0 text-[1.0625rem]">
           <Link className={`inline-flex min-h-11 items-center ${linkClass}`} to="/guias">
             Todas las guías
           </Link>
@@ -43,58 +97,60 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
             {guide.heading}
           </h1>
 
-          <div className="mt-6 flex items-start gap-4">
+          <div className="mt-5 flex items-center gap-3">
             <img
               alt=""
-              className="aspect-square w-14 shrink-0 rounded-full object-cover object-top"
-              height="56"
+              className="aspect-square w-11 shrink-0 rounded-full object-cover object-top"
+              height="44"
               src="/images/kathia-vet-192.webp"
-              width="56"
+              width="44"
             />
-            <div className="text-sm leading-6 text-vetkathia-muted">
-              <p>
-                <Link className={linkClass} to="/sobre-mi">
-                  Kathia Sovero
-                </Link>
-                , veterinaria colegiada n.º {aboutCredentials.licenseNumber}
-              </p>
-              <p>
-                {aboutCredentials.postgraduate.name} ({aboutCredentials.postgraduate.university})
-              </p>
-              <p>
-                Revisada el <time dateTime={guidesReviewed.iso}>{guidesReviewed.label}</time>
-              </p>
-            </div>
+            <p className="text-sm leading-5 text-vetkathia-muted">
+              Por{' '}
+              <Link className={linkClass} to="/sobre-mi">
+                Kathia Sovero
+              </Link>
+              , veterinaria
+              <br />
+              Actualizada el <time dateTime={guidesUpdated.iso}>{guidesUpdated.label}</time>
+            </p>
           </div>
 
-          <div className="mt-7 rounded-2xl bg-vetkathia-surface px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
-            <MarkdownBlocks blocks={intro} />
-          </div>
-
-          <nav aria-labelledby="indice" className="mt-8">
-            <h2 className="font-bold text-vetkathia-text" id="indice">
-              En esta guía
+          <section
+            aria-labelledby="respuesta-rapida"
+            className="mt-6 rounded-2xl bg-white p-5 shadow-card sm:p-6"
+          >
+            <h2 className="text-lg font-extrabold text-vetkathia-text" id="respuesta-rapida">
+              Respuesta rápida
             </h2>
-            <ul className="mt-1 divide-y divide-vetkathia-border">
-              {body.map((section) => (
-                <li key={section.id}>
-                  <a
-                    className="flex min-h-11 items-center py-2 leading-6 text-vetkathia-text underline decoration-vetkathia-border underline-offset-4 hover:text-vetkathia-primary-dark"
-                    href={`#${section.id}`}
-                  >
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <div className="[&>p:first-child]:mt-2">
+              <MarkdownBlocks blocks={intro} />
+            </div>
+          </section>
+
+          <details className="group mt-4 rounded-2xl border border-vetkathia-border px-5 lg:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold text-vetkathia-text [&::-webkit-details-marker]:hidden">
+              Qué encontrarás en esta guía
+              <ChevronDown
+                aria-hidden="true"
+                className="size-5 shrink-0 text-vetkathia-primary-dark transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <nav aria-label="Índice de la guía" className="pb-2">
+              {tableOfContents}
+            </nav>
+          </details>
 
           {body.map((section) => (
             <section aria-labelledby={section.id} key={section.id}>
               <h2 className={h2Class} id={section.id}>
                 {section.title}
               </h2>
-              <MarkdownBlocks blocks={section.blocks} />
+              {section.title === faqTitle ? (
+                <FaqList items={faqItems} />
+              ) : (
+                <MarkdownBlocks blocks={section.blocks} />
+              )}
             </section>
           ))}
 
@@ -124,10 +180,23 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
             </div>
           </section>
 
-          <p className="mt-6 text-sm leading-6 text-vetkathia-muted">
-            Esta guía es informativa. No sustituye a tu veterinario habitual ni sirve para
-            urgencias.
-          </p>
+          <section aria-labelledby="autora" className="mt-10 text-base leading-7">
+            <h2 className="text-lg font-extrabold text-vetkathia-text" id="autora">
+              Quién firma esta guía
+            </h2>
+            <p className="mt-2 text-vetkathia-text/90">
+              Kathia Sovero, veterinaria colegiada n.º {aboutCredentials.licenseNumber}, con{' '}
+              {aboutCredentials.postgraduate.name} ({aboutCredentials.postgraduate.university}).
+            </p>
+            <p className="mt-3 text-vetkathia-text/90">
+              Los datos vienen de los estudios y guías que enlazamos. {guide.criteria} son
+              recomendaciones profesionales suyas, no resultados de un estudio.
+            </p>
+            <p className="mt-3 text-vetkathia-text/90">
+              Esta guía es informativa. No sustituye a tu veterinario habitual ni sirve para
+              urgencias.
+            </p>
+          </section>
 
           <details className="mt-8 rounded-2xl border border-vetkathia-border bg-white/60 px-5 py-4">
             <summary className="cursor-pointer font-semibold text-vetkathia-text">
@@ -151,6 +220,14 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
                 </li>
               ))}
           </ul>
+          </div>
+
+          <aside className="hidden lg:block">
+            <nav aria-label="Índice de la guía" className="sticky top-28 text-[0.9375rem]">
+              <p className="font-bold text-vetkathia-text">En esta guía</p>
+              {tableOfContents}
+            </nav>
+          </aside>
         </div>
       </article>
     </>

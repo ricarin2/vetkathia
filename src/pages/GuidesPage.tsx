@@ -21,8 +21,8 @@ export function GuidesPage() {
             Guías de alimentación para perros
           </h1>
           <p className="mt-4 leading-7 text-vetkathia-text/85">
-            Escritas con estudios que puedes consultar y con el criterio de Kathia, veterinaria.
-            Cada guía separa lo que está demostrado de lo que es experiencia en consulta.
+            Respuestas claras para darle de comer mejor, con pasos que puedes seguir en casa y las
+            fuentes que las respaldan.
           </p>
           <ul className="mt-8 divide-y divide-vetkathia-border border-y border-vetkathia-border">
             {guideList.map((guide) => (

@@ -9,6 +9,21 @@ export function slugify(text: string) {
     .replace(/^-|-$/g, '')
 }
 
+/** Texto sin marcas (negrita, cursiva y enlaces), para los datos estructurados. */
+export function toPlainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*+/g, '')
+}
+
+/** Agrupa los bloques de «Preguntas frecuentes»: cada ### es una pregunta. */
+export function toFaqItems(blocks: string[]) {
+  const items: { blocks: string[]; question: string }[] = []
+  for (const block of blocks) {
+    if (block.startsWith('### ')) items.push({ blocks: [], question: block.slice(4) })
+    else items.at(-1)?.blocks.push(block)
+  }
+  return items
+}
+
 /** Separa la introducción y las secciones de segundo nivel. */
 export function parseMarkdown(source: string) {
   const [intro, ...rest] = source.trim().split(/^## /m)

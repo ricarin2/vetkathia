@@ -1,5 +1,5 @@
 import { aboutCredentials } from './about'
-import { type Guide, guidesPageDescription, guidesReviewed } from './guides'
+import { type Guide, guidesPageDescription, guidesUpdated } from './guides'
 import { pathologyIncludes, pathologyPlans, plans, valuationPrice } from './plans'
 import { siteConfig } from './site'
 
@@ -484,7 +484,7 @@ export function createGuidesPageStructuredData() {
   })
 }
 
-export function createGuidePageStructuredData(guide: Guide) {
+export function createGuidePageStructuredData(guide: Guide, faqItems: FaqStructuredDataItem[]) {
   const articleId = fragmentUrl(guide.path, 'article')
   const page = createPageGraph({
     breadcrumb: [
@@ -493,6 +493,7 @@ export function createGuidePageStructuredData(guide: Guide) {
       { name: guide.heading, path: guide.path },
     ],
     description: guide.description,
+    faqItems,
     name: guide.seoTitle,
     path: guide.path,
     primaryEntityId: articleId,
@@ -504,7 +505,7 @@ export function createGuidePageStructuredData(guide: Guide) {
       '@id': articleId,
       '@type': 'Article',
       author: { '@id': ids.kathia },
-      dateModified: guidesReviewed.iso,
+      dateModified: guidesUpdated.iso,
       description: guide.description,
       headline: guide.heading,
       image: absoluteUrl('/images/og-vetkathia.jpg'),
