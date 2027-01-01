@@ -1,5 +1,7 @@
 Para cambiar a tu perro de pienso a comida natural, hazlo poco a poco durante unos **21 días**. Ve quitando pienso y añadiendo comida cocinada, en tomas separadas. Si quieres darle BARF, pasa antes por 1 o 2 semanas de comida cocinada.
 
+Seguro que te apetece quitarle el pienso mañana mismo. Ve con calma: si corres, su barriga te lo hará saber. Mientras dure el cambio, sus heces te dicen qué toca hacer:
+
 - :firme: **Heces firmes.** Sigue con el cambio.
 - :blanda: **Heces blandas.** No avances y dale comida cocinada fácil de digerir.
 - :alerta: **Sangre, vómitos o decaimiento.** Llama al veterinario.
@@ -16,9 +18,11 @@ Unos 21 días. Si tu perro lleva toda la vida comiendo pienso, puede necesitar a
 | De pienso a BARF | 21 días o más | 1 o 2 semanas de comida cocinada y después la cruda, poco a poco |
 | De comida cocinada a BARF | Unos 14 días | Se introduce la cruda poco a poco |
 
-Para cambiar de un pienso a otro bastan de [7](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf) a [10 días](https://ovcpetnutrition.uoguelph.ca/2025/05/21/tummy-troubles-a-guide-to-managing-acute-diarrhea-in-dogs). Pasar a comida natural es un cambio mayor: cambian los ingredientes, la textura y la cantidad de agua. Por eso su intestino necesita más tiempo.
+Para cambiar de un pienso a otro bastan de [7](https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/FAQs-NSS-2023_0.pdf) a [10 días](https://ovcpetnutrition.uoguelph.ca/2025/05/21/tummy-troubles-a-guide-to-managing-acute-diarrhea-in-dogs). Pasar a comida natural es un cambio mayor: cambian los ingredientes, la textura y la cantidad de agua. Por eso te recomendamos ir más despacio.
 
 ## Cómo hacer el cambio paso a paso
+
+Con los plazos claros, esto es lo que tienes que hacer en casa:
 
 1. **Consulta antes con un veterinario** si es un cachorro, está enfermo o toma medicación.
 2. **Prepara una receta completa.** No basta con carne y verduras: mira [qué debe llevar la comida casera](/guias/comida-casera-perros).
@@ -32,13 +36,13 @@ Para cambiar de un pienso a otro bastan de [7](https://www.vetmed.ucdavis.edu/si
 
 ## ¿Por qué le da diarrea al cambiar de comida?
 
-Porque las bacterias de su intestino están acostumbradas a lo que come. Cuando la comida cambia de golpe, tardan [unos 6 días](https://pmc.ncbi.nlm.nih.gov/articles/PMC9341101/) en estabilizarse y, mientras tanto, las heces se ablandan.
+Porque las bacterias de su intestino están acostumbradas a lo que come. Si la comida cambia de golpe, las heces se ablandan y esas bacterias tardan [unos 6 días](https://pmc.ncbi.nlm.nih.gov/articles/PMC9341101/) en estabilizarse.
 
-Con un cambio lento, esas bacterias se adaptan poco a poco. Aun así, puede haber algún día de heces más blandas. Lo importante es saber cómo actuar.
+Con un cambio lento se adaptan poco a poco. Aun así, puede tener algún día malo. No te asustes, pero tampoco sigas como si nada.
 
 ## ¿Qué hago si se le ablandan las heces?
 
-No sigas avanzando. No tienes que volver al pienso: dale comida cocinada muy fácil de digerir hasta que se recupere.
+Para ahí. No hace falta volver al pienso: dale comida cocinada muy fácil de digerir hasta que se recupere.
 
 1. Deja de introducir alimentos nuevos.
 2. Quita los premios y ten siempre agua limpia a su alcance.
@@ -64,17 +68,17 @@ Si la diarrea dura más de uno o dos días. Llama sin esperar si ves algo de est
 
 ## ¿Qué cambios son normales?
 
-Hará menos cantidad de heces, y es buena señal que sigan firmes. Con pienso, un perro hace [entre 2 y 2,9 veces más heces](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/) que con comida cocinada.
+Que haga menos cantidad de heces. Con pienso, un perro hace [entre 2 y 2,9 veces más heces](https://pmc.ncbi.nlm.nih.gov/articles/PMC8611730/) que con comida cocinada.
 
 ## Preguntas frecuentes
 
 ### ¿Se puede mezclar pienso con comida natural?
 
-Mejor en tomas separadas: por ejemplo, pienso por la mañana y comida natural por la noche. Haz lo mismo con la cocinada y la cruda. Así su digestión es más sencilla de controlar y, si algo le sienta mal, sabrás qué ha sido.
+Mejor en tomas separadas: por ejemplo, pienso por la mañana y comida natural por la noche. Haz lo mismo con la cocinada y la cruda. Así, si algo le sienta mal, sabrás qué ha sido.
 
 ### ¿Puedo cambiarle la comida de golpe?
 
-No. Un cambio brusco puede ablandarle las heces durante varios días. Hazlo rápido solo si te lo indica tu veterinario.
+No. Un cambio brusco puede ablandarle las heces. Hazlo rápido solo si te lo indica tu veterinario.
 
 ### ¿Puedo pasar directamente del pienso a la dieta BARF?
 
@@ -82,7 +86,7 @@ No conviene. Empieza con 1 o 2 semanas de comida cocinada y después introduce l
 
 ### ¿Le ayuda tomar probióticos durante el cambio?
 
-Un perro sano con heces firmes no los necesita: los posbióticos, por ejemplo, [no cambian sus heces](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299376/). Si tiene el intestino delicado, empieza por prebióticos, que son fibras que alimentan a las bacterias buenas, o por posbióticos, que son bacterias inactivadas o sustancias que producen. Tu veterinario te dirá cuál y en qué dosis.
+Un perro sano con heces firmes no los necesita: los posbióticos, por ejemplo, [no mejoran sus heces](https://pmc.ncbi.nlm.nih.gov/articles/PMC12299376/). Si tiene el intestino delicado, empieza por prebióticos, que son fibras que alimentan a las bacterias buenas, o por posbióticos, que son bacterias inactivadas o sustancias que producen. Tu veterinario te dirá cuál y en qué dosis.
 
 ### ¿Sirve este calendario para un gato?
 

@@ -20,7 +20,7 @@ export type Guide = {
 }
 
 /** Última actualización del texto. Cámbiala solo si cambia el contenido. */
-export const guidesUpdated = { iso: '2026-12-31', label: '31 de diciembre de 2026' }
+export const guidesUpdated = { iso: '2027-01-01', label: '1 de enero de 2027' }
 
 // El texto de cada guía está en src/content/guias/<slug>.md, con sus fuentes.
 export const guides: Record<GuideSlug, Guide> = {
@@ -66,6 +66,9 @@ export const guides: Record<GuideSlug, Guide> = {
 
 export const guideImage = (slug: GuideSlug, width: 640 | 1200) =>
   `/images/guias/${guides[slug].image}-${width}.webp`
+
+/** Foto para compartir en redes (JPG, 1200 × 900). */
+export const guideShareImage = (slug: GuideSlug) => `/images/guias/${guides[slug].image}-1200.jpg`
 
 export const guideList = Object.values(guides)
 

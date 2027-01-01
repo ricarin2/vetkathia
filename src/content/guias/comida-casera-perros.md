@@ -1,5 +1,7 @@
 La comida casera para perros debe llevar **proteína animal, vísceras, grasas, vegetales y suplementos** como el calcio y el yodo, en cantidades calculadas para cada perro. Puede ser una buena opción, pero solo si la receta es completa.
 
+Cocinar para tu perro es un gesto de cariño, pero natural no significa improvisado. Si a la receta le falta calcio o yodo, no lo vas a ver en el cuenco. Antes de encender el fuego, ten claro esto:
+
 - **Carne con arroz no es una dieta completa.**
 - **Los suplementos no son opcionales.** Sin ellos, es fácil que le falten calcio o yodo.
 - **La cocinada es más prudente que la cruda,** por las bacterias.
@@ -11,10 +13,12 @@ Sí, cuando la receta es completa y está calculada para tu perro. La mayoría d
 - Al 95 % de [200 recetas de libros y webs](https://www.ucdavis.edu/news/homemade-dog-food-recipes-can-be-risky-business-study-finds) le faltaba al menos un nutriente esencial.
 - Solo el 6 % de las dietas que cocinaban [1.726 dueños](https://vetmed.tamu.edu/news/press-releases/homemade-dog-diets/) podía ser completa.
 
+La diferencia entre unas y otras está en lo que llevan y en cuánto llevan. Empecemos por los ingredientes.
+
 ## ¿Qué debe llevar la comida casera para perros?
 
 - :carne: **Proteína animal, sobre todo carne muscular.** Aporta los aminoácidos que necesita. Sola no basta: tiene mucho fósforo y poco calcio.
-- :visceras: **Vísceras.** Aportan minerales como el zinc y el cobre. Al [69 % de las recetas](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) le falta zinc.
+- :visceras: **Vísceras.** Aportan minerales como el zinc y el cobre. Al [69 % de las recetas analizadas](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) le faltaba zinc.
 - :grasas: **Grasas.** Dan energía y ácidos grasos esenciales. No cambies un aceite por otro.
 - :vegetales: **Vegetales.** Dan hidratos de carbono y fibra. No tiene que ser arroz.
 - :calcio: **Calcio.** Mantiene los huesos y equilibra el fósforo de la carne.
@@ -61,7 +65,9 @@ Háblalo antes con un veterinario. No todos los perros la toleran, y también ne
 
 ## Errores comunes con la comida casera
 
-1. **Copiar una receta de internet.** El [92 %](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) da instrucciones vagas o incompletas.
+La mayoría se cometen con buena intención:
+
+1. **Copiar una receta de internet.** El [92 % de las analizadas](https://scispace.com/pdf/evaluation-of-recipes-of-home-prepared-maintenance-diets-for-3uqib6xqgi.pdf) daba instrucciones vagas o incompletas.
 2. **Cambiar ingredientes sobre la marcha.** Si algo no te encaja, pide que te ajusten la receta.
 3. **Quitar los suplementos.** La comida cocinada no lleva huesos, así que hay que añadir el calcio.
 4. **Creer que variando se compensa.** Aunque alternes varias recetas incompletas, sigue faltando zinc.

@@ -7,7 +7,7 @@ import { SEOHead } from '../components/common/SEOHead'
 import { StructuredData } from '../components/common/StructuredData'
 import { Button } from '../components/ui/button'
 import { aboutCredentials } from '../data/about'
-import { guideImage, guideList, guides, guidesUpdated, type GuideSlug } from '../data/guides'
+import { guideImage, guideList, guides, guideShareImage, guidesUpdated, type GuideSlug } from '../data/guides'
 import { valuationPrice } from '../data/plans'
 import { createGuidePageStructuredData } from '../data/structuredData'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -79,6 +79,9 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
       <SEOHead
         canonicalPath={guide.path}
         description={guide.description}
+        ogImage={guideShareImage(slug)}
+        ogImageAlt={guide.imageAlt}
+        ogImageHeight={900}
         ogType="article"
         title={guide.seoTitle}
       />

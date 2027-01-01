@@ -506,6 +506,7 @@ export function createGuidePageStructuredData(guide: Guide, faqItems: FaqStructu
       '@type': 'Article',
       author: { '@id': ids.kathia },
       dateModified: guidesUpdated.iso,
+      datePublished: '2027-01-01',
       description: guide.description,
       headline: guide.heading,
       image: absoluteUrl(guideImage(guide.slug, 1200)),
