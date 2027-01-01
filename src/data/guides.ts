@@ -11,6 +11,8 @@ export type Guide = {
   /** Meta description, igual en el JSON-LD. */
   description: string
   heading: string
+  /** Nombre del archivo en public/images/guias. Si cambias la foto, cámbiale el nombre: se guarda 7 días en el navegador. */
+  image: string
   imageAlt: string
   path: string
   seoTitle: string
@@ -28,6 +30,7 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Cambia de pienso a comida natural en unos 21 días: calendario, pasos, qué hacer si tu perro tiene heces blandas o diarrea y cuándo ir al veterinario.',
     heading: 'Cómo cambiar de pienso a comida natural a tu perro',
+    image: 'kathia-yorkshire',
     imageAlt: 'Kathia sonríe con un yorkshire en brazos y un cuenco de comida natural en la mano',
     path: '/guias/pienso-a-comida-natural',
     seoTitle: 'Cambiar de pienso a comida natural: guía para perros',
@@ -39,7 +42,8 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Qué debe comer un perro senior, cuánta proteína necesita, si le conviene un pienso senior, qué suplementos funcionan y qué hacer si no quiere comer.',
     heading: 'Qué debe comer un perro senior',
-    imageAlt: 'Kathia con un cuenco de comida natural junto a un perro grande de pelo dorado',
+    image: 'perros-y-gatos',
+    imageAlt: 'Ilustración de varios perros y gatos, con un perro mayor de cara blanca en el centro',
     path: '/guias/alimentar-perro-senior',
     seoTitle: 'Qué debe comer un perro senior: guía veterinaria',
     slug: 'alimentar-perro-senior',
@@ -51,7 +55,8 @@ export const guides: Record<GuideSlug, Guide> = {
     description:
       'Qué debe llevar la comida casera para perros, qué suplementos necesita, alimentos prohibidos, cocinada o BARF y cuánto dura en la nevera.',
     heading: 'Comida casera para perros: qué debe llevar y qué evitar',
-    imageAlt: 'Cuenco de comida casera para perros con carne, zanahoria y guisantes',
+    image: 'kathia-perro-cuenco',
+    imageAlt: 'Kathia con un cuenco de comida casera junto a un perro grande',
     path: '/guias/comida-casera-perros',
     seoTitle: 'Comida casera para perros: qué debe llevar | VetKathia',
     slug: 'comida-casera-perros',
@@ -60,7 +65,7 @@ export const guides: Record<GuideSlug, Guide> = {
 }
 
 export const guideImage = (slug: GuideSlug, width: 640 | 1200) =>
-  `/images/guias/${slug}-${width}.webp`
+  `/images/guias/${guides[slug].image}-${width}.webp`
 
 export const guideList = Object.values(guides)
 

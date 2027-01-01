@@ -117,9 +117,9 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
           <div className="mt-5 sm:max-w-md">
           <img
             alt={guide.imageAlt}
-            className="aspect-[3/2] w-full object-cover"
+            className="aspect-[4/3] w-full object-cover"
             fetchPriority="high"
-            height="800"
+            height="900"
             sizes="(min-width: 640px) 448px, 100vw"
             src={guideImage(slug, 1200)}
             srcSet={`${guideImage(slug, 640)} 640w, ${guideImage(slug, 1200)} 1200w`}
@@ -219,8 +219,8 @@ export function GuidePage({ content, slug }: { content: string; slug: GuideSlug 
                   <Link className="group block" to={item.path}>
                     <img
                       alt=""
-                      className="aspect-[3/2] w-full object-cover"
-                      height="427"
+                      className="aspect-[4/3] w-full object-cover"
+                      height="480"
                       loading="lazy"
                       src={guideImage(item.slug, 640)}
                       width="640"
