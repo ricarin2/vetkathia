@@ -55,6 +55,11 @@ Reglas del flujo (ver `src/lib/integrations.ts`, `src/pages/CheckoutPage.tsx`):
   siguen los factores de riesgo de la WSAVA (2011) y la AAHA (2021, 2023); fuentes citadas en la propia página.
 - **Calculadora de edad** (`/calculadora-edad-perro-gato`, `src/data/petAge.ts`): sin email y sin guardar datos. Ricardo
   (23/12/2026) pide que todo salga de estudios o guías citadas, nada inventado: no cambies cifras ni consejos sin su fuente.
+- **Guías** (`/guias`, `src/data/guides.ts`): el texto de cada una está en `src/content/guias/*.md`, con sus fuentes. Lo revisan Kathia y Ricardo:
+  no cambies datos ni consejos sin fuente o sin su visto bueno, y lo que es criterio de Kathia se dice en «Quién firma esta guía» (`criteria`), nunca como demostrado.
+  Tono (Ricardo, 31/12/2026): hablan al lector de tú, sin «Kathia prefiere», «en consulta», «según», «suele decirse» ni comentarios sobre la búsqueda de estudios: afirmación directa con el enlace a su fuente, y si la fuente no da para afirmarlo, no se escribe. Títulos en
+  forma de pregunta, respuesta corta al principio de cada apartado y móvil primero. Fondo blanco, foto de cabecera (`public/images/guias/`) y dibujos propios
+  (`GuideDrawings.tsx`; en el texto, `- :nombre:` y `!figura:nombre`), sin tarjetas con sombra.
 - **Stripe**: preparado, **no activo** (`api/create-checkout-session.ts`, `api/checkout-session.ts`,
   `api/stripe-webhook.ts`, `src/lib/checkout.ts`). No lo actives sin decisión explícita de Ricardo.
   Si se activa: secretos sin prefijo `VITE_`, precios por allowlist en servidor, webhook con firma.

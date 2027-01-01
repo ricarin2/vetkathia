@@ -80,6 +80,10 @@ export function Footer() {
       href: '/calculadora-edad-perro-gato',
       label: 'Calculadora de edad',
     },
+    {
+      href: '/guias',
+      label: 'Guías de alimentación',
+    },
   ]
   const availableSocialLinks = (siteConfig.socialLinks ?? []).filter(
     (item) => item.href && item.href !== '#',
