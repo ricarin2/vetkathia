@@ -339,6 +339,8 @@ endpoint propio o backend futuro.
 - `/cookies`
 - `/condiciones`
 - `/desistir`
+- `/test-alimentacion`
+- `/calculadora-edad-perro-gato`
 
 ## Qué No Está Implementado
 
@@ -376,8 +378,8 @@ dentro de Cal.com.
   anchos (`srcset`). `og-vetkathia.jpg` es la imagen para redes sociales.
 - No se usan imágenes externas con copyright.
 - No hay testimonios reales inventados.
-- Las páginas legales contienen marcadores editables `[COMPLETAR: ...]` y
-  requieren revisión profesional antes de publicar en producción.
+- Las páginas legales están completas (`src/data/legal.ts`). Si se añade un
+  marcador `[COMPLETAR: ...]`, la reserva se bloquea.
 
 ## Estados De Integración Y Fallbacks
 
@@ -415,6 +417,14 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
   `src/data/legal.ts`. La contratación debe seguir bloqueada.
 - Cuestionario enviado: con endpoint real configurado, envía un cuestionario y
   verifica la redirección a `/gracias?plan=...&questionnaire=sent`.
+- Plan correcto: abre el cuestionario con cada `plan` (`valuation`,
+  `personalized`, `accompaniment`, `pathology-mild`, `pathology-complex`).
+  Lo que se envía debe llevar ese plan.
+- Precios: si cambió alguno, tiene que ser el mismo en `/planes`, la portada,
+  `/faq`, `public/llms.txt`, Cal.com y el PDF de planes.
+- Test, calculadora y desistimiento: pruébalos en móvil. Si falla el envío, la
+  web debe avisar y nunca dar por enviado lo que no llegó. No hagas envíos
+  reales: simula la respuesta.
 - Urgencia no aceptada: intenta enviar el cuestionario sin aceptar el aviso de
   urgencias. Debe mostrar validación y no enviar.
 - Urgencia aceptada: acepta privacidad y urgencias. El envío solo debe avanzar
@@ -433,19 +443,6 @@ En desarrollo se pueden revisar pantallas con avisos visibles, pero los falsos
 - Build limpio con `pnpm lint` y `pnpm build`.
 - Search Console configurado.
 - Sitemap enviado.
-
-## Próximos Pasos
-
-- Conectar formulario real.
-- Enlaces de pago de la diferencia (Cal.com o PayPal manual) que Kathia envía
-  tras la valoración.
-- Añadir analítica.
-- Para SEO fuerte, considerar prerender estático o migración futura a Astro/Next
-  si se quiere posicionar contenido orgánico.
-- Añadir testimonios reales cuando existan.
-- Crear lead magnet SENIOR.
-- Sustituir placeholders por imágenes propias reales.
-- Revisar textos legales con profesional cualificado.
 
 ## Despliegue
 

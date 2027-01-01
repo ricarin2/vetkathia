@@ -4,8 +4,7 @@ Web de VetKathia: nutrición natural veterinaria 100 % online para perros y gato
 Live: https://www.vetkathia.com/ (https://vetkathia.vercel.app redirige aquí, ver `vercel.json`) · Repo: `ricarin2/vetkathia`, rama `main`.
 
 Lee también `README.md` (setup, variables, estructura) y `DESIGN.md` (sistema visual).
-`AGENTS.md` está desactualizado (pagos, reserva, tono y colores): no lo uses como fuente. El flujo
-actual es **Cal.com con pago con tarjeta (Cal Pay)**. Si el código contradice cualquier documento, manda el código:
+El flujo actual es **Cal.com con pago con tarjeta (Cal Pay)**. Si el código contradice cualquier documento, manda el código:
 dilo explícitamente, no lo asumas.
 
 ## Contexto de negocio
@@ -17,32 +16,14 @@ dilo explícitamente, no lo asumas.
   `robots.txt`, `llms.txt` y JSON-LD lo usan (fallback en `SEOHead.tsx` y `structuredData.ts`, sobrescribible con
   `VITE_SITE_URL`).
 
-## Oferta (fuente única: `src/data/plans.ts`; ningún importe escrito a mano fuera de ahí)
+## Oferta
 
-Decisión de Ricardo del 16/12/2026. Precio final por animal, sin cargos adicionales (no pongas «IVA incluido»).
-- Valoración Nutricional: 59 €, 60 min online, primer paso obligatorio. Incluye el coste mensual aproximado
-  de cada opción; el informe de 1 página (qué cambiar primero y ruta recomendada) va a partir del Plan Personalizado
-  (Ricardo, 22/12/2026). Sube a 69 € tras 10 valoraciones pagadas o 5 reseñas
-  públicas; no se anuncia como «precio de lanzamiento».
-- Plan Personalizado: 109 € total (quien ya pagó la valoración abona 50 € más). Menú PDF en máx. 7 días,
-  lista de compra con 2–3 opciones por categoría e informe de 1 página. Sin calendario de transición, diario ni
-  seguimiento: van a partir del Plan con Acompañamiento (Ricardo, 23/12/2026).
-- Plan con Acompañamiento: 149 € total (90 € más). Transición 14 días, diario revisado días 3/7/14, 1 mes de seguimiento con límites,
-  solo por email, y hasta 2 cambios del menú. Para sanos/senior/digestión sensible sin diagnóstico que condicione.
-- Plan con patología (diagnóstico veterinario que condiciona la dieta): leve 189 € (130 € más; Ricardo, 23/12/2026); compleja **desde
-  229 €** (desde 170 € más), con analíticas e informe previos, precio cerrado tras la valoración y sin botón de compra;
-  si Kathia no acepta el caso, solo se paga la valoración. Ningún plan incluye informe para el veterinario (Ricardo, 22/12/2026).
-- Revisión puntual: 49 €, pago único (nunca suscripción).
-- El descuento de la valoración vale 30 días desde la videollamada. Cada animal, su valoración y su plan.
-- Límites del seguimiento en `followUpRules` (`plans.ts`) y en las condiciones (`legal.ts`).
-- WhatsApp: fuera de toda la web (Ricardo, 22/12/2026). Contacto y seguimiento, solo por email. El teléfono aparece solo en
-  las condiciones, porque lo exige la ley de consumidores (Ricardo, 23/12/2026).
-- Quien no se presenta pierde todo lo pagado (Ricardo, 23/12/2026), salvo desistimiento en plazo o fuerza mayor.
-- Las tarjetas y la tabla usan las mismas palabras para lo mismo (`valuationIncludes` en `plans.ts`).
-- Naturcanin: no publiques nota de independencia ni afirmes si hay comisión hasta que Ricardo lo confirme.
-- Cada plan (salvo la patología compleja) se reserva directo en su evento de Cal.com por el precio total, con la
-  valoración incluida (decisión de Ricardo, 16/12/2026). Quien ya pagó la valoración no reserva en la web: Kathia
-  le envía el enlace de la diferencia. No hay revisión previa gratuita. Nunca prometas curas.
+Precios y contenido de cada plan: `src/data/plans.ts`, fuente única. Antes de tocar planes, precios, seguimiento, contacto
+o la mención de Naturcanin, lee `docs/oferta.md` (decisiones de Ricardo). Lo que nunca cambia sin preguntarle:
+- Ningún importe escrito a mano fuera de `plans.ts`; no pongas «IVA incluido» ni «precio de lanzamiento».
+- Pagos únicos, nunca suscripción. Nunca prometas curas ni añadas servicios que no estén en `plans.ts`.
+- WhatsApp no aparece en la web: contacto y seguimiento, solo por email.
+- Si cambia un precio, cambian también el evento de Cal.com y su enlace, `public/llms.txt`, `README.md`, `docs/oferta.md` y el PDF de planes.
 
 ## Flujo prioritario
 
@@ -97,7 +78,7 @@ pnpm build   # tsc -b && vite build && node scripts/prerender.mjs (HTML estátic
 ```
 
 Antes de entregar: `pnpm lint` y `pnpm build` en verde, y prueba en móvil y escritorio las rutas afectadas
-y sus estados de error. Rutas en `src/routes/AppRouter.tsx` (`/pago-completado` y `/pago-cancelado`
+y sus estados de error, con la lista «Tests manuales del funnel» de `README.md`. Rutas en `src/routes/AppRouter.tsx` (`/pago-completado` y `/pago-cancelado`
 redirigen a `/contratar?plan=valuation`; `/checkout` es alias de `/contratar`).
 
 Stack (versiones exactas en `package.json`): React 19 + Vite + TypeScript, Tailwind 4, React Router 7,
@@ -117,7 +98,7 @@ React Hook Form + Zod, Lucide. Animaciones con CSS (Framer Motion y GSAP se quit
 - No copies un `DESIGN.md` de otra marca. Si hace falta, crea uno propio desde los tokens.
 - Tono: español de España, cercano y profesional; veterinaria de confianza, no tienda ni startup; sin claims
   médicos absolutos ni promesas de curas; recordar que no sustituye urgencias ni al veterinario habitual.
-  No afirmes en la web servicios, títulos ni cifras que no estén confirmados.
+  No afirmes en la web servicios, títulos ni cifras que no estén confirmados. Frases de la marca y frases prohibidas: `docs/tono.md`.
 
 Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión):
 - Plugin `frontend-design` (activado en `.claude/settings.json`): para crear o rediseñar UI.
@@ -132,15 +113,8 @@ Herramientas de diseño (configuradas en `.claude/`, disponibles en cada sesión
 - Las legales (`src/data/legal.ts`) están completas para Kathia Sovero Silva Santisteban como persona física (revisadas por
   Ricardo el 15/12/2026). Se dan por listas si no queda ningún `[COMPLETAR: …]`; `VITE_LEGAL_CONTENT_READY=false`
   las vuelve a bloquear.
-- **Desistimiento en línea** (`/desistir`, `src/data/withdrawal.ts`, `api/withdrawal.ts`): obligatorio desde el 25/01/2027 (art. 106 bis
-  de la Ley de consumidores). La ley fija los textos «Desistir del contrato aquí» y «Confirmar desistimiento», el enlace siempre visible en el
-  pie y el acuse por email con contenido, fecha y hora: no añadas pasos ni datos. Aviso a Kathia por Brevo, con Formspree de respaldo;
-  si no llega por ninguno, la web muestra error. Kathia comprueba el plazo, cancela la cita y devuelve a mano.
-- Cookies: Cookiebot (plan gratuito, solo funciona en www.vetkathia.com) es el primer script de `index.html` (no pongas
-  ningún script antes, ni siquiera el de Consent Mode), con bloqueo automático; Cookiebot fija el Consent Mode v2 por defecto denegado. GA4 `G-L3E19SG91M` (fallback en `src/lib/googleAnalytics.ts`)
-  solo se descarga si la persona acepta estadística. Eventos: `begin_checkout` (clic a Cal.com), `booking_return` (vuelta desde Cal.com con `?source=calcom`; reserva probable, no prueba de pago), `generate_lead`
-  (cuestionario enviado), `diet_test_complete`, `diet_test_lead` (contacto dejado en el test), `age_calculator_complete` (calculadora de edad usada). Nada de datos personales ni clínicos en eventos.
-  Si añades otra herramienta con cookies, actualiza antes `src/data/legal.ts` (cookies y privacidad).
+- Antes de tocar `/desistir`, cookies, scripts de `index.html` o eventos de analítica, lee `docs/legal-y-medicion.md`. La ley fija
+  los textos del desistimiento y Cookiebot tiene que ser el primer script. Ningún dato personal ni clínico en eventos.
 - Sin claves en frontend, sin datos clínicos innecesarios, sin casos publicados sin consentimiento.
 
 ## Cómo trabajar
